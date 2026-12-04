@@ -35,7 +35,7 @@ Pages: `index.html` (hero, pitch + CTAs, 4 project cards, client quotes, About, 
 
 ## How content flows
 
-- **Case studies**: edit `data/projects.json`, then `make build`. Each project has a `slug` that is the image prefix. Its images are `source/images/<slug>-01.png`, `-02.png` and so on, stacked in order. `sections` holds one alt-text label per slice, so its length must equal the number of slices. Order in the array is the display order and the "Next project" chain.
+- **Case studies**: edit `data/projects.json`, then `make build`. Each project has a `slug` that is the image prefix. Its images are `source/images/<slug>-01.png`, `-02.png` and so on, stacked in order. `sections` holds one alt-text label per slice, so its length must equal the number of slices. Optional `alts` holds one descriptive alt sentence per slice (same order and length); when it's present, the page uses it instead of the short label. Order in the array is the display order and the "Next project" chain.
 - **FAQ**: edit `data/faq.json`, then `make build`. It renders as `<details>` accordions at `index.html#faq` (linked from the nav and the contact page) plus `FAQPage` JSON-LD in the home `<head>`. Each answer is a lead line (`a`) plus bullet points (`points`); both may contain `<a>`/`<strong>`/`<em>`.
 - **Home hero, About, Contact, nav, footer**: these templates are f-strings near the bottom of `scripts/build.py` (`HEAD`, `NAV`, `FOOT`, `home`, `contact`).
 - **Grid layout**: `"layout": "grid"` on a project shows its slices in a 2-column grid (1 column under 700px), with `HALF` sizes; Experimental uses it.

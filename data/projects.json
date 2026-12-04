@@ -1,5 +1,5 @@
 {
-  "_comment": "One entry per case study, in display order. 'slug' is the image prefix in source/images (e.g. nswp-01.png); 'sections' has one alt-text label per image slice, in order; 'card' is the home-page card image name.",
+  "_comment": "One entry per case study, in display order. 'slug' is the image prefix in source/images (e.g. nswp-01.png); 'sections' has one alt-text label per image slice, in order; 'card' is the home-page card image name. 'alts' (optional) has one descriptive alt sentence per slice, in the same order; when present it's used instead of the 'sections' label.",
   "projects": [
     {
       "slug": "nswp",
@@ -32,6 +32,22 @@
         "Bilingual",
         "Landing page",
         "Closing"
+      ],
+      "alts": [
+        "Title slide: The Nomad Social Work Project, a campaign strategy and design system for Alberta's first embedded support program for the arts sector, shown on two phone posts and a circular Nomad badge.",
+        "Overview: 'Wellness that shows up where artists already work.' A social worker inside Alberta's arts communities, with the client, role, deliverables, languages (English and French) and year.",
+        "The problem: 'Burnout looks different here.' Precarious income, grant anxiety, portfolio panic and compassion fatigue, with no HR or safety net.",
+        "The idea: 'Before building anything, listen.' Phase 1 asks artists to shape the program through two actions, a 10-minute anonymous survey or a one-on-one, beside a sample post.",
+        "Strategy: 'Low-barrier. Trauma-informed. Decolonized.' Three principle cards and the message architecture: foundation, survey ask, fair questions, timeline.",
+        "The emblem: a circular badge of a traveller with a camera walking toward a prairie sunrise, 'a support worker who comes to you.'",
+        "Design language: 'Warm, steady, unmistakable.' A palette of charcoal, slate, marigold, butter, paper and mist, a highlighted-word headline style, soft curved forms and a heavy grotesk typeface.",
+        "Exploration: an early photographic, editorial direction with moody street photography and bold uppercase headlines across eight sample posts.",
+        "Final feed system: 'One voice, week after week.' Six square posts alternating dark and light layouts, each with a headline, short body, two buttons and the Homegrown lock-up.",
+        "Stories: 'The ask, four ways.' Four phone stories framing the survey for individual artists, the wider sector, friends of artists and partner organizations.",
+        "Fair questions: 'Every objection gets an answer.' Four stories answering 'Is it confidential?', 'I don't have time', 'Surveys change nothing' and 'I'm not in crisis. Is this for me?'",
+        "Bilingual and partners: 'In English, en français, and through partners.' A French story, a bilingual feed post and dark and light partner newsletter tiles.",
+        "Landing page: 'A home that does one thing well.' A full desktop wireframe with the hero, what NSWP is, how it works, the survey, an FAQ and a crisis-line notice.",
+        "Closing: 'In distress right now? Call or text 9-8-8.' Every asset carries the Suicide Crisis Helpline, then a thank-you slide crediting Homegrown Arts & Media Collective and Amar Elkaz."
       ]
     },
     {
@@ -60,6 +76,17 @@
         "Stories",
         "Content planning",
         "Credits"
+      ],
+      "alts": [
+        "Title slide: 'SPARKS is back.' Launch campaign and social content system for SPARKS 2027, a project-based mentorship program for Alberta's emerging storytellers, with a halftone poster.",
+        "The brief: 'Real mentorship. Not generic advice.' Client, role, deliverables and timeline, plus the campaign goals: 30 qualified mentee applications, 9 storytellers across 3 cohorts and 10 to 15 working mentors.",
+        "Exploration: 'Finding the spark.' Seven identity directions tested on the same message, from a gold block and night edit to halftone dark, coral flood and paper zine.",
+        "Visual system: 'Built to flex.' Night, coral, gold and paper colours, Poppins type and a starburst mark, shown across three colourways of cover and information slides.",
+        "Launch carousel: 'The comeback carousel.' Six collage slides with halftone hands, a megaphone and an old TV, moving from 'SPARKS is back' to 'Applications open now.'",
+        "Conversion series: 'Answer the doubt before it lands.' A how-it-works carousel and an FAQ series ('Am I good enough?', 'Who can apply?') plus announcement, deadline and mentor-recruitment posts.",
+        "Formats: 'Feed to story, no rebuild.' Feed layouts recomposed as 9:16 stories in three colourways.",
+        "Strategy: 'A campaign, not a post.' A phased plan from September foundation to 2027 cohorts, with a week-by-week content plan and a set of typographic posts.",
+        "Closing: 'You don't need permission.' Credits for strategy, art direction and design by Amar Elkaz, for Homegrown Arts & Media Collective."
       ]
     },
     {
@@ -96,6 +123,25 @@
         "Built for trust",
         "Goals",
         "Thank you"
+      ],
+      "alts": [
+        "Title slide: 'Your empties fund artist mental health.' A pixel-art holiday bottle drive campaign for Calgary and Red Deer, with a phone showing the booking page, a Christmas tree and a snowman.",
+        "Overview: 'A fundraiser that comes to your door.' Donors sign up once and Homegrown picks up bottles every Thursday, with client, role, deliverables, location, timeline and team.",
+        "The challenge: 'Small team. Big ask. One week.' No tax receipts, no company car, holiday noise and seven days from plan to launch.",
+        "The idea: 'Holiday parties make empties. Put them to work.' 100% of every refund goes to artists, one pickup day every Thursday, two cities and no cost to donors.",
+        "Strategy: 'Easy. In-house. Honest.' Three rule cards and the message architecture: why, how, when and proof.",
+        "Simplify: 'Cut twice before launch.' Three things dropped from the first plan: SMS sign-up became email only, pick-a-time became every Thursday, and a third-party pickup service became Homegrown's own app and drivers.",
+        "Pixel world: 'Cozy, a little nostalgic, hard to scroll past.' A pixel-art cast of a photographer, a Christmas tree, a snowman and a gift.",
+        "Design language: 'Square corners. Hard shadows.' An eight-colour palette, Silkscreen display type with Atkinson Hyperlegible for body copy, and a 3px border, 8px offset shadow style.",
+        "Launch reel: 'Thirty seconds, four steps.' Frames from a vertical video: sign up, check your email, bags out Thursday, we collect, 100% of refunds.",
+        "Landing page: 'One page. One job.' The bottle drive page with a pixel-art hero, a four-step how-it-works section and a progress bar showing where the money goes.",
+        "Booking web app: 'Sign up once. We come every Thursday.' The sign-up form and notes on the donor, driver and team views of the in-house app.",
+        "Mobile first: 'Booked from the couch.' Three phone screens of the landing page, the four steps and the pickup sign-up form.",
+        "Print kit: 'Every pickup leaves a thank-you.' Outside and inside of a tri-fold pamphlet with pickup details, where the money goes and ways to stay involved.",
+        "Stickers: 'Small, and everywhere.' A round thank-you sticker, a square 'More empties? Book a free pickup' QR sticker and a 'Picked up!' label.",
+        "Built for trust: 'The fine print is part of the design.' Clear consent, data that leaves after the drive, no false promises and accessible motion.",
+        "Goals: 'A drive worth doing again.' A $2,500 minimum goal, $5,000 to $6,000 to make it annual, 25 households on regular pickup and 10 local bars and cafés donating empties.",
+        "Closing: a pixel-art thank-you slide with a tree, a gift and a snowman, crediting Homegrown Arts & Media Collective and Amar Elkaz."
       ]
     },
     {
@@ -123,7 +169,17 @@
         "Poster 7",
         "Poster 8"
       ],
-      "layout": "grid"
+      "layout": "grid",
+      "alts": [
+        "Poster: abstract green and white glyphs over a gold photo of a lightning strike on a spire, numbered 07.",
+        "Poster: 'Fatal Error. Leave your mark.' Two illustrated figures forehead to forehead, with pixel type and a glitched portrait behind them.",
+        "Poster: shattered blue and white collage on pink with large distorted type and the line 'who are you when nobody's watching?'",
+        "Poster: 'Don't think about it' in large serif type over a dark, data-overlaid scene of a figure in a lab, with 'master the art of observing.'",
+        "Poster: an explosive glitch collage of a blurred portrait torn by sharp light shards and vertical code.",
+        "Poster: a glitched city of tower blocks and code under a burst of colour, with 'Connection lost' and a browser search window.",
+        "Poster: 'Error 404' over a green and black collage of system-failure windows, warning icons and an anime eye.",
+        "Poster: blue and orange paint-like strokes on grey with the lines 'The heart wavers, light rages war' and 'will it ever be the same?'"
+      ]
     }
   ]
 }

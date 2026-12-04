@@ -8,8 +8,15 @@ img{display:block;max-width:100%}
 a{color:inherit}
 
 /* Home hero (Figma 35:3) */
-.hero{position:relative;max-width:var(--maxw);margin:0 auto;height:min(1047px,72.7vw);overflow:hidden;isolation:isolate}
-.hero__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.hero{position:relative;height:min(1047px,72.7vw);overflow:hidden;isolation:isolate}
+.hero__bg{position:absolute;top:0;left:50%;width:min(100%,var(--maxw));height:100%;object-fit:cover;z-index:-1;translate:-50% 0}
+/* Wider than the 1440 Figma frame: continue the texture past the photo with mirrored copies,
+   so the edges meet seamlessly, with the same bottom fade as home-hero.png and a fade out at the far edges. */
+@media (min-width:1441px){
+  .hero::before,.hero::after{content:"";position:absolute;top:0;bottom:0;width:calc((100% - var(--maxw)) / 2 + 1px);z-index:-2;transform:scaleX(-1);background-repeat:no-repeat;background-size:var(--maxw) 100%}
+  .hero::before{left:0;background-image:linear-gradient(180deg,transparent 66.9%,rgba(8,8,8,.6) 74%,var(--bg) 81.2%),linear-gradient(270deg,var(--bg),transparent 75%),url(img/texture-1440.webp);background-position:0 0,0 0,left top;background-size:100% 100%,100% 100%,var(--maxw) 100%}
+  .hero::after{right:0;background-image:linear-gradient(180deg,transparent 66.9%,rgba(8,8,8,.6) 74%,var(--bg) 81.2%),linear-gradient(90deg,var(--bg),transparent 75%),url(img/texture-1440.webp);background-position:0 0,0 0,right top;background-size:100% 100%,100% 100%,var(--maxw) 100%}
+}
 .hero__text{position:absolute;left:0;right:0;top:67.5%;text-align:center}
 .hero__name{font-weight:900;font-size:min(154.14px,10.7vw);line-height:1.21;letter-spacing:0;white-space:nowrap}
 .hero__role{font-weight:500;font-size:min(35.19px,2.44vw);text-transform:uppercase;white-space:nowrap;margin-top:-.2em}
@@ -80,6 +87,8 @@ a{color:inherit}
   @keyframes pop{to{opacity:1;transform:none}}
   html.js .hero__bg,html.js .titlecard__bg{animation:settle 2.2s var(--ease) both}
   @keyframes settle{from{transform:scale(1.08);filter:brightness(.4)}to{transform:none;filter:none}}
+  html.js .hero::before,html.js .hero::after{animation:dim 2.2s var(--ease) both}
+  @keyframes dim{from{filter:brightness(.4)}to{filter:none}}
   html.js .titlecard__bg{animation-name:settle2}
   @keyframes settle2{from{transform:scale(1.08);opacity:0}to{transform:none;opacity:.55}}
   html.js .reveal{opacity:0;transform:translateY(48px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
@@ -89,7 +98,7 @@ a{color:inherit}
 /* ---------- v3: nav, about, contact, footer ---------- */
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.nav{position:fixed;top:16px;left:16px;right:16px;z-index:20;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.nav{position:fixed;top:clamp(16px,1.6vw,32px);left:clamp(16px,3vw,64px);right:clamp(16px,3vw,64px);z-index:20;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
 .nav>*{pointer-events:auto}
 .nav__brand{font:900 20px/1 Inter,sans-serif;text-decoration:none;padding:12px 16px;border-radius:999px;background:rgba(8,8,8,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18)}
 .nav__brand span{color:var(--yellow);margin-left:2px}

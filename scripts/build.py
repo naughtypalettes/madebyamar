@@ -115,8 +115,12 @@ for n,p in enumerate(P):
 import html as _html
 def plain(t): return _html.unescape(re.sub(r'<[^>]+>','',t))
 def links(t): return re.sub(r'href="([\w-]+\.html)', lambda m: f'href="{url(m.group(1))}', t)
-faq_items='\n'.join(f'''    <details class="faq__item"><summary><span class="faq__q">{q["q"]}</span><span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__a"><p>{links(q["a"])}</p></div></details>''' for q in FAQ)
-faq_ld=json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":plain(q["q"]),"acceptedAnswer":{"@type":"Answer","text":plain(q["a"])}} for q in FAQ]},ensure_ascii=False).replace('</','<\\/')
+def faq_body(q):
+    ul=''.join(f'<li>{links(t)}</li>' for t in q.get('points',[]))
+    return f'<p>{links(q["a"])}</p>'+(f'<ul>{ul}</ul>' if ul else '')
+def faq_text(q): return ' '.join([plain(q['a'])]+[plain(t).rstrip('.')+'.' for t in q.get('points',[])])
+faq_items='\n'.join(f'''    <details class="faq__item"><summary><span class="faq__q">{q["q"]}</span><span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__a">{faq_body(q)}</div></details>''' for q in FAQ)
+faq_ld=json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":plain(q["q"]),"acceptedAnswer":{"@type":"Answer","text":faq_text(q)}} for q in FAQ]},ensure_ascii=False).replace('</','<\\/')
 home=f'''{HEAD}{meta(SITE_NAME, "Portfolio of Amar Elkaz, a digital marketing strategist and brand designer. Campaign strategy, brand systems and social content.")}<script type="application/ld+json">{faq_ld}</script></head><body class="page-home">
 {NAV}
 <header class="hero">

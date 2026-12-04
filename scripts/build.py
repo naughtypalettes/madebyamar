@@ -56,7 +56,7 @@ CALENDLY='https://calendly.com/madebyamarco/30min'
 LINKEDIN='https://linkedin.com/in/amar-elkaz'
 # Formspree form ID (the part after /f/ in https://formspree.io/f/<id>). While it's empty the
 # contact form falls back to opening the visitor's mail app (mailto:), as before.
-FORMSPREE_ID=''
+FORMSPREE_ID='xeakjrql'
 # Cloudflare Web Analytics: production build only (the artifact preview can't load it).
 CF_BEACON='<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "aae81e53485e4f93b0b35543e644a32a"}\'></script>' if CLEAN else ''
 HEAD=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v={CSS_V}"><script>document.documentElement.classList.add('js');{STRIP}</script>{CF_BEACON}'''

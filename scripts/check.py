@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Sanity-check the built site: every local src/srcset/href in site/*.html must exist,
+"""Sanity-check the built site: every local src/srcset/href in site/*.html must exist
+(a bare page link like "contact" counts if contact.html exists),
 and every image in data/images.json must have its AVIF + WebP files. Exits 1 on problems."""
 import json, pathlib, re, sys
 from html.parser import HTMLParser
@@ -21,7 +22,8 @@ for page in sorted(SITE.glob("*.html")):
     for ref in p.refs:
         if re.match(r"^(https?:|mailto:|#|data:)", ref): continue
         path, _, frag = ref.partition("#"); path = path.partition("?")[0]
-        if path and not (SITE / path).exists(): bad.append(f"{page.name}: missing {ref}")
+        # clean URLs: "contact" resolves to contact.html, as GitHub Pages serves it
+        if path and not (SITE / path).exists() and not (SITE / f"{path}.html").is_file(): bad.append(f"{page.name}: missing {ref}")
 
 for name, d in json.loads((ROOT / "data/images.json").read_text()).items():
     for w in d["sizes"]:

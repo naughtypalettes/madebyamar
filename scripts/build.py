@@ -6,7 +6,12 @@ Content lives in data/projects.json (case studies) and in the page templates bel
 which scripts/optimize_images.py writes. Never hand-edit site/*.html: rerun this.
 
   python3 scripts/build.py            # AVIF + WebP <picture> sources (production)
-  python3 scripts/build.py --no-avif  # WebP only (claude.ai artifact preview)
+  python3 scripts/build.py --no-avif  # WebP only, .html links (claude.ai artifact preview)
+
+Page URLs are clean (/contact, /nswp): files stay contact.html etc., GitHub Pages serves
+contact.html at /contact, and links, canonical and og:url all use the bare form. Old
+.html links still load and the HEAD script trims .html from the address bar.
+The preview build keeps .html links because artifact hosting doesn't resolve bare paths.
 """
 import argparse, hashlib, json, pathlib, re
 
@@ -14,7 +19,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 ap = argparse.ArgumentParser()
 ap.add_argument("--no-avif", action="store_true", help="omit AVIF <source> tags")
-AVIF = not ap.parse_args().no_avif
+ARGS = ap.parse_args()
+AVIF = not ARGS.no_avif
+CLEAN = not ARGS.no_avif   # clean URLs in production; .html links in the artifact preview
+def url(file):
+    """Link/canonical path for a page file: 'contact.html' -> 'contact' (or as-is in preview)."""
+    return file[:-5] if CLEAN and file.endswith('.html') else file
 IM = json.loads((ROOT / "data/images.json").read_text())
 P = json.loads((ROOT / "data/projects.json").read_text())["projects"]
 FAQ = json.loads((ROOT / "data/faq.json").read_text())["faq"]
@@ -38,9 +48,12 @@ CARD='(max-width: 1002px) calc(100vw - 32px), 970px'
 # pair new HTML with a stale cached styles.css or main.js.
 def ver(f): return hashlib.sha1((SITE/f).read_bytes()).hexdigest()[:8]
 CSS_V, JS_V = ver('styles.css'), ver('main.js')
-HEAD=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v={CSS_V}"><script>document.documentElement.classList.add('js');if(/\\/index\\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.slice(0,-10)+location.search+location.hash)</script>'''
-NAV='<nav class="nav" aria-label="Main"><a class="nav__brand" href="./">MBA<span>+</span></a><ul><li><a href="./#work">Work</a></li><li><a href="./#about">About</a></li><li><a href="./#faq">FAQ</a></li><li><a class="nav__cta" href="contact.html">Contact</a></li></ul></nav>'
-FOOT='''<footer class="footer"><div class="footer__inner"><p class="footer__big">Got a project?<br><a href="contact.html">Let&#8217;s talk &rarr;</a></p><ul class="footer__links"><li><a href="mailto:hello@madebyamar.co">hello@madebyamar.co</a></li><li><a href="https://instagram.com/madebyamar.co" rel="noopener">Instagram @madebyamar.co</a></li><li><a href="https://x.com/madebyamar" rel="noopener">X @madebyamar</a></li></ul><p class="footer__small">&copy; 2026 Amar Elkaz &middot; MadeByAmar</p></div></footer>'''
+# Address-bar cleanup when someone lands on an old link: /index.html -> /, /contact.html -> /contact.
+STRIP=("(function(){var p=location.pathname,c=p.replace(/\\/index\\.html$/,'/')"+(".replace(/\\.html$/,'')" if CLEAN else "")+
+       ";if(c!==p)history.replaceState(null,'',c+location.search+location.hash)})()")
+HEAD=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v={CSS_V}"><script>document.documentElement.classList.add('js');{STRIP}</script>'''
+NAV=f'<nav class="nav" aria-label="Main"><a class="nav__brand" href="./">MBA<span>+</span></a><ul><li><a href="./#work">Work</a></li><li><a href="./#about">About</a></li><li><a href="./#faq">FAQ</a></li><li><a class="nav__cta" href="{url('contact.html')}">Contact</a></li></ul></nav>'
+FOOT=f'''<footer class="footer"><div class="footer__inner"><p class="footer__big">Got a project?<br><a href="{url('contact.html')}">Let&#8217;s talk &rarr;</a></p><ul class="footer__links"><li><a href="mailto:hello@madebyamar.co">hello@madebyamar.co</a></li><li><a href="https://instagram.com/madebyamar.co" rel="noopener">Instagram @madebyamar.co</a></li><li><a href="https://x.com/madebyamar" rel="noopener">X @madebyamar</a></li></ul><p class="footer__small">&copy; 2026 Amar Elkaz &middot; MadeByAmar</p></div></footer>'''
 TAIL=f'<script src="main.js?v={JS_V}" defer></script></body></html>\n'
 CALENDLY='https://calendly.com/madebyamarco/30min'
 def esc(s): return s.replace('&','&amp;')
@@ -70,7 +83,7 @@ for n,p in enumerate(P):
         alt=f'{esc(p["title"])}: {nm}'
         imgs.append('  '+pic(f"{p['slug']}-{i:02d}", alt, HALF if grid else FULL, 'reveal', lazy=i>(2 if grid else 1), prio=i==1))
     tags=''.join(f'<li>{esc(t)}</li>' for t in p['tags'])
-    html=f'''{HEAD}{meta(f'{p["title"]} | Amar Elkaz', p["blurb"], p["file"], p["card"])}</head><body class="page-case">
+    html=f'''{HEAD}{meta(f'{p["title"]} | Amar Elkaz', p["blurb"], url(p["file"]), p["card"])}</head><body class="page-case">
 {NAV}
 <section class="titlecard" style="--accent:{p['accent']}" aria-labelledby="tc-title">
   {pic("texture","",FULL,"titlecard__bg",lazy=False)}
@@ -86,7 +99,7 @@ for n,p in enumerate(P):
 <main id="work" class="case{" case--grid" if grid else ""}" aria-label="{esc(p["title"])} case study">
 {chr(10).join(imgs)}
 </main>
-<a class="next" href="{nxt['file']}"><span>Next project</span>{esc(nxt['short'])} &rarr;</a>
+<a class="next" href="{url(nxt['file'])}"><span>Next project</span>{esc(nxt['short'])} &rarr;</a>
 {FOOT}
 {TAIL}'''
     (SITE / p['file']).write_text(html)
@@ -94,13 +107,15 @@ cards=[]
 for n,p in enumerate(P):
     cards.append(f'''  <article class="project reveal">
     <header class="project__head"><span class="project__num">{n+1:02d}</span><h2 class="project__title">{esc(p["title"])}</h2><ul class="project__tags">{''.join(f"<li>{esc(t)}</li>" for t in p["tags"][:3])}</ul></header>
-    <a class="card" href="{p['file']}" aria-label="View {esc(p['title'])} case study">{pic(p['card'],"",CARD,lazy=n>0)}<span class="card__cta">View case study &rarr;</span></a>
+    <a class="card" href="{url(p['file'])}" aria-label="View {esc(p['title'])} case study">{pic(p['card'],"",CARD,lazy=n>0)}<span class="card__cta">View case study &rarr;</span></a>
   </article>''')
 # FAQ (data/faq.json): native <details> accordions, so it works without JS and with
 # keyboard/screen readers. FAQPage JSON-LD mirrors the same text for search and AI answers.
+# Page links in answers are written as "contact.html" and pass through url() like every other link.
 import html as _html
 def plain(t): return _html.unescape(re.sub(r'<[^>]+>','',t))
-faq_items='\n'.join(f'''    <details class="faq__item"><summary><span class="faq__q">{q["q"]}</span><span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__a"><p>{q["a"]}</p></div></details>''' for q in FAQ)
+def links(t): return re.sub(r'href="([\w-]+\.html)', lambda m: f'href="{url(m.group(1))}', t)
+faq_items='\n'.join(f'''    <details class="faq__item"><summary><span class="faq__q">{q["q"]}</span><span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__a"><p>{links(q["a"])}</p></div></details>''' for q in FAQ)
 faq_ld=json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":plain(q["q"]),"acceptedAnswer":{"@type":"Answer","text":plain(q["a"])}} for q in FAQ]},ensure_ascii=False).replace('</','<\\/')
 home=f'''{HEAD}{meta(SITE_NAME, "Portfolio of Amar Elkaz, a digital marketing strategist and brand designer. Campaign strategy, brand systems and social content.")}<script type="application/ld+json">{faq_ld}</script></head><body class="page-home">
 {NAV}
@@ -123,7 +138,7 @@ home=f'''{HEAD}{meta(SITE_NAME, "Portfolio of Amar Elkaz, a digital marketing st
       <h2 id="about-title" class="about__title">Strategy first. <span>Then the stuff people remember.</span></h2>
       <p>I&#8217;m Amar Elkaz, a digital marketing strategist and brand designer based in Alberta. I work with arts organizations, nonprofits and small teams to turn a goal into a campaign people actually notice: the plan, the visual system and every piece that ships.</p>
       <p>Most of my projects start with a hard question (who is this for, and why would they care?) and end with a complete kit: social content, landing pages, booking flows, print and motion, all speaking the same language.</p>
-      <a class="btn" href="contact.html">Start a project &rarr;</a>
+      <a class="btn" href="{url('contact.html')}">Start a project &rarr;</a>
     </div>
   </div>
   <ul class="services reveal" aria-label="Services">
@@ -135,7 +150,7 @@ home=f'''{HEAD}{meta(SITE_NAME, "Portfolio of Amar Elkaz, a digital marketing st
     <p class="badge"><span class="badge__plus">+</span><span>Good<br>questions</span></p>
     <h2 id="faq-title" class="faq__title">Before you <span>ask.</span></h2>
     <p class="faq__blurb">The things clients usually want to know before we start. Don&#8217;t see yours?</p>
-    <a class="btn" href="contact.html">Ask me directly &rarr;</a>
+    <a class="btn" href="{url('contact.html')}">Ask me directly &rarr;</a>
   </div>
   <div class="faq__list reveal">
 {faq_items}
@@ -146,7 +161,7 @@ home=f'''{HEAD}{meta(SITE_NAME, "Portfolio of Amar Elkaz, a digital marketing st
 {TAIL}'''
 (SITE / 'index.html').write_text(home)
 
-contact=f'''{HEAD}{meta('Contact | Amar Elkaz', "Start a project with Amar Elkaz, or book a 30-minute call.", 'contact.html')}</head><body class="page-contact">
+contact=f'''{HEAD}{meta('Contact | Amar Elkaz', "Start a project with Amar Elkaz, or book a 30-minute call.", url('contact.html'))}</head><body class="page-contact">
 {NAV}
 <main class="contact">
   {pic("texture","",FULL,"titlecard__bg",lazy=False)}

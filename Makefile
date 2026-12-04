@@ -18,8 +18,8 @@ preview:                         ## WebP-only HTML for the claude.ai artifact pr
 check:                           ## verify every local reference in site/ resolves
 	$(PY) scripts/check.py
 
-serve:                           ## local server at http://localhost:$(PORT)
-	$(PY) -m http.server $(PORT) -d site
+serve:                           ## local server at http://localhost:$(PORT) (/contact -> contact.html, like Pages)
+	$(PY) scripts/serve.py $(PORT)
 
 clean-img:                       ## delete generated images (rerun `make images` after)
 	rm -f site/img/*.avif site/img/*.webp

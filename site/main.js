@@ -20,15 +20,17 @@
     var t = document.getElementById('work'); if (!t) return;
     ev.preventDefault(); t.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
   });
-  // in-page anchors on the home page scroll; other .html links fade out first
+  // in-page anchors on the home page scroll; other internal page links fade out first
   document.addEventListener('click', function(ev){
     var a = ev.target.closest('a[href]');
     if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey || a.target) return;
     var href = a.getAttribute('href');
-    // internal page links: "./" (home), "./#work", "nswp.html" ...
-    if (!/\.html(#|$)/.test(href) && !/^\.\/(#|$)/.test(href)) return;
+    // internal page links: "./" (home), "./#work", "contact", "nswp" (or "nswp.html" in the preview).
+    // Skip external/mailto links, same-page "#..." anchors and files such as .pdf or .webp.
+    if (/^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(href)) return;
+    if (/\.(?!html$)[a-z0-9]+$/i.test(href.split(/[?#]/)[0])) return;
     var onHome = document.body.classList.contains('page-home');
-    if (onHome && /^(\.\/|index\.html)#/.test(href)){
+    if (onHome && /^(\.\/|index(\.html)?)#/.test(href)){
       var t = document.getElementById(href.split('#')[1]);
       if (t){ ev.preventDefault(); t.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); }
       return;

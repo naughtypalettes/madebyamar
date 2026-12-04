@@ -69,3 +69,26 @@
     status.innerHTML = 'Your email app should open with the message ready to send. Nothing happened? <a target="_top" href="' + href.replace(/"/g,'&quot;') + '">Open it here</a> or write to <a href="mailto:' + TO + '">' + TO + '</a>.';
   });
 })();
+
+// Calendly booking embed: a plain iframe, created only when the section nears the viewport
+// so the contact page stays fast. Without JS the fallback link inside .book__frame shows.
+(function(){
+  var box = document.querySelector('[data-calendly]');
+  if (!box) return;
+  function load(){
+    if (box.classList.contains('loaded')) return;
+    var u = box.getAttribute('data-calendly');
+    var f = document.createElement('iframe');
+    f.src = u + (u.indexOf('?') < 0 ? '?' : '&') + 'embed_type=Inline&embed_domain=' + encodeURIComponent(location.hostname || 'localhost');
+    f.title = 'Book a 30-minute call with Amar on Calendly';
+    f.loading = 'lazy';
+    f.onload = function(){ box.classList.add('loaded'); };
+    box.appendChild(f);
+  }
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      if (es.some(function(e){ return e.isIntersecting; })){ io.disconnect(); load(); }
+    }, {rootMargin: '600px 0px'});
+    io.observe(box);
+  } else load();
+})();

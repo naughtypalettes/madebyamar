@@ -1,0 +1,45 @@
+{
+  "_note": "Home page FAQ (index.html#faq). Order here is display order. Answers may use <a>, <em> and <strong>; build.py strips tags for the FAQPage JSON-LD. Drafted by Claude: Amar should check every answer, especially pricing, payment, revisions and ownership, before relying on them.",
+  "faq": [
+    {
+      "q": "How much does a project cost?",
+      "a": "Every project is quoted on its own, because a social kit and a full brand system are very different amounts of work. After a short call I send a written proposal with a fixed price, what&#8217;s included and what isn&#8217;t. If you have a budget in mind, tell me up front and I&#8217;ll shape the scope to fit it."
+    },
+    {
+      "q": "How long will it take?",
+      "a": "It depends on scope and on how quickly feedback comes back. A focused piece, like a poster series or a set of social templates, can wrap in a few weeks. A brand identity or a full campaign takes longer. Your proposal lists every milestone with a date, so you always know what&#8217;s next. Tight deadline? Ask, and I&#8217;ll tell you honestly whether it&#8217;s doable."
+    },
+    {
+      "q": "What does working together look like?",
+      "a": "Four stages. <strong>Discovery:</strong> we talk about your goals, audience and what success looks like. <strong>Strategy:</strong> I turn that into a short brief we both sign off on. <strong>Design:</strong> concepts, your feedback, refinement. <strong>Delivery:</strong> final files, organized and ready to use, with a walkthrough if you need one."
+    },
+    {
+      "q": "How many revisions do I get?",
+      "a": "Revision rounds are written into your proposal for each stage, so there are no surprises. Because the strategy is agreed before any design starts, feedback is usually about refining, not starting over. If you need more rounds than we planned, I&#8217;ll quote them before doing the work."
+    },
+    {
+      "q": "What will I actually receive?",
+      "a": "Everything you need to use the work without me: print-ready and web-ready files in the formats you need (vector, PNG, PDF and so on), editable templates where they make sense, and, for brand projects, a guide that covers logo use, colors and type. The exact list is in your proposal."
+    },
+    {
+      "q": "Who owns the final work?",
+      "a": "You do. Once the final invoice is paid, the rights to the final deliverables transfer to you. Licensed fonts and stock images keep their own licenses, and I&#8217;ll flag any that need one. I may share the finished project in my portfolio; if it needs to stay confidential, just say so before we start."
+    },
+    {
+      "q": "How does payment work?",
+      "a": "A deposit books your spot in my schedule, and the rest is split across milestones or due on delivery, depending on the size of the project. The payment schedule is spelled out in the proposal before anything starts."
+    },
+    {
+      "q": "What do you need from me?",
+      "a": "Clear goals, any brand assets you already have (logos, fonts, photos, past campaigns), one person who makes the final call, and feedback by the dates we agree on. If you&#8217;re not sure what you need yet, that&#8217;s what the first call is for."
+    },
+    {
+      "q": "Do you do strategy, design, or both?",
+      "a": "Both, and that&#8217;s the point. I can plan the campaign and design every piece that ships, or plug into your team for just one part: a brand refresh, a social content system, a landing page or print. Already have a brand? I&#8217;ll work within your guidelines."
+    },
+    {
+      "q": "How do we get started?",
+      "a": "Send a message through the <a href=\"contact.html\">contact form</a> or <a href=\"contact.html#book\">book a 30-minute call</a>. Tell me what you&#8217;re working on and when you need it. I usually reply within two business days."
+    }
+  ]
+}

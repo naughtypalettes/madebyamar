@@ -25,9 +25,10 @@
     var a = ev.target.closest('a[href]');
     if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey || a.target) return;
     var href = a.getAttribute('href');
-    if (!/\.html(#|$)/.test(href)) return;
+    // internal page links: "./" (home), "./#work", "nswp.html" ...
+    if (!/\.html(#|$)/.test(href) && !/^\.\/(#|$)/.test(href)) return;
     var onHome = document.body.classList.contains('page-home');
-    if (onHome && href.indexOf('index.html#') === 0){
+    if (onHome && /^(\.\/|index\.html)#/.test(href)){
       var t = document.getElementById(href.split('#')[1]);
       if (t){ ev.preventDefault(); t.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); }
       return;

@@ -55,6 +55,7 @@ Tokens live in `:root` in `styles.css`:
 Type: Inter from Google Fonts, weights 500/700/900. Headings use Inter Black (900), uppercase on title cards. Per-project accent colors are in `projects.json`, applied as `--accent` on the title card.
 
 Conventions:
+- Link to the home page as `./` (and `./#work`, `./#about`), never `index.html`, so the address bar shows the bare domain. An inline script in `HEAD` also strips `/index.html` from the URL if someone lands on it directly.
 - BEM-ish class names (`.titlecard__title`, `.project__head`).
 - Mobile first, fluid sizes with `clamp()`/`min()`. There must be no horizontal scroll at 390px.
 - Keep the home hero geometry matched to Figma. At a 1440px viewport, the hero is 1047px tall, with the name at y=707 and 970×693 cards with 142px gaps, as in frame `35:3`.
@@ -75,7 +76,7 @@ Conventions:
 - **Images are 1x renders** (1440px wide max). The cloud environment couldn't reach Figma's asset URLs, so masters were exported through Figma's screenshot renderer. If you can export 2x masters from Figma, drop them into `source/images/` with the same names, add 2880 to `widths()` in `optimize_images.py`, and run `make all`.
 - `source/images/home-hero.png` is a composite: texture + portrait, with the bottom faded to `#080808` behind the name. Re-export it from frame `35:3` if the hero changes.
 - The **About copy, the Experimental blurb/tags, the "Holiday Bottle Drive" name and the per-project accent colors** were drafted by Claude. Amar should review and replace them.
-- **Hosting**: GitHub Pages via `.github/workflows/pages.yml`, which publishes `site/` on every push to `main` (repo `naughtypalettes/madebyamar`). Pages "Source" must be set to "GitHub Actions" in repo settings. Run `make build` (not `make preview`) before committing so `main` keeps the AVIF markup.
+- **Hosting**: GitHub Pages via `.github/workflows/pages.yml`, which publishes `site/` on every push to `main` (repo `naughtypalettes/madebyamar`), served on the custom domain https://madebyamar.co. With an Actions deploy the domain lives in Settings → Pages, so no `CNAME` file is needed in `site/`. All asset paths are relative, so the site works at the domain root or a subpath. Pages "Source" must be set to "GitHub Actions" in repo settings. Run `make build` (not `make preview`) before committing so `main` keeps the AVIF markup.
 
 ## claude.ai artifact preview
 

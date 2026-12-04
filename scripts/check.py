@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+"""Sanity-check the built site: every local src/srcset/href in site/*.html must exist,
+and every image in data/images.json must have its AVIF + WebP files. Exits 1 on problems."""
+import json, pathlib, re, sys
+from html.parser import HTMLParser
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE = ROOT / "site"
+bad = []
+
+class Refs(HTMLParser):
+    def __init__(self): super().__init__(); self.refs = []
+    def handle_starttag(self, tag, attrs):
+        for k, v in attrs:
+            if not v: continue
+            if k in ("src", "href"): self.refs.append(v)
+            elif k == "srcset": self.refs += [c.strip().split(" ")[0] for c in v.split(",")]
+
+for page in sorted(SITE.glob("*.html")):
+    p = Refs(); p.feed(page.read_text())
+    for ref in p.refs:
+        if re.match(r"^(https?:|mailto:|#|data:)", ref): continue
+        path, _, frag = ref.partition("#")
+        if path and not (SITE / path).exists(): bad.append(f"{page.name}: missing {ref}")
+
+for name, d in json.loads((ROOT / "data/images.json").read_text()).items():
+    for w in d["sizes"]:
+        for ext in ("avif", "webp"):
+            if not (SITE / "img" / f"{name}-{w}.{ext}").exists(): bad.append(f"images.json: missing img/{name}-{w}.{ext}")
+
+print("\n".join(bad[:25] + ([f"... and {len(bad)-25} more"] if len(bad) > 25 else [])) if bad else "OK: all local references resolve")
+sys.exit(1 if bad else 0)

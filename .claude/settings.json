@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(make images)",
+      "Bash(make build)",
+      "Bash(make preview)",
+      "Bash(make check)",
+      "Bash(make all)",
+      "Bash(python3 scripts/build.py:*)",
+      "Bash(python3 scripts/check.py)",
+      "Bash(python3 scripts/optimize_images.py:*)"
+    ]
+  }
+}

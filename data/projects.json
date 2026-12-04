@@ -1,0 +1,128 @@
+{
+  "_comment": "One entry per case study, in display order. 'slug' is the image prefix in source/images (e.g. nswp-01.png); 'sections' has one alt-text label per image slice, in order; 'card' is the home-page card image name.",
+  "projects": [
+    {
+      "slug": "nswp",
+      "file": "nswp.html",
+      "title": "The Nomad Social Work Project",
+      "short": "The Nomad",
+      "client": "Homegrown Arts & Media Collective",
+      "year": "2026",
+      "blurb": "Campaign strategy and design system for Alberta's first embedded support program for the arts sector.",
+      "tags": [
+        "Campaign",
+        "Social system",
+        "Bilingual EN/FR",
+        "Landing page"
+      ],
+      "accent": "#fbdd49",
+      "card": "card-nswp",
+      "sections": [
+        "Hero",
+        "Overview",
+        "Burnout",
+        "Research",
+        "Principles",
+        "Brand mark",
+        "Palette",
+        "Photography",
+        "Social posts",
+        "The ask",
+        "Objections",
+        "Bilingual",
+        "Landing page",
+        "Closing"
+      ]
+    },
+    {
+      "slug": "sparks",
+      "file": "sparks.html",
+      "title": "SPARKS 2027",
+      "short": "SPARKS",
+      "client": "Homegrown Arts & Media Collective",
+      "year": "2026–27",
+      "blurb": "Launch campaign and social content system for a project-based mentorship program pairing Alberta's emerging storytellers with working mentors.",
+      "tags": [
+        "Campaign strategy",
+        "Art direction",
+        "Social design",
+        "Content planning"
+      ],
+      "accent": "#e8705f",
+      "card": "card-sparks",
+      "sections": [
+        "Hero",
+        "Overview",
+        "Exploration",
+        "Visual system",
+        "Launch carousel",
+        "Content series",
+        "Stories",
+        "Content planning",
+        "Credits"
+      ]
+    },
+    {
+      "slug": "bd",
+      "file": "bottle-drive.html",
+      "title": "Holiday Bottle Drive",
+      "short": "Bottle Drive",
+      "client": "Homegrown Arts & Media Collective",
+      "year": "2026",
+      "blurb": "Campaign strategy, pixel-art system, booking web app and print kit for a holiday bottle drive in Calgary & Red Deer.",
+      "tags": [
+        "Campaign",
+        "Web app",
+        "Print",
+        "Motion"
+      ],
+      "accent": "#f0c060",
+      "card": "card-bottle-drive",
+      "sections": [
+        "Cover",
+        "Overview",
+        "Challenge",
+        "Idea",
+        "Strategy",
+        "Simplify",
+        "Pixel world",
+        "Design language",
+        "Launch reel",
+        "Landing page",
+        "Booking app",
+        "Mobile",
+        "Print kit",
+        "Stickers",
+        "Built for trust",
+        "Goals",
+        "Thank you"
+      ]
+    },
+    {
+      "slug": "exp",
+      "file": "experimental.html",
+      "title": "Experimental",
+      "short": "Experimental",
+      "client": "Personal work",
+      "year": "Ongoing",
+      "blurb": "Poster experiments in collage, glitch and type. Where new ideas get tested before they reach client work.",
+      "tags": [
+        "Poster art",
+        "Collage",
+        "Typography"
+      ],
+      "accent": "#2508ff",
+      "card": "card-experimental",
+      "sections": [
+        "Poster 1",
+        "Poster 2",
+        "Poster 3",
+        "Poster 4",
+        "Poster 5",
+        "Poster 6",
+        "Poster 7",
+        "Poster 8"
+      ]
+    }
+  ]
+}

@@ -11,7 +11,7 @@ make images     # source/images/*.png -> site/img/ (AVIF + WebP, 3 widths) + dat
 make build      # data/*.json + templates in scripts/build.py -> site/*.html
 make preview    # same as build, WebP only (for the claude.ai artifact preview, see below)
 make check      # every local src/srcset/href in site/ must resolve; run after any change
-make serve      # http://localhost:8000
+make serve      # http://localhost:8000 (resolves /contact -> contact.html like Pages)
 ```
 
 To re-optimize only some images: `python3 scripts/optimize_images.py nswp-03 card-` (name prefixes).
@@ -27,7 +27,7 @@ site/                 deployable output: upload this folder as-is to any static 
 source/images/        lossless PNG masters (the only image inputs)
 data/projects.json    case-study content: titles, blurbs, tags, accent colors, alt text per slice
 data/images.json      GENERATED: master size + widths produced per image
-scripts/              build.py, optimize_images.py, check.py
+scripts/              build.py, optimize_images.py, check.py, serve.py
 ```
 
 Pages: `index.html` (hero, 4 project cards, About, footer), `nswp.html`, `sparks.html`, `bottle-drive.html`, `experimental.html` (case studies) and `contact.html`.
@@ -56,7 +56,8 @@ Tokens live in `:root` in `styles.css`:
 Type: Inter from Google Fonts, weights 500/700/900. Headings use Inter Black (900), uppercase on title cards. Per-project accent colors are in `projects.json`, applied as `--accent` on the title card.
 
 Conventions:
-- Link to the home page as `./` (and `./#work`, `./#about`), never `index.html`, so the address bar shows the bare domain. An inline script in `HEAD` also strips `/index.html` from the URL if someone lands on it directly.
+- Link to the home page as `./` (and `./#work`, `./#about`), never `index.html`, so the address bar shows the bare domain.
+- **Clean URLs**: pages are files like `contact.html`, but every link, canonical and `og:url` uses the bare path (`contact`, `https://madebyamar.co/nswp`). Build links with `url('contact.html')` in `build.py`. GitHub Pages serves `contact.html` at `/contact`, old `.html` links still load, and the inline `HEAD` script rewrites `/index.html` to `/` and `/x.html` to `/x` in the address bar. `make serve` (`scripts/serve.py`) resolves bare paths the same way; plain `python -m http.server` does not. `make preview` keeps `.html` links because artifact hosting can't resolve bare paths.
 - BEM-ish class names (`.titlecard__title`, `.project__head`).
 - Mobile first, fluid sizes with `clamp()`/`min()`. There must be no horizontal scroll at 390px.
 - Keep the home hero geometry matched to Figma. At a 1440px viewport, the hero is 1047px tall, with the name at y=707 and 970×693 cards with 142px gaps, as in frame `35:3`.

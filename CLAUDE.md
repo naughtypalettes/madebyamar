@@ -31,7 +31,7 @@ data/images.json      GENERATED: master size + widths produced per image
 scripts/              build.py, optimize_images.py, check.py, serve.py
 ```
 
-Pages: `index.html` (hero, 4 project cards, About, footer), `nswp.html`, `sparks.html`, `bottle-drive.html`, `experimental.html` (case studies) and `contact.html`.
+Pages: `index.html` (hero, pitch + CTAs, 4 project cards, client quotes, About, FAQ, footer), `thanks.html` (after a form send, noindex), `nswp.html`, `sparks.html`, `bottle-drive.html`, `experimental.html` (case studies) and `contact.html`.
 
 ## How content flows
 
@@ -72,7 +72,14 @@ Conventions:
 
 ## Contact form
 
-`contact.html` builds a `mailto:hello@madebyamar.co` link (subject and body prefilled) in `main.js` after client-side validation. The no-JS fallback is a `mailto:` form action. The plan is to swap in a real form service (Netlify Forms, Formspree, etc.) once hosting is chosen. Keep the visible fallback email link either way.
+`contact.html` posts to Formspree when `FORMSPREE_ID` in `build.py` is set (the id after `/f/` in the endpoint): `main.js` sends it with `fetch` (`Accept: application/json`) and goes to `thanks.html` on success, so thank-you page views count inquiries in analytics. A `_gotcha` honeypot catches bots. While `FORMSPREE_ID` is empty, the form falls back to building a `mailto:hello@madebyamar.co` link, as before. Keep the visible fallback email link either way. Budget (CAD ranges) and timeline are optional dropdowns.
+
+## Analytics, quotes, CTAs
+
+- Cloudflare Web Analytics: `CF_BEACON` in `build.py`, added to every page's `<head>` in the production build only (not `make preview`). Page views only, no custom events.
+- Client quotes: `data/testimonials.json` (verbatim; don't reword). `pull` is a sentence from `quote` shown large, and it's removed from the body so it isn't read twice. Shown on home after the work; the entry with `"contact": true` also shows on the contact page.
+- `ctas()` in `build.py` is the "Book a 30-min call" + "Start a project" button pair used in the home pitch (under the hero, outside it so the Figma hero geometry is unchanged), at the end of every case study, and on `thanks.html`.
+- LinkedIn: `LINKEDIN` in `build.py`, linked in the footer.
 
 ## Known limitations and open items
 

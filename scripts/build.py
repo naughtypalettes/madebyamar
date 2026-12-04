@@ -28,6 +28,7 @@ def url(file):
 IM = json.loads((ROOT / "data/images.json").read_text())
 P = json.loads((ROOT / "data/projects.json").read_text())["projects"]
 FAQ = json.loads((ROOT / "data/faq.json").read_text())["faq"]
+QUOTES = json.loads((ROOT / "data/testimonials.json").read_text())["testimonials"]
 
 def pic(name, alt, sizes, cls='', lazy=True, prio=False):
     """Responsive <picture> for an image in data/images.json."""
@@ -51,12 +52,22 @@ CSS_V, JS_V = ver('styles.css'), ver('main.js')
 # Address-bar cleanup when someone lands on an old link: /index.html -> /, /contact.html -> /contact.
 STRIP=("(function(){var p=location.pathname,c=p.replace(/\\/index\\.html$/,'/')"+(".replace(/\\.html$/,'')" if CLEAN else "")+
        ";if(c!==p)history.replaceState(null,'',c+location.search+location.hash)})()")
-HEAD=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v={CSS_V}"><script>document.documentElement.classList.add('js');{STRIP}</script>'''
-NAV=f'<nav class="nav" aria-label="Main"><a class="nav__brand" href="./">MBA<span>+</span></a><ul><li><a href="./#work">Work</a></li><li><a href="./#about">About</a></li><li><a href="./#faq">FAQ</a></li><li><a class="nav__cta" href="{url('contact.html')}">Contact</a></li></ul></nav>'
-FOOT=f'''<footer class="footer"><div class="footer__inner"><p class="footer__big">Got a project?<br><a href="{url('contact.html')}">Let&#8217;s talk &rarr;</a></p><ul class="footer__links"><li><a href="mailto:hello@madebyamar.co">hello@madebyamar.co</a></li><li><a href="https://instagram.com/madebyamar.co" rel="noopener">Instagram @madebyamar.co</a></li><li><a href="https://x.com/madebyamar" rel="noopener">X @madebyamar</a></li></ul><p class="footer__small">&copy; 2026 Amar Elkaz &middot; MadeByAmar</p></div></footer>'''
-TAIL=f'<script src="main.js?v={JS_V}" defer></script></body></html>\n'
 CALENDLY='https://calendly.com/madebyamarco/30min'
+LINKEDIN='https://linkedin.com/in/amar-elkaz'
+# Formspree form ID (the part after /f/ in https://formspree.io/f/<id>). While it's empty the
+# contact form falls back to opening the visitor's mail app (mailto:), as before.
+FORMSPREE_ID=''
+# Cloudflare Web Analytics: production build only (the artifact preview can't load it).
+CF_BEACON='<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "aae81e53485e4f93b0b35543e644a32a"}\'></script>' if CLEAN else ''
+HEAD=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v={CSS_V}"><script>document.documentElement.classList.add('js');{STRIP}</script>{CF_BEACON}'''
+NAV=f'<nav class="nav" aria-label="Main"><a class="nav__brand" href="./">MBA<span>+</span></a><ul><li><a href="./#work">Work</a></li><li><a href="./#about">About</a></li><li><a href="./#faq">FAQ</a></li><li><a class="nav__cta" href="{url('contact.html')}">Contact</a></li></ul></nav>'
+FOOT=f'''<footer class="footer"><div class="footer__inner"><p class="footer__big">Got a project?<br><a href="{url('contact.html')}">Let&#8217;s talk &rarr;</a></p><ul class="footer__links"><li><a href="mailto:hello@madebyamar.co">hello@madebyamar.co</a></li><li><a href="{LINKEDIN}" rel="noopener">LinkedIn</a></li><li><a href="https://instagram.com/madebyamar.co" rel="noopener">Instagram @madebyamar.co</a></li><li><a href="https://x.com/madebyamar" rel="noopener">X @madebyamar</a></li></ul><p class="footer__small">&copy; 2026 Amar Elkaz &middot; MadeByAmar</p></div></footer>'''
+TAIL=f'<script src="main.js?v={JS_V}" defer></script></body></html>\n'
 def esc(s): return s.replace('&','&amp;')
+def ctas(book='Book a 30-min call', start='Start a project'):
+    """The two next steps offered everywhere: book a call, or write in."""
+    return (f'<div class="ctas"><a class="btn" href="{url('contact.html')}#book">{book} &rarr;</a>'
+            f'<a class="btn btn--ghost" href="{url('contact.html')}">{start}</a></div>')
 # <title>, description and social (Open Graph / Twitter) tags for one page.
 # Home is the full site name; every other page is "Page | Amar Elkaz".
 SITE_URL='https://madebyamar.co/'
@@ -99,6 +110,11 @@ for n,p in enumerate(P):
 <main id="work" class="case{" case--grid" if grid else ""}" aria-label="{esc(p["title"])} case study">
 {chr(10).join(imgs)}
 </main>
+<section class="endcta reveal" aria-labelledby="endcta-title">
+  <h2 id="endcta-title" class="endcta__title">Have a project like this <span>in mind?</span></h2>
+  <p class="endcta__blurb">Tell me what you&#8217;re working on, or book a free 30-minute call to talk it through.</p>
+  {ctas()}
+</section>
 <a class="next" href="{url(nxt['file'])}"><span>Next project</span>{esc(nxt['short'])} &rarr;</a>
 {FOOT}
 {TAIL}'''
@@ -109,6 +125,11 @@ for n,p in enumerate(P):
     <header class="project__head"><span class="project__num">{n+1:02d}</span><h2 class="project__title">{esc(p["title"])}</h2><ul class="project__tags">{''.join(f"<li>{esc(t)}</li>" for t in p["tags"][:3])}</ul></header>
     <a class="card" href="{url(p['file'])}" aria-label="View {esc(p['title'])} case study">{pic(p['card'],"",CARD,lazy=n>0)}<span class="card__cta">View case study &rarr;</span></a>
   </article>''')
+# Client quotes (data/testimonials.json): the pull line large, then the rest of the quote
+# (the pull sentence is taken out of the body so it isn't read twice).
+def body(t): return [x for x in (q.replace(t['pull'],'',1).strip() for q in t['quote']) if x]
+def who(t): return f'<cite class="quote__who"><b>{t["name"]}</b>' + (f'<span>{t["role"]}</span>' if t.get('role') else '') + '</cite>'
+quotes='\n'.join(f'''    <figure class="quote reveal"><blockquote><p class="quote__pull">&#8220;{t["pull"]}&#8221;</p>{''.join(f'<p>{x}</p>' for x in body(t))}</blockquote><figcaption>{who(t)}</figcaption></figure>''' for t in QUOTES)
 # FAQ (data/faq.json): native <details> accordions, so it works without JS and with
 # keyboard/screen readers. FAQPage JSON-LD mirrors the same text for search and AI answers.
 # Page links in answers are written as "contact.html" and pass through url() like every other link.
@@ -130,9 +151,22 @@ home=f'''{HEAD}{meta(SITE_NAME, "Portfolio of Amar Elkaz, a digital marketing st
     <p class="hero__role anim" style="--d:.6s">Digital Marketing Strategist &amp; Brand Designer</p>
   </div>
 </header>
+<section class="pitch" aria-label="What I do">
+  <p class="pitch__line anim" style="--d:.8s">I plan and design campaigns for arts organizations, nonprofits and small teams, <span>from the strategy to every piece that ships.</span></p>
+  <div class="anim" style="--d:.95s">{ctas().replace(f'href="{url("contact.html")}">Start a project', 'href="./#work">See the work')}</div>
+</section>
 <main>
 <section id="work" class="work" aria-label="Selected work">
 {chr(10).join(cards)}
+</section>
+<section class="quotes" aria-labelledby="quotes-title">
+  <div class="quotes__head reveal">
+    <p class="badge"><span class="badge__plus">+</span><span>Kind<br>words</span></p>
+    <h2 id="quotes-title" class="quotes__title">From the people <span>I work with.</span></h2>
+  </div>
+  <div class="quotes__list">
+{quotes}
+  </div>
 </section>
 <section id="about" class="about" aria-labelledby="about-title">
   <div class="about__grid">
@@ -165,6 +199,11 @@ home=f'''{HEAD}{meta(SITE_NAME, "Portfolio of Amar Elkaz, a digital marketing st
 {TAIL}'''
 (SITE / 'index.html').write_text(home)
 
+FORMSPREE=f'https://formspree.io/f/{FORMSPREE_ID}' if FORMSPREE_ID else ''
+form_attrs=(f'action="{FORMSPREE}" method="post" data-thanks="{url("thanks.html")}"' if FORMSPREE
+            else 'action="mailto:hello@madebyamar.co" method="post" enctype="text/plain"')
+cq=next((t for t in QUOTES if t.get('contact')), None)
+contact_quote=(f'''      <figure class="cquote anim" style="--d:.9s"><blockquote>&#8220;{cq["pull"]}&#8221;</blockquote><figcaption>{who(cq)}</figcaption></figure>''' if cq else '')
 contact=f'''{HEAD}{meta('Contact | Amar Elkaz', "Start a project with Amar Elkaz, or book a 30-minute call.", url('contact.html'))}</head><body class="page-contact">
 {NAV}
 <main class="contact">
@@ -174,11 +213,14 @@ contact=f'''{HEAD}{meta('Contact | Amar Elkaz', "Start a project with Amar Elkaz
       <p class="badge"><span class="badge__plus">+</span><span>Let&#8217;s<br>talk</span></p>
       <h1 class="titlecard__title" style="--accent:var(--yellow)">{words("Start a project")}</h1>
       <p class="titlecard__blurb anim" style="--d:.5s">Tell me what you&#8217;re working on. I usually reply within two business days.</p>
-      <p class="contact__direct anim" style="--d:.65s">Prefer email? <a href="mailto:hello@madebyamar.co">hello@madebyamar.co</a></p>
-      <p class="contact__direct anim" style="--d:.75s">Rather talk it through? <a href="#book">Book a 30-minute call &darr;</a></p>
-      <p class="contact__direct anim" style="--d:.85s">Questions first? <a href="./#faq">Read the FAQ &rarr;</a></p>
+      <p class="anim" style="--d:.6s"><a class="btn btn--ghost contact__book" href="#book">Rather talk? Book a 30-min call &darr;</a></p>
+      <p class="contact__direct anim" style="--d:.7s">Prefer email? <a href="mailto:hello@madebyamar.co">hello@madebyamar.co</a></p>
+      <p class="contact__direct anim" style="--d:.8s">Questions first? <a href="./#faq">Read the FAQ &rarr;</a></p>
+{contact_quote}
     </div>
-    <form class="form anim" style="--d:.4s" id="contact-form" action="mailto:hello@madebyamar.co" method="post" enctype="text/plain" novalidate>
+    <form class="form anim" style="--d:.4s" id="contact-form" {form_attrs} novalidate>
+      <input type="hidden" name="_subject" value="New project inquiry (madebyamar.co)">
+      <div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" name="_gotcha" tabindex="-1" autocomplete="off"></div>
       <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
       <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="f-org">Organization <span>(optional)</span></label><input id="f-org" name="organization" autocomplete="organization"></div>
@@ -190,6 +232,10 @@ contact=f'''{HEAD}{meta('Contact | Amar Elkaz', "Start a project with Amar Elkaz
         <label><input type="checkbox" name="needs" value="Print"><span>Print</span></label>
         <label><input type="checkbox" name="needs" value="Motion"><span>Motion</span></label>
       </div></fieldset>
+      <div class="field2">
+        <div class="field"><label for="f-budget">Budget <span>(CAD)</span></label><select id="f-budget" name="budget"><option value="">Choose a range</option><option>Under $1,500</option><option>$1,500&#8211;$3,000</option><option>$3,000&#8211;$5,000</option><option>$5,000+</option><option>Not sure yet</option></select></div>
+        <div class="field"><label for="f-when">Timeline</label><select id="f-when" name="timeline"><option value="">Choose one</option><option>As soon as possible</option><option>In 1&#8211;3 months</option><option>In 3+ months</option><option>Just exploring</option></select></div>
+      </div>
       <div class="field"><label for="f-msg">Tell me about the project</label><textarea id="f-msg" name="message" rows="6" required></textarea></div>
       <button class="btn" type="submit">Send message &rarr;</button>
       <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
@@ -199,7 +245,7 @@ contact=f'''{HEAD}{meta('Contact | Amar Elkaz', "Start a project with Amar Elkaz
     <div class="book__head reveal">
       <p class="eyebrow">Or skip the email</p>
       <h2 class="book__title" id="book-title">Book a 30&#8209;minute call</h2>
-      <p class="book__blurb">Pick a time that works for you. We&#8217;ll talk through your project, goals and timeline.</p>
+      <p class="book__blurb">Free, no obligation. Calls run Monday to Friday: pick a time that works for you and we&#8217;ll talk through your project, goals and timeline.</p>
     </div>
     <div class="book__frame" data-calendly="{CALENDLY}?hide_gdpr_banner=1&amp;background_color=141414&amp;text_color=ffffff&amp;primary_color=fbdd49">
       <p class="book__fallback">The booking calendar loads here. If it doesn&#8217;t, <a href="{CALENDLY}" target="_blank" rel="noopener">open it on Calendly &rarr;</a></p>
@@ -209,4 +255,21 @@ contact=f'''{HEAD}{meta('Contact | Amar Elkaz', "Start a project with Amar Elkaz
 {FOOT}
 {TAIL}'''
 (SITE / 'contact.html').write_text(contact)
-print(f"Built {len(P)+2} pages into site/ ({'AVIF + WebP' if AVIF else 'WebP only'})")
+
+# Thank-you page after a Formspree submission. Its page views count sent inquiries in analytics.
+thanks=f'''{HEAD}{meta('Thanks | Amar Elkaz', "Your message is on its way.", url('thanks.html'))}<meta name="robots" content="noindex"></head><body class="page-contact">
+{NAV}
+<main class="contact thanks">
+  {pic("texture","",FULL,"titlecard__bg",lazy=False)}
+  <div class="thanks__inner">
+    <p class="badge"><span class="badge__plus">+</span><span>Message<br>sent</span></p>
+    <h1 class="titlecard__title" style="--accent:var(--yellow)">{words("Thanks, talk soon")}</h1>
+    <p class="titlecard__blurb anim" style="--d:.5s">Your message is in my inbox. I usually reply within two business days.</p>
+    <p class="titlecard__blurb anim" style="--d:.65s">Want to talk sooner? Book a free 30-minute call, Monday to Friday.</p>
+    <div class="anim" style="--d:.8s">{ctas().replace(f'href="{url("contact.html")}">Start a project', 'href="./#work">Back to the work')}</div>
+  </div>
+</main>
+{FOOT}
+{TAIL}'''
+(SITE / 'thanks.html').write_text(thanks)
+print(f"Built {len(P)+3} pages into site/ ({'AVIF + WebP' if AVIF else 'WebP only'})")

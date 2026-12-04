@@ -43,6 +43,22 @@ FOOT='''<footer class="footer"><div class="footer__inner"><p class="footer__big"
 TAIL=f'<script src="main.js?v={JS_V}" defer></script></body></html>\n'
 CALENDLY='https://calendly.com/madebyamarco/30min'
 def esc(s): return s.replace('&','&amp;')
+# <title>, description and social (Open Graph / Twitter) tags for one page.
+# Home is the full site name; every other page is "Page | Amar Elkaz".
+SITE_URL='https://madebyamar.co/'
+SITE_NAME='Amar Elkaz | Digital Marketing Strategist + Brand Designer'
+def meta(title, desc, path='', image='home-hero'):
+    a=lambda v: v.replace('&','&amp;').replace('"','&quot;')
+    img=IM[image]; w=img['sizes'][-1]; h=round(img['h']*w/img['w'])
+    return (f'<title>{esc(title)}</title><meta name="description" content="{a(desc)}">'
+            f'<link rel="canonical" href="{SITE_URL}{path}">'
+            f'<meta property="og:type" content="website"><meta property="og:site_name" content="Amar Elkaz">'
+            f'<meta property="og:title" content="{a(title)}"><meta property="og:description" content="{a(desc)}">'
+            f'<meta property="og:url" content="{SITE_URL}{path}">'
+            f'<meta property="og:image" content="{SITE_URL}img/{image}-{w}.webp"><meta property="og:image:width" content="{w}"><meta property="og:image:height" content="{h}">'
+            f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@madebyamar">'
+            f'<meta name="twitter:title" content="{a(title)}"><meta name="twitter:description" content="{a(desc)}">'
+            f'<meta name="twitter:image" content="{SITE_URL}img/{image}-{w}.webp">')
 def words(t): return ' '.join(f'<span class="w"><span>{esc(w)}</span></span>' for w in t.split())
 for n,p in enumerate(P):
     nxt=P[(n+1)%len(P)]
@@ -53,7 +69,7 @@ for n,p in enumerate(P):
         alt=f'{esc(p["title"])}: {nm}'
         imgs.append('  '+pic(f"{p['slug']}-{i:02d}", alt, HALF if grid else FULL, 'reveal', lazy=i>(2 if grid else 1), prio=i==1))
     tags=''.join(f'<li>{esc(t)}</li>' for t in p['tags'])
-    html=f'''{HEAD}<title>{esc(p["title"])}</title></head><body class="page-case">
+    html=f'''{HEAD}{meta(f'{p["title"]} | Amar Elkaz', p["blurb"], p["file"], p["card"])}</head><body class="page-case">
 {NAV}
 <section class="titlecard" style="--accent:{p['accent']}" aria-labelledby="tc-title">
   {pic("texture","",FULL,"titlecard__bg",lazy=False)}
@@ -79,8 +95,7 @@ for n,p in enumerate(P):
     <header class="project__head"><span class="project__num">{n+1:02d}</span><h2 class="project__title">{esc(p["title"])}</h2><ul class="project__tags">{''.join(f"<li>{esc(t)}</li>" for t in p["tags"][:3])}</ul></header>
     <a class="card" href="{p['file']}" aria-label="View {esc(p['title'])} case study">{pic(p['card'],"",CARD,lazy=n>0)}<span class="card__cta">View case study &rarr;</span></a>
   </article>''')
-home=f'''{HEAD}<title>Amar Elkaz Portfolio</title>
-<meta name="description" content="Amar Elkaz, digital marketing strategist and brand designer."></head><body class="page-home">
+home=f'''{HEAD}{meta(SITE_NAME, "Portfolio of Amar Elkaz, a digital marketing strategist and brand designer. Campaign strategy, brand systems and social content.")}</head><body class="page-home">
 {NAV}
 <header class="hero">
   {pic("home-hero","Portrait of Amar Elkaz",FULL,"hero__bg",lazy=False,prio=True)}
@@ -113,8 +128,7 @@ home=f'''{HEAD}<title>Amar Elkaz Portfolio</title>
 {TAIL}'''
 (SITE / 'index.html').write_text(home)
 
-contact=f'''{HEAD}<title>Contact Amar Elkaz</title>
-<meta name="description" content="Start a project with Amar Elkaz."></head><body class="page-contact">
+contact=f'''{HEAD}{meta('Contact | Amar Elkaz', "Start a project with Amar Elkaz, or book a 30-minute call.", 'contact.html')}</head><body class="page-contact">
 {NAV}
 <main class="contact">
   {pic("texture","",FULL,"titlecard__bg",lazy=False)}

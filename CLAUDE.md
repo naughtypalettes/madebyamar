@@ -38,6 +38,7 @@ Pages: `index.html` (hero, 4 project cards, About, footer), `nswp.html`, `sparks
 - **Home hero, About, Contact, nav, footer**: these templates are f-strings near the bottom of `scripts/build.py` (`HEAD`, `NAV`, `FOOT`, `home`, `contact`).
 - **Grid layout**: `"layout": "grid"` on a project shows its slices in a 2-column grid (1 column under 700px), with `HALF` sizes; Experimental uses it.
 - **Adding a case study**: add the PNG slices and a `card-<name>.png` (970×693) to `source/images/`. Add an entry to `projects.json` with a new `file` name. Then run `make all`.
+- **Titles and social tags**: every page's `<title>`, description, canonical, Open Graph and Twitter tags come from `meta()` in `build.py`. The home title is `SITE_NAME` ("Amar Elkaz | Digital Marketing Strategist + Brand Designer"); other pages are "Page | Amar Elkaz", with the project blurb as description and its card as share image.
 - **Cache busting**: `HEAD`/`TAIL` link `styles.css?v=<hash>` and `main.js?v=<hash>` (content hash), so run `make build` after editing either file, or browsers may keep the old copy.
 - **Images in templates**: always use `pic(name, alt, sizes, cls, lazy, prio)`. It emits `<picture>` with an AVIF `<source>`, a WebP `srcset` and width/height. Use `prio=True` only for the page's LCP image (the first one above the fold). Sizes presets: `FULL` (full-bleed, max 1440) and `CARD` (970 cards).
 

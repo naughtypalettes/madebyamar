@@ -91,7 +91,7 @@ for n,p in enumerate(P):
     grid=p.get('layout')=='grid'   # "layout": "grid" in projects.json = 2-column grid
     imgs=[]
     for i,nm in enumerate(names,1):
-        alt=f'{esc(p["title"])}: {nm}'
+        alt=esc(p['alts'][i-1]).replace('"','&quot;') if p.get('alts') else f'{esc(p["title"])}: {nm}'
         imgs.append('  '+pic(f"{p['slug']}-{i:02d}", alt, HALF if grid else FULL, 'reveal', lazy=i>(2 if grid else 1), prio=i==1))
     tags=''.join(f'<li>{esc(t)}</li>' for t in p['tags'])
     html=f'''{HEAD}{meta(f'{p["title"]} | Amar Elkaz', p["blurb"], url(p["file"]), p["card"])}</head><body class="page-case">

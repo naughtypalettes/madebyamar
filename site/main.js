@@ -43,12 +43,19 @@
   // returning via back/forward cache: clear the fade-out state
   window.addEventListener('pageshow', function(){ document.body.classList.remove('leaving'); });
 })();
-// contact form -> mailto
+// contact form: posts to Formspree when the form has data-thanks (FORMSPREE_ID set in build.py),
+// otherwise builds a mailto: link. Either way the visible email address stays as a fallback.
 (function(){
   var form = document.getElementById('contact-form');
   if (!form) return;
   var status = document.getElementById('form-status');
+  var btn = form.querySelector('button[type="submit"]');
   var TO = 'hello@madebyamar.co';
+  var thanks = form.getAttribute('data-thanks');
+  function fail(msg){
+    status.className = 'form__status err';
+    status.innerHTML = msg.trim() + ' You can also write to <a href="mailto:' + TO + '">' + TO + '</a>.';
+  }
   form.addEventListener('submit', function(ev){
     ev.preventDefault();
     var bad = null;
@@ -62,9 +69,26 @@
     var d = new FormData(form);
     var needs = d.getAll('needs');
     var subject = 'New project inquiry from ' + d.get('name') + (d.get('organization') ? ' (' + d.get('organization') + ')' : '');
+    if (thanks){
+      if (d.get('_gotcha')){ location.href = thanks; return; }   // bot filled the honeypot
+      d.set('_subject', subject);
+      d.delete('needs'); d.set('needs', needs.join(', '));
+      btn.disabled = true; status.className = 'form__status'; status.textContent = 'Sending\u2026';
+      fetch(form.action, {method: 'POST', body: d, headers: {'Accept': 'application/json'}})
+        .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return {ok: r.ok, j: j}; }); })
+        .then(function(res){
+          if (res.ok){ location.href = thanks; return; }
+          var errs = (res.j && res.j.errors || []).map(function(e){ return e.message; }).join(' ');
+          btn.disabled = false; fail('Sorry, that didn\u2019t send. ' + (errs ? errs + ' ' : ''));
+        })
+        .catch(function(){ btn.disabled = false; fail('Sorry, that didn\u2019t send. Check your connection and try again.'); });
+      return;
+    }
     var body = 'Name: ' + d.get('name') + '\nEmail: ' + d.get('email') +
       (d.get('organization') ? '\nOrganization: ' + d.get('organization') : '') +
-      (needs.length ? '\nNeeds: ' + needs.join(', ') : '') + '\n\n' + d.get('message');
+      (needs.length ? '\nNeeds: ' + needs.join(', ') : '') +
+      (d.get('budget') ? '\nBudget: ' + d.get('budget') : '') +
+      (d.get('timeline') ? '\nTimeline: ' + d.get('timeline') : '') + '\n\n' + d.get('message');
     var href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     var a = document.createElement('a'); a.href = href; a.target = '_top'; a.rel = 'noopener';
     document.body.appendChild(a); a.click(); a.remove();

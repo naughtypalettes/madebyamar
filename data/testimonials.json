@@ -1,0 +1,26 @@
+{
+  "_note": "Client quotes, shown on the home page (after the work) and, for the entry with \"contact\": true, on the contact page. \"pull\" is a sentence taken word for word from \"quote\", shown large. \"role\" is the line under the name; leave it empty if unknown. Quotes are verbatim from Amar (2026-12-04): don't reword them.",
+  "testimonials": [
+    {
+      "name": "Guillermo Barraza",
+      "role": "Homegrown Arts &amp; Media Collective",
+      "contact": true,
+      "pull": "Small non-profits need marketers who can do a lot with a little, and Amar makes it look easy.",
+      "quote": [
+        "I&#8217;ve worked with Amar since he joined Homegrown Arts &amp; Media Collective as our Digital Marketing Coordinator in the summer of 2026.",
+        "Small non-profits need marketers who can do a lot with a little, and Amar makes it look easy. He brings agency experience, from campaign strategy to analytics, and shapes it into plans that fit our size and our niche community.",
+        "Since joining us, he has run ongoing awareness campaigns that have grown our following and extended our reach beyond Calgary. He&#8217;s also built reusable templates for our newsletter and social channels, and helped sharpen our digital voice.",
+        "What stands out most is how he works with people. He listens first and asks sharp questions. He stays calm under pressure and turns feedback around quickly.",
+        "Any team looking for a thoughtful, data-literate marketer who cares about the people behind the content would be lucky to have him."
+      ]
+    },
+    {
+      "name": "Hannah Cawsey",
+      "role": "",
+      "pull": "Amar is a highly efficient and self-directed creator who consistently delivers on-brand content with minimal need for revisions.",
+      "quote": [
+        "Amar is a highly efficient and self-directed creator who consistently delivers on-brand content with minimal need for revisions. From the moment he was hired, he seamlessly adapted to our brand guidelines, operating with an independence that allowed me to reclaim time for my own priorities. Beyond his exceptional output, Amar is a proactive team player who is always eager to learn, take on new challenges, and support both his peers and management."
+      ]
+    }
+  ]
+}

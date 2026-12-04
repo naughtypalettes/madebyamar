@@ -37,6 +37,7 @@ Pages: `index.html` (hero, 4 project cards, About, footer), `nswp.html`, `sparks
 - **Case studies**: edit `data/projects.json`, then `make build`. Each project has a `slug` that is the image prefix. Its images are `source/images/<slug>-01.png`, `-02.png` and so on, stacked in order. `sections` holds one alt-text label per slice, so its length must equal the number of slices. Order in the array is the display order and the "Next project" chain.
 - **Home hero, About, Contact, nav, footer**: these templates are f-strings near the bottom of `scripts/build.py` (`HEAD`, `NAV`, `FOOT`, `home`, `contact`).
 - **Adding a case study**: add the PNG slices and a `card-<name>.png` (970×693) to `source/images/`. Add an entry to `projects.json` with a new `file` name. Then run `make all`.
+- **Cache busting**: `HEAD`/`TAIL` link `styles.css?v=<hash>` and `main.js?v=<hash>` (content hash), so run `make build` after editing either file, or browsers may keep the old copy.
 - **Images in templates**: always use `pic(name, alt, sizes, cls, lazy, prio)`. It emits `<picture>` with an AVIF `<source>`, a WebP `srcset` and width/height. Use `prio=True` only for the page's LCP image (the first one above the fold). Sizes presets: `FULL` (full-bleed, max 1440) and `CARD` (970 cards).
 
 ## Design system

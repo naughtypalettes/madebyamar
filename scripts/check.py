@@ -20,7 +20,7 @@ for page in sorted(SITE.glob("*.html")):
     p = Refs(); p.feed(page.read_text())
     for ref in p.refs:
         if re.match(r"^(https?:|mailto:|#|data:)", ref): continue
-        path, _, frag = ref.partition("#")
+        path, _, frag = ref.partition("#"); path = path.partition("?")[0]
         if path and not (SITE / path).exists(): bad.append(f"{page.name}: missing {ref}")
 
 for name, d in json.loads((ROOT / "data/images.json").read_text()).items():

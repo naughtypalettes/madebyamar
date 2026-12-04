@@ -119,3 +119,19 @@
     io.observe(box);
   } else load();
 })();
+
+// Case studies: sticky "Book a call" pill (CSS shows it on narrow screens only).
+(function(){
+  var pill = document.querySelector('.stickycta');
+  if (!pill || !('IntersectionObserver' in window)) return;
+  var vis = {};
+  var watch = ['.titlecard', '.endcta', '.footer'].map(function(s){ return document.querySelector(s); }).filter(Boolean);
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ vis[e.target.className.split(' ')[0]] = e.isIntersecting; });
+    var on = !vis.titlecard && !vis.endcta && !vis.footer;
+    pill.classList.toggle('show', on);
+    pill.setAttribute('aria-hidden', on ? 'false' : 'true');
+    pill.tabIndex = on ? 0 : -1;
+  });
+  watch.forEach(function(el){ io.observe(el); });
+})();

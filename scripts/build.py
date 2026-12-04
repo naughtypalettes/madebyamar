@@ -72,18 +72,21 @@ def ctas(book='Book a 30-min call', start='Start a project'):
 # Home is the full site name; every other page is "Page | Amar Elkaz".
 SITE_URL='https://madebyamar.co/'
 SITE_NAME='Amar Elkaz | Digital Marketing Strategist + Brand Designer'
-def meta(title, desc, path='', image='home-hero'):
+HOME_DESC=('Amar Elkaz is a digital marketing strategist and brand designer in Alberta. Campaign strategy, '
+           'brand systems, social content and landing pages for arts organizations, nonprofits and small teams.')
+def meta(title, desc, path='', image='og-home'):
     a=lambda v: v.replace('&','&amp;').replace('"','&quot;')
     img=IM[image]; w=img['sizes'][-1]; h=round(img['h']*w/img['w'])
+    ext='jpg' if image.startswith(('og-','card-')) else 'webp'   # share images ship a JPEG for LinkedIn
     return (f'<title>{esc(title)}</title><meta name="description" content="{a(desc)}">'
             f'<link rel="canonical" href="{SITE_URL}{path}">'
             f'<meta property="og:type" content="website"><meta property="og:site_name" content="Amar Elkaz">'
             f'<meta property="og:title" content="{a(title)}"><meta property="og:description" content="{a(desc)}">'
             f'<meta property="og:url" content="{SITE_URL}{path}">'
-            f'<meta property="og:image" content="{SITE_URL}img/{image}-{w}.webp"><meta property="og:image:width" content="{w}"><meta property="og:image:height" content="{h}">'
+            f'<meta property="og:image" content="{SITE_URL}img/{image}-{w}.{ext}"><meta property="og:image:width" content="{w}"><meta property="og:image:height" content="{h}">'
             f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@madebyamar">'
             f'<meta name="twitter:title" content="{a(title)}"><meta name="twitter:description" content="{a(desc)}">'
-            f'<meta name="twitter:image" content="{SITE_URL}img/{image}-{w}.webp">')
+            f'<meta name="twitter:image" content="{SITE_URL}img/{image}-{w}.{ext}">')
 def words(t): return ' '.join(f'<span class="w"><span>{esc(w)}</span></span>' for w in t.split())
 for n,p in enumerate(P):
     nxt=P[(n+1)%len(P)]
@@ -115,6 +118,7 @@ for n,p in enumerate(P):
   <p class="endcta__blurb">Tell me what you&#8217;re working on, or book a free 30-minute call to talk it through.</p>
   {ctas()}
 </section>
+<a class="stickycta" href="{url('contact.html')}#book" aria-hidden="true" tabindex="-1">Book a call &rarr;</a>
 <a class="next" href="{url(nxt['file'])}"><span>Next project</span>{esc(nxt['short'])} &rarr;</a>
 {FOOT}
 {TAIL}'''
@@ -142,7 +146,15 @@ def faq_body(q):
 def faq_text(q): return ' '.join([plain(q['a'])]+[plain(t).rstrip('.')+'.' for t in q.get('points',[])])
 faq_items='\n'.join(f'''    <details class="faq__item"><summary><span class="faq__q">{q["q"]}</span><span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__a">{faq_body(q)}</div></details>''' for q in FAQ)
 faq_ld=json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":plain(q["q"]),"acceptedAnswer":{"@type":"Answer","text":faq_text(q)}} for q in FAQ]},ensure_ascii=False).replace('</','<\\/')
-home=f'''{HEAD}{meta(SITE_NAME, "Portfolio of Amar Elkaz, a digital marketing strategist and brand designer. Campaign strategy, brand systems and social content.")}<script type="application/ld+json">{faq_ld}</script></head><body class="page-home">
+# Who this is, for search engines and AI answers: a ProfessionalService run by a Person.
+biz_ld=json.dumps({"@context":"https://schema.org","@type":"ProfessionalService","name":"MadeByAmar","url":SITE_URL,
+  "email":"hello@madebyamar.co","image":f"{SITE_URL}img/og-home-1200.jpg","priceRange":"$750–$5,000 CAD",
+  "description":HOME_DESC,"areaServed":{"@type":"AdministrativeArea","name":"Alberta, Canada"},
+  "knowsAbout":["Campaign strategy","Brand identity","Design systems","Social media content","Landing pages","Print design","Motion design"],
+  "founder":{"@type":"Person","name":"Amar Elkaz","jobTitle":"Digital Marketing Strategist and Brand Designer","url":SITE_URL,
+             "sameAs":[LINKEDIN,"https://instagram.com/madebyamar.co","https://x.com/madebyamar"]},
+  "sameAs":[LINKEDIN,"https://instagram.com/madebyamar.co","https://x.com/madebyamar"]},ensure_ascii=False).replace('</','<\\/')
+home=f'''{HEAD}{meta(SITE_NAME, HOME_DESC)}<script type="application/ld+json">{faq_ld}</script><script type="application/ld+json">{biz_ld}</script></head><body class="page-home">
 {NAV}
 <header class="hero">
   {pic("home-hero","Portrait of Amar Elkaz",FULL,"hero__bg",lazy=False,prio=True)}

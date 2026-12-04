@@ -111,7 +111,7 @@
         "Collage",
         "Typography"
       ],
-      "accent": "#2508ff",
+      "accent": "#fbdd49",
       "card": "card-experimental",
       "sections": [
         "Poster 1",
@@ -122,7 +122,8 @@
         "Poster 6",
         "Poster 7",
         "Poster 8"
-      ]
+      ],
+      "layout": "grid"
     }
   ]
 }

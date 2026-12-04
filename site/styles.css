@@ -31,6 +31,9 @@ a{color:inherit}
 /* Case study pages */
 .case{max-width:var(--maxw);margin:0 auto}
 .case img{width:100%;height:auto}
+.case--grid{display:grid;grid-template-columns:1fr;gap:clamp(8px,1.1vw,16px);padding:clamp(8px,1.1vw,16px)}
+.case--grid img{border-radius:calc(var(--radius) * .6)}
+@media (min-width:700px){.case--grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .back{position:fixed;top:16px;left:16px;z-index:10;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(8,8,8,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font:500 14px/1 Inter,system-ui,sans-serif;text-decoration:none;border:1px solid rgba(255,255,255,.18)}
 .back:hover{background:rgba(8,8,8,.9)}
 .next{display:block;text-align:center;padding:64px 16px 96px;font:900 clamp(28px,5vw,64px)/1.1 Inter,system-ui,sans-serif;text-decoration:none;text-transform:uppercase}

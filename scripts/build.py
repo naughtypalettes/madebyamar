@@ -30,6 +30,7 @@ def pic(name, alt, sizes, cls='', lazy=True, prio=False):
             f'<img{attrs} src="img/{name}-{big}.webp" srcset="{ss("webp")}" sizes="{sizes}" alt="{alt}" width="{big}" height="{h}" decoding="async"{extra}></picture>')
 
 FULL='(max-width: 1440px) 100vw, 1440px'
+HALF='(max-width: 699px) 100vw, (max-width: 1440px) 50vw, 720px'  # 2-column case grid
 CARD='(max-width: 1002px) calc(100vw - 32px), 970px'
 
 # Cache-busting: ?v=<content hash> changes whenever the file changes, so browsers never
@@ -46,10 +47,11 @@ def words(t): return ' '.join(f'<span class="w"><span>{esc(w)}</span></span>' fo
 for n,p in enumerate(P):
     nxt=P[(n+1)%len(P)]
     names=p['sections']
+    grid=p.get('layout')=='grid'   # "layout": "grid" in projects.json = 2-column grid
     imgs=[]
     for i,nm in enumerate(names,1):
         alt=f'{esc(p["title"])}: {nm}'
-        imgs.append('  '+pic(f"{p['slug']}-{i:02d}", alt, FULL, 'reveal', lazy=i>1, prio=i==1))
+        imgs.append('  '+pic(f"{p['slug']}-{i:02d}", alt, HALF if grid else FULL, 'reveal', lazy=i>(2 if grid else 1), prio=i==1))
     tags=''.join(f'<li>{esc(t)}</li>' for t in p['tags'])
     html=f'''{HEAD}<title>{esc(p["title"])}</title></head><body class="page-case">
 {NAV}
@@ -64,7 +66,7 @@ for n,p in enumerate(P):
   </div>
   <a class="scrollcue anim" style="--d:1.1s" href="#work" aria-label="Scroll to the case study"><span></span></a>
 </section>
-<main id="work" class="case" aria-label="{esc(p["title"])} case study">
+<main id="work" class="case{" case--grid" if grid else ""}" aria-label="{esc(p["title"])} case study">
 {chr(10).join(imgs)}
 </main>
 <a class="next" href="{nxt['file']}"><span>Next project</span>{esc(nxt['short'])} &rarr;</a>

@@ -181,3 +181,26 @@ html{scroll-behavior:smooth}
 @media (max-width:640px){.book__frame{height:1050px}}
 @media (max-width:480px){.nav ul a{padding:10px 11px}.nav__brand{padding:12px 14px}}
 .case picture,.card picture{display:block}
+/* FAQ (index.html#faq, content in data/faq.json): native <details>, open/close works without JS */
+.faq{max-width:1180px;margin:0 auto;padding:clamp(56px,7vw,112px) clamp(16px,4vw,48px) clamp(96px,10vw,160px);scroll-margin-top:72px;border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:start}
+.faq__head{position:sticky;top:clamp(96px,9vw,128px)}
+.faq__title{font:900 clamp(34px,4.6vw,64px)/1.02 Inter,sans-serif;text-transform:uppercase;margin-bottom:20px}
+.faq__title span{color:var(--yellow)}
+.faq__blurb{font:500 clamp(16px,1.4vw,19px)/1.6 Inter,sans-serif;color:rgba(255,255,255,.82);max-width:34ch;margin-bottom:24px}
+.faq__list{border-top:1px solid rgba(255,255,255,.14)}
+.faq__item{border-bottom:1px solid rgba(255,255,255,.14)}
+.faq__item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(20px,2.2vw,28px) 4px;font:700 clamp(18px,1.7vw,24px)/1.25 Inter,sans-serif;border-radius:12.5px;transition:color .2s}
+.faq__item summary::-webkit-details-marker{display:none}
+.faq__item summary:hover{color:var(--yellow)}
+.faq__item summary:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.faq__icon{position:relative;flex:none;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);transition:background .25s,transform .35s var(--ease)}
+.faq__icon::before,.faq__icon::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;background:currentColor;border-radius:2px}
+.faq__icon::after{transform:rotate(90deg)}
+.faq__item[open] .faq__icon{background:var(--yellow);color:var(--ink);transform:rotate(45deg)}
+.faq__a{padding:0 4px clamp(22px,2.4vw,30px)}
+.faq__a p{font:500 clamp(16px,1.3vw,18px)/1.65 Inter,sans-serif;color:rgba(255,255,255,.82);max-width:62ch}
+.faq__a strong{color:#fff}
+.faq__a a{color:var(--yellow)}
+@media (prefers-reduced-motion:no-preference){html.js .faq__item[open] .faq__a{animation:fadeup .45s var(--ease) both}}
+@media (max-width:860px){.faq{grid-template-columns:1fr}.faq__head{position:static}}
+@media (max-width:400px){.nav ul{gap:0}.nav ul a{padding:10px 9px;font-size:13px}.nav__brand{padding:12px 12px;font-size:18px}}

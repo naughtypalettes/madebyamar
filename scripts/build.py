@@ -13,7 +13,7 @@ contact.html at /contact, and links, canonical and og:url all use the bare form.
 .html links still load and the HEAD script trims .html from the address bar.
 The preview build keeps .html links because artifact hosting doesn't resolve bare paths.
 """
-import argparse, hashlib, json, pathlib
+import argparse, hashlib, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -27,6 +27,7 @@ def url(file):
     return file[:-5] if CLEAN and file.endswith('.html') else file
 IM = json.loads((ROOT / "data/images.json").read_text())
 P = json.loads((ROOT / "data/projects.json").read_text())["projects"]
+FAQ = json.loads((ROOT / "data/faq.json").read_text())["faq"]
 
 def pic(name, alt, sizes, cls='', lazy=True, prio=False):
     """Responsive <picture> for an image in data/images.json."""
@@ -51,7 +52,7 @@ CSS_V, JS_V = ver('styles.css'), ver('main.js')
 STRIP=("(function(){var p=location.pathname,c=p.replace(/\\/index\\.html$/,'/')"+(".replace(/\\.html$/,'')" if CLEAN else "")+
        ";if(c!==p)history.replaceState(null,'',c+location.search+location.hash)})()")
 HEAD=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v={CSS_V}"><script>document.documentElement.classList.add('js');{STRIP}</script>'''
-NAV=f'<nav class="nav" aria-label="Main"><a class="nav__brand" href="./">MBA<span>+</span></a><ul><li><a href="./#work">Work</a></li><li><a href="./#about">About</a></li><li><a class="nav__cta" href="{url('contact.html')}">Contact</a></li></ul></nav>'
+NAV=f'<nav class="nav" aria-label="Main"><a class="nav__brand" href="./">MBA<span>+</span></a><ul><li><a href="./#work">Work</a></li><li><a href="./#about">About</a></li><li><a href="./#faq">FAQ</a></li><li><a class="nav__cta" href="{url('contact.html')}">Contact</a></li></ul></nav>'
 FOOT=f'''<footer class="footer"><div class="footer__inner"><p class="footer__big">Got a project?<br><a href="{url('contact.html')}">Let&#8217;s talk &rarr;</a></p><ul class="footer__links"><li><a href="mailto:hello@madebyamar.co">hello@madebyamar.co</a></li><li><a href="https://instagram.com/madebyamar.co" rel="noopener">Instagram @madebyamar.co</a></li><li><a href="https://x.com/madebyamar" rel="noopener">X @madebyamar</a></li></ul><p class="footer__small">&copy; 2026 Amar Elkaz &middot; MadeByAmar</p></div></footer>'''
 TAIL=f'<script src="main.js?v={JS_V}" defer></script></body></html>\n'
 CALENDLY='https://calendly.com/madebyamarco/30min'
@@ -108,7 +109,15 @@ for n,p in enumerate(P):
     <header class="project__head"><span class="project__num">{n+1:02d}</span><h2 class="project__title">{esc(p["title"])}</h2><ul class="project__tags">{''.join(f"<li>{esc(t)}</li>" for t in p["tags"][:3])}</ul></header>
     <a class="card" href="{url(p['file'])}" aria-label="View {esc(p['title'])} case study">{pic(p['card'],"",CARD,lazy=n>0)}<span class="card__cta">View case study &rarr;</span></a>
   </article>''')
-home=f'''{HEAD}{meta(SITE_NAME, "Portfolio of Amar Elkaz, a digital marketing strategist and brand designer. Campaign strategy, brand systems and social content.")}</head><body class="page-home">
+# FAQ (data/faq.json): native <details> accordions, so it works without JS and with
+# keyboard/screen readers. FAQPage JSON-LD mirrors the same text for search and AI answers.
+# Page links in answers are written as "contact.html" and pass through url() like every other link.
+import html as _html
+def plain(t): return _html.unescape(re.sub(r'<[^>]+>','',t))
+def links(t): return re.sub(r'href="([\w-]+\.html)', lambda m: f'href="{url(m.group(1))}', t)
+faq_items='\n'.join(f'''    <details class="faq__item"><summary><span class="faq__q">{q["q"]}</span><span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__a"><p>{links(q["a"])}</p></div></details>''' for q in FAQ)
+faq_ld=json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":plain(q["q"]),"acceptedAnswer":{"@type":"Answer","text":plain(q["a"])}} for q in FAQ]},ensure_ascii=False).replace('</','<\\/')
+home=f'''{HEAD}{meta(SITE_NAME, "Portfolio of Amar Elkaz, a digital marketing strategist and brand designer. Campaign strategy, brand systems and social content.")}<script type="application/ld+json">{faq_ld}</script></head><body class="page-home">
 {NAV}
 <header class="hero">
   {pic("home-hero","Portrait of Amar Elkaz",FULL,"hero__bg",lazy=False,prio=True)}
@@ -136,6 +145,17 @@ home=f'''{HEAD}{meta(SITE_NAME, "Portfolio of Amar Elkaz, a digital marketing st
     <li><b>01</b>Campaign strategy</li><li><b>02</b>Brand &amp; design systems</li><li><b>03</b>Social content</li><li><b>04</b>Web &amp; landing pages</li><li><b>05</b>Print &amp; merch</li><li><b>06</b>Motion</li>
   </ul>
 </section>
+<section id="faq" class="faq" aria-labelledby="faq-title">
+  <div class="faq__head reveal">
+    <p class="badge"><span class="badge__plus">+</span><span>Good<br>questions</span></p>
+    <h2 id="faq-title" class="faq__title">Before you <span>ask.</span></h2>
+    <p class="faq__blurb">The things clients usually want to know before we start. Don&#8217;t see yours?</p>
+    <a class="btn" href="{url('contact.html')}">Ask me directly &rarr;</a>
+  </div>
+  <div class="faq__list reveal">
+{faq_items}
+  </div>
+</section>
 </main>
 {FOOT}
 {TAIL}'''
@@ -152,6 +172,7 @@ contact=f'''{HEAD}{meta('Contact | Amar Elkaz', "Start a project with Amar Elkaz
       <p class="titlecard__blurb anim" style="--d:.5s">Tell me what you&#8217;re working on. I usually reply within two business days.</p>
       <p class="contact__direct anim" style="--d:.65s">Prefer email? <a href="mailto:hello@madebyamar.co">hello@madebyamar.co</a></p>
       <p class="contact__direct anim" style="--d:.75s">Rather talk it through? <a href="#book">Book a 30-minute call &darr;</a></p>
+      <p class="contact__direct anim" style="--d:.85s">Questions first? <a href="./#faq">Read the FAQ &rarr;</a></p>
     </div>
     <form class="form anim" style="--d:.4s" id="contact-form" action="mailto:hello@madebyamar.co" method="post" enctype="text/plain" novalidate>
       <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>

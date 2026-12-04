@@ -21,6 +21,7 @@ def widths(name, w):
     if name.startswith("card-"): ws = [485, 970]
     elif name == "about-portrait": ws = [360, 720, 1080]
     elif name in ("home-hero", "texture"): ws = [720, 1080, 1440]
+    elif name.startswith("og-"): ws = [1200]   # social share cards (1200x630)
     else: ws = [480, 960, 1440]          # case-study slices and posters
     return [x for x in ws if x <= w] or [w]
 
@@ -33,6 +34,8 @@ def job(path):
         r = im if w == im.width else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
         r.save(OUT / f"{name}-{w}.avif", quality=48 if busy else 58, speed=6)
         r.save(OUT / f"{name}-{w}.webp", quality=72 if busy else 80, method=6)
+        if name.startswith(("og-", "card-")) and w == max(widths(name, im.width)):   # share images also get a JPEG: some apps (LinkedIn) won't show WebP previews
+            r.save(OUT / f"{name}-{w}.jpg", quality=86, optimize=True, progressive=True)
         out["sizes"].append(w)
     return name, out
 

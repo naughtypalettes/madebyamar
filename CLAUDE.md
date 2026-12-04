@@ -80,6 +80,9 @@ Conventions:
 - Client quotes: `data/testimonials.json` (verbatim; don't reword). `pull` is a sentence from `quote` shown large, and it's removed from the body so it isn't read twice. Shown on home after the work; the entry with `"contact": true` also shows on the contact page.
 - `ctas()` in `build.py` is the "Book a 30-min call" + "Start a project" button pair used in the home pitch (under the hero, outside it so the Figma hero geometry is unchanged), at the end of every case study, and on `thanks.html`.
 - LinkedIn: `LINKEDIN` in `build.py`, linked in the footer.
+- Case studies show a sticky "Book a call" pill under 860px (`.stickycta`), hidden while the title card, end CTA or footer is on screen.
+- Structured data: home `<head>` has `FAQPage` plus a `ProfessionalService` (MadeByAmar, founder Amar Elkaz, Alberta, price range, socials). Home description is `HOME_DESC`.
+- Share images: `source/images/og-home.png` (1200×630, rendered from HTML with the hero portrait) is the default `og:image`; case studies use their card. `optimize_images.py` also writes a JPEG of `og-*` and the largest `card-*` width, and `meta()` points `og:image` at the JPEG because LinkedIn doesn't reliably show WebP previews.
 
 ## Known limitations and open items
 

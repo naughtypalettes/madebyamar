@@ -245,3 +245,10 @@ html{scroll-behavior:smooth}
 .thanks__inner{max-width:900px;margin:0 auto;padding:clamp(140px,16vw,220px) clamp(16px,5vw,64px) clamp(80px,10vw,140px);display:grid;justify-items:start;gap:4px}
 .thanks .ctas{justify-content:flex-start;margin-top:28px}
 .thanks .titlecard__title{font-size:clamp(48px,7.4vw,112px);max-width:10ch}
+/* Sticky "Book a call" on case studies (phones/tablets): shown by main.js once the title card
+   has scrolled away, hidden again when the end-of-page CTA or footer is on screen. */
+.stickycta{display:none}
+@media (max-width:860px){
+  html.js .stickycta{display:block;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:19;font:700 15px/1 Inter,sans-serif;color:var(--ink);background:var(--yellow);text-decoration:none;padding:14px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+  html.js .stickycta.show{opacity:1;transform:none;pointer-events:auto}
+}

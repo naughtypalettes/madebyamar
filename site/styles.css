@@ -155,5 +155,17 @@ html{scroll-behavior:smooth}
 .form__status.err{color:#ff8a7d}
 .form__status a{color:var(--yellow)}
 @media (max-width:860px){.contact__grid{grid-template-columns:1fr}}
+/* Calendly booking embed (contact.html#book) */
+.book{max-width:1280px;margin:0 auto;padding:0 clamp(16px,5vw,64px) clamp(80px,10vw,140px);scroll-margin-top:96px}
+.book__head{max-width:640px;margin-bottom:clamp(24px,3vw,40px)}
+.book .eyebrow{font:700 14px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--yellow);margin-bottom:14px}
+.book__title{font:900 clamp(36px,5vw,72px)/.95 Inter,sans-serif;text-transform:uppercase;letter-spacing:-.02em}
+.book__blurb{margin-top:16px;font:500 18px/1.5 Inter,sans-serif;color:var(--muted)}
+.book__frame{position:relative;height:clamp(700px,90vh,760px);background:#141414;border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);overflow:hidden}
+.book__frame iframe{display:block;width:100%;height:100%;border:0}
+.book__fallback{position:absolute;inset:0;display:grid;place-content:center;padding:24px;text-align:center;font:500 16px/1.5 Inter,sans-serif;color:var(--muted)}
+.book__fallback a{color:var(--yellow)}
+.book__frame.loaded .book__fallback{display:none}
+@media (max-width:640px){.book__frame{height:1050px}}
 @media (max-width:480px){.nav ul a{padding:10px 11px}.nav__brand{padding:12px 14px}}
 .case picture,.card picture{display:block}

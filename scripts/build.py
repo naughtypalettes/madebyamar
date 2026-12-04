@@ -8,7 +8,7 @@ which scripts/optimize_images.py writes. Never hand-edit site/*.html: rerun this
   python3 scripts/build.py            # AVIF + WebP <picture> sources (production)
   python3 scripts/build.py --no-avif  # WebP only (claude.ai artifact preview)
 """
-import argparse, json, pathlib
+import argparse, hashlib, json, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -32,10 +32,14 @@ def pic(name, alt, sizes, cls='', lazy=True, prio=False):
 FULL='(max-width: 1440px) 100vw, 1440px'
 CARD='(max-width: 1002px) calc(100vw - 32px), 970px'
 
-HEAD='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><script>document.documentElement.classList.add('js')</script>'''
+# Cache-busting: ?v=<content hash> changes whenever the file changes, so browsers never
+# pair new HTML with a stale cached styles.css or main.js.
+def ver(f): return hashlib.sha1((SITE/f).read_bytes()).hexdigest()[:8]
+CSS_V, JS_V = ver('styles.css'), ver('main.js')
+HEAD=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v={CSS_V}"><script>document.documentElement.classList.add('js')</script>'''
 NAV='<nav class="nav" aria-label="Main"><a class="nav__brand" href="index.html">MBA<span>+</span></a><ul><li><a href="index.html#work">Work</a></li><li><a href="index.html#about">About</a></li><li><a class="nav__cta" href="contact.html">Contact</a></li></ul></nav>'
 FOOT='''<footer class="footer"><div class="footer__inner"><p class="footer__big">Got a project?<br><a href="contact.html">Let&#8217;s talk &rarr;</a></p><ul class="footer__links"><li><a href="mailto:hello@madebyamar.co">hello@madebyamar.co</a></li><li><a href="https://instagram.com/madebyamar.co" rel="noopener">Instagram @madebyamar.co</a></li><li><a href="https://x.com/madebyamar" rel="noopener">X @madebyamar</a></li></ul><p class="footer__small">&copy; 2026 Amar Elkaz &middot; MadeByAmar</p></div></footer>'''
-TAIL='<script src="main.js" defer></script></body></html>\n'
+TAIL=f'<script src="main.js?v={JS_V}" defer></script></body></html>\n'
 CALENDLY='https://calendly.com/madebyamarco/30min'
 def esc(s): return s.replace('&','&amp;')
 def words(t): return ' '.join(f'<span class="w"><span>{esc(w)}</span></span>' for w in t.split())

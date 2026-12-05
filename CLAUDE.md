@@ -46,16 +46,15 @@ Pages: `index.html` (hero, pitch + CTAs, 4 project cards, client quotes, About, 
 
 ## Design system
 
-The source of truth is Figma file `a6k4wwpza2PHdeLvR7e3GW` ("MBA Design System").
-- Page "Website": frames Home `35:3`, NSWP `35:37`, SPARKS `35:62`, Bottle Drive `36:89`, Experimental `36:127`.
-- Page "Page 1": brand assets. That includes Heading styles, colors `1:34`, LinkedIn banner `1:6` (the source of the "+ CREATIVE STRATEGIST" pill) and profile picture `1:2`.
+The visual source of truth is the **MadeByAmar design system**, a claude.ai Design System artifact (https://claude.ai/artifact/2rA1QE95v64iLpW5YLZZSd: `project/README.md`, `tokens.json`, `components/bundle.css`). The site uses its **Studio** register: calm and editorial, ground + ink + one Signal Red moment per view. The art-layer pieces (posters, whisper serif, colourways, grain everywhere) are not used on the site.
 
-Tokens live in `:root` in `styles.css`:
-- `--bg #080808` (page) and `--yellow #FBDD49` (brand accent, CTAs, the `+` badge)
-- `--blue #2508FF` and `--ink #020202` (text on yellow)
-- Card radius `--radius: 25px`, badge radius `12.5px`, max width `1440px` (the Figma frame width)
-
-Type: Inter from Google Fonts, weights 500/700/900. Headings use Inter Black (900), uppercase on title cards. Per-project accent colors are in `projects.json`, applied as `--accent` on the title card.
+Tokens live in `:root` in `styles.css`, named as in the design system:
+- Colour (Ink theme): `--ground #0b0a0b`, `--ground-raised #161415`, `--ground-sunken`, `--ink #efeae2`, `--ink-muted #9b958c`, `--line`, `--line-strong`, `--signal #cd1426` (fills only: primary buttons, card CTA, open FAQ icon), `--signal-text #ff5a63` (red text: the emphasis word in headings), `--mustard` (pull-quotes), `--cobalt-text` (inline links), `--focus-ring #cbfa2a` (2px outline, 2px offset).
+- Type: Outfit 500 for display (tight tracking, sentence case), Inter 400 for text, JetBrains Mono 500 for labels (uppercase, +0.08em). All from Google Fonts in `HEAD`.
+- Spacing `--space-1`..`--space-10` (4px base). Corners are square (`--radius-none`); buttons and inputs use `--radius-sm` (2px). No shadows; use hairline `--line` rules and frames.
+- Components mapped: Button (`.btn` = primary, `.btn--ghost` = outline; one primary per view where possible), Label (`.badge`, `.eyebrow`, `.project__num` `[ 01 ]`, tags), DataBlock (`.data`, the Client/Year/Scope readout on case-study title cards).
+- The older Figma file `a6k4wwpza2PHdeLvR7e3GW` ("MBA Design System") still defines the page frames: Home `35:3`, NSWP `35:37`, SPARKS `35:62`, Bottle Drive `36:89`, Experimental `36:127`. Its yellow `#FBDD49` / Inter Black styling was replaced by the design system above. `accent` in `projects.json` is no longer used by the CSS.
+- The home hero image (`home-hero.png`) is kept as-is. It fades to `#080808`; `.hero__text` blends that into `--ground`.
 
 Conventions:
 - Link to the home page as `./` (and `./#work`, `./#about`), never `index.html`, so the address bar shows the bare domain.

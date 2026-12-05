@@ -59,8 +59,8 @@ LINKEDIN='https://linkedin.com/in/amar-elkaz'
 FORMSPREE_ID='xeakjrql'
 # Cloudflare Web Analytics: production build only (the artifact preview can't load it).
 CF_BEACON='<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "aae81e53485e4f93b0b35543e644a32a"}\'></script>' if CLEAN else ''
-HEAD=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v={CSS_V}"><script>document.documentElement.classList.add('js');{STRIP}</script>{CF_BEACON}'''
-NAV=f'<nav class="nav" aria-label="Main"><a class="nav__brand" href="./">MBA<span>+</span></a><ul><li><a href="./#work">Work</a></li><li><a href="./#about">About</a></li><li><a href="./#faq">FAQ</a></li><li><a href="https://madebyamarco.myshopify.com/">Shop Prints</a></li><li><a class="nav__cta" href="{url('contact.html')}">Contact</a></li></ul></nav>'
+HEAD=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v={CSS_V}"><script>document.documentElement.classList.add('js');{STRIP}</script>{CF_BEACON}'''
+NAV=f'<nav class="nav" aria-label="Main"><a class="nav__brand" href="./">MadeByAmar</a><ul><li><a href="./#work">Work</a></li><li><a href="./#about">About</a></li><li><a href="./#faq">FAQ</a></li><li><a href="https://madebyamarco.myshopify.com/">Shop Prints</a></li><li><a class="nav__cta" href="{url('contact.html')}">Contact</a></li></ul></nav>'
 FOOT=f'''<footer class="footer"><div class="footer__inner"><p class="footer__big">Got a project?<br><a href="{url('contact.html')}">Let&#8217;s talk &rarr;</a></p><ul class="footer__links"><li><a href="mailto:hello@madebyamar.co">hello@madebyamar.co</a></li><li><a href="{LINKEDIN}" rel="noopener">LinkedIn</a></li><li><a href="https://instagram.com/madebyamar.co" rel="noopener">Instagram @madebyamar.co</a></li><li><a href="https://x.com/madebyamar" rel="noopener">X @madebyamar</a></li></ul><p class="footer__small">&copy; 2026 Amar Elkaz &middot; MadeByAmar</p></div></footer>'''
 TAIL=f'<script src="main.js?v={JS_V}" defer></script></body></html>\n'
 def esc(s): return s.replace('&','&amp;')
@@ -99,13 +99,13 @@ for n,p in enumerate(P):
     tags=''.join(f'<li>{esc(t)}</li>' for t in p['tags'])
     html=f'''{HEAD}{meta(f'{p["title"]} | Amar Elkaz', p["blurb"], url(p["file"]), p["card"])}</head><body class="page-case">
 {NAV}
-<section class="titlecard" style="--accent:{p['accent']}" aria-labelledby="tc-title">
+<section class="titlecard" aria-labelledby="tc-title">
   {pic("texture","",FULL,"titlecard__bg",lazy=False)}
   <div class="titlecard__inner">
-    <p class="badge"><span class="badge__plus">+</span><span>Case study<br>{n+1:02d} / {len(P):02d}</span></p>
+    <p class="badge">Case study {n+1:02d} / {len(P):02d}</p>
     <h1 id="tc-title" class="titlecard__title">{words(p["title"])}</h1>
-    <p class="titlecard__meta anim" style="--d:.55s">{esc(p["client"])} <span aria-hidden="true">·</span> {esc(p["year"])}</p>
-    <p class="titlecard__blurb anim" style="--d:.7s">{esc(p["blurb"])}</p>
+    <p class="titlecard__blurb anim" style="--d:.55s">{esc(p["blurb"])}</p>
+    <dl class="data anim" style="--d:.7s"><dt>Client</dt><dd>{esc(p["client"])}</dd><dt>Year</dt><dd>{esc(p["year"])}</dd><dt>Scope</dt><dd>{' · '.join(esc(t) for t in p["tags"][:2])}</dd></dl>
     <ul class="tags anim" style="--d:.85s">{tags}</ul>
   </div>
   <a class="scrollcue anim" style="--d:1.1s" href="#work" aria-label="Scroll to the case study"><span></span></a>
@@ -126,7 +126,7 @@ for n,p in enumerate(P):
 cards=[]
 for n,p in enumerate(P):
     cards.append(f'''  <article class="project reveal">
-    <header class="project__head"><span class="project__num">{n+1:02d}</span><h2 class="project__title">{esc(p["title"])}</h2><ul class="project__tags">{''.join(f"<li>{esc(t)}</li>" for t in p["tags"][:3])}</ul></header>
+    <header class="project__head"><span class="project__num">[ {n+1:02d} ]</span><h2 class="project__title">{esc(p["title"])}</h2><ul class="project__tags">{''.join(f"<li>{esc(t)}</li>" for t in p["tags"][:3])}</ul></header>
     <a class="card" href="{url(p['file'])}" aria-label="View {esc(p['title'])} case study">{pic(p['card'],"",CARD,lazy=n>0)}<span class="card__cta">View case study &rarr;</span></a>
   </article>''')
 # Client quotes (data/testimonials.json): the pull line large, then the rest of the quote
@@ -160,7 +160,7 @@ home=f'''{HEAD}{meta(SITE_NAME, HOME_DESC)}<script type="application/ld+json">{f
   {pic("home-hero","Portrait of Amar Elkaz",FULL,"hero__bg",lazy=False,prio=True)}
   <div class="hero__text">
     <h1 class="hero__name">{words("AMAR ELKAZ")}</h1>
-    <p class="hero__role anim" style="--d:.6s">Digital Marketing Strategist &amp; Brand Designer</p>
+    <p class="hero__role anim" style="--d:.6s">Digital marketing strategist <b>+</b> brand designer</p>
   </div>
 </header>
 <section class="pitch" aria-label="What I do">
@@ -173,7 +173,7 @@ home=f'''{HEAD}{meta(SITE_NAME, HOME_DESC)}<script type="application/ld+json">{f
 </section>
 <section class="quotes" aria-labelledby="quotes-title">
   <div class="quotes__head reveal">
-    <p class="badge"><span class="badge__plus">+</span><span>Kind<br>words</span></p>
+    <p class="badge">Kind words</p>
     <h2 id="quotes-title" class="quotes__title">From the people <span>I work with.</span></h2>
   </div>
   <div class="quotes__list">
@@ -184,7 +184,7 @@ home=f'''{HEAD}{meta(SITE_NAME, HOME_DESC)}<script type="application/ld+json">{f
   <div class="about__grid">
     {pic("about-portrait","Amar Elkaz","(max-width: 760px) min(420px, calc(100vw - 32px)), 460px","about__photo reveal")}
     <div class="about__copy reveal">
-      <p class="badge"><span class="badge__plus">+</span><span>Strategist<br>Creative</span></p>
+      <p class="badge">Strategist + creative</p>
       <h2 id="about-title" class="about__title">Strategy first. <span>Then the stuff people remember.</span></h2>
       <p>I&#8217;m Amar Elkaz, a digital marketing strategist and brand designer based in Alberta. I work with arts organizations, nonprofits and small teams to turn a goal into a campaign people actually notice: the plan, the visual system and every piece that ships.</p>
       <p>Most of my projects start with a hard question (who is this for, and why would they care?) and end with a complete kit: social content, landing pages, booking flows, print and motion, all speaking the same language.</p>
@@ -197,7 +197,7 @@ home=f'''{HEAD}{meta(SITE_NAME, HOME_DESC)}<script type="application/ld+json">{f
 </section>
 <section id="faq" class="faq" aria-labelledby="faq-title">
   <div class="faq__head reveal">
-    <p class="badge"><span class="badge__plus">+</span><span>Good<br>questions</span></p>
+    <p class="badge">Good questions</p>
     <h2 id="faq-title" class="faq__title">Before you <span>ask.</span></h2>
     <p class="faq__blurb">The things clients usually want to know before we start. Don&#8217;t see yours?</p>
     <a class="btn" href="{url('contact.html')}">Ask me directly &rarr;</a>
@@ -222,8 +222,8 @@ contact=f'''{HEAD}{meta('Contact | Amar Elkaz', "Start a project with Amar Elkaz
   {pic("texture","",FULL,"titlecard__bg",lazy=False)}
   <div class="contact__grid">
     <div class="contact__intro">
-      <p class="badge"><span class="badge__plus">+</span><span>Let&#8217;s<br>talk</span></p>
-      <h1 class="titlecard__title" style="--accent:var(--yellow)">{words("Start a project")}</h1>
+      <p class="badge">Let&#8217;s talk</p>
+      <h1 class="titlecard__title">{words("Start a project")}</h1>
       <p class="titlecard__blurb anim" style="--d:.5s">Tell me what you&#8217;re working on. I usually reply within two business days.</p>
       <p class="anim" style="--d:.6s"><a class="btn btn--ghost contact__book" href="#book">Rather talk? Book a 30-min call &darr;</a></p>
       <p class="contact__direct anim" style="--d:.7s">Prefer email? <a href="mailto:hello@madebyamar.co">hello@madebyamar.co</a></p>
@@ -259,7 +259,7 @@ contact=f'''{HEAD}{meta('Contact | Amar Elkaz', "Start a project with Amar Elkaz
       <h2 class="book__title" id="book-title">Book a 30&#8209;minute call</h2>
       <p class="book__blurb">Free, no obligation. Calls run Monday to Friday: pick a time that works for you and we&#8217;ll talk through your project, goals and timeline.</p>
     </div>
-    <div class="book__frame" data-calendly="{CALENDLY}?hide_gdpr_banner=1&amp;background_color=141414&amp;text_color=ffffff&amp;primary_color=fbdd49">
+    <div class="book__frame" data-calendly="{CALENDLY}?hide_gdpr_banner=1&amp;background_color=161415&amp;text_color=efeae2&amp;primary_color=cd1426">
       <p class="book__fallback">The booking calendar loads here. If it doesn&#8217;t, <a href="{CALENDLY}" target="_blank" rel="noopener">open it on Calendly &rarr;</a></p>
     </div>
   </section>
@@ -274,8 +274,8 @@ thanks=f'''{HEAD}{meta('Thanks | Amar Elkaz', "Your message is on its way.", url
 <main class="contact thanks">
   {pic("texture","",FULL,"titlecard__bg",lazy=False)}
   <div class="thanks__inner">
-    <p class="badge"><span class="badge__plus">+</span><span>Message<br>sent</span></p>
-    <h1 class="titlecard__title" style="--accent:var(--yellow)">{words("Thanks, talk soon")}</h1>
+    <p class="badge">Message sent</p>
+    <h1 class="titlecard__title">{words("Thanks, talk soon")}</h1>
     <p class="titlecard__blurb anim" style="--d:.5s">Your message is in my inbox. I usually reply within two business days.</p>
     <p class="titlecard__blurb anim" style="--d:.65s">Want to talk sooner? Book a free 30-minute call, Monday to Friday.</p>
     <div class="anim" style="--d:.8s">{ctas().replace(f'href="{url("contact.html")}">Start a project', 'href="./#work">Back to the work')}</div>

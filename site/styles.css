@@ -284,8 +284,10 @@ html{scroll-behavior:smooth}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .pkhero{min-height:min(100svh,920px)}
 .pkhero .titlecard__inner{padding-top:clamp(128px,14vw,180px);padding-bottom:clamp(72px,8vw,112px)}
-.pkhero__title{font:500 clamp(40px,6.2vw,92px)/.98 var(--font-display);letter-spacing:-.03em;max-width:15ch;text-wrap:balance}
+.pkhero__title{font:500 clamp(40px,7.6vw,124px)/.96 var(--font-display);letter-spacing:-.03em;max-width:none;text-wrap:balance}
 .pkhero__em{display:inline;color:var(--signal-text)}
+.pkhero .titlecard__blurb{max-width:66ch;font-size:clamp(17px,1.55vw,22px)}
+@media (min-width:860px){.pkhero__em{display:block}}
 .pkhero__ctas{justify-content:flex-start;margin-top:var(--space-6)}
 .pkhero .data{margin-top:var(--space-7)}
 .pk{display:block}

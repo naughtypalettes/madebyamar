@@ -19,7 +19,7 @@ SRC, OUT, DB = ROOT / "source/images", ROOT / "site/img", ROOT / "data/images.js
 def widths(name, w):
     """Breakpoints per image family; never upscale past the master's width."""
     if name.startswith("card-"): ws = [485, 970]
-    elif name in ("about-portrait", "pkhero-portrait"): ws = [360, 720, 1080]
+    elif name == "about-portrait": ws = [360, 720, 1080]
     elif name in ("home-hero", "texture"): ws = [720, 1080, 1440]
     elif name.startswith("og-"): ws = [1200]   # social share cards (1200x630)
     else: ws = [480, 960, 1440]          # case-study slices and posters

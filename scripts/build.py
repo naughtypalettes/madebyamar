@@ -325,15 +325,12 @@ packages=f'''{HEAD}{meta('Small Business Marketing Packages | Amar Elkaz', PK_DE
 {NAV.replace(f'href="{PK_URL}">', f'href="{PK_URL}" aria-current="page">')}
 <header class="titlecard pkhero" aria-labelledby="pk-title">
   {pic("texture","",FULL,"titlecard__bg",lazy=False)}
-  <div class="titlecard__inner pkhero__grid">
-    <div class="pkhero__copy">
+  <div class="titlecard__inner">
     <p class="badge">Monthly marketing packages &middot; Alberta</p>
     <h1 id="pk-title" class="pkhero__title">{words("Your marketing partner.")} <span class="pkhero__em">{words("Without the overhead.")}</span></h1>
     <p class="titlecard__blurb anim" style="--d:.55s">Strategic marketing, creative design and ongoing digital support for small businesses. Work directly with an independent marketing professional who understands your business and helps move it forward.</p>
     <div class="ctas pkhero__ctas anim" style="--d:.7s"><a class="btn" href="{book}">Book a discovery call &rarr;</a><a class="btn btn--ghost" href="#packages">Explore packages</a></div>
     <dl class="data anim" style="--d:.85s"><dt>Packages</dt><dd>From $750 CAD / month</dd><dt>Who</dt><dd>Amar Elkaz, independent strategist</dd><dt>Where</dt><dd>Red Deer, Calgary + across Alberta</dd></dl>
-    </div>
-    <figure class="pkhero__photo anim" style="--d:.4s">{pic("pkhero-portrait","Amar Elkaz, independent marketing strategist","(max-width: 959px) min(520px, 100vw), 62vw","",lazy=False,prio=True)}</figure>
   </div>
 </header>
 <main class="pk">

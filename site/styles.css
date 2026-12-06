@@ -284,16 +284,6 @@ html{scroll-behavior:smooth}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .pkhero{min-height:min(100svh,920px)}
 .pkhero .titlecard__inner{padding-top:clamp(128px,14vw,180px);padding-bottom:clamp(72px,8vw,112px)}
-.pkhero__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-6);align-items:center}
-.pkhero__photo{margin:0 auto 0 calc(-1 * clamp(16px,6vw,96px));width:calc(100% + 2 * clamp(16px,6vw,96px));max-width:520px;order:-1}
-.pkhero__photo img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;-webkit-mask-image:linear-gradient(180deg,#000 68%,transparent 98%);mask-image:linear-gradient(180deg,#000 68%,transparent 98%)}
-/* From 960px the portrait is a large layer on the right of the hero, behind the copy */
-@media (min-width:960px){
-  .pkhero__grid{grid-template-columns:minmax(0,1fr)}
-  .pkhero__copy{position:relative;z-index:1;max-width:min(640px,52%)}
-  .pkhero__photo{position:absolute;right:0;bottom:0;margin:0;width:min(62vw,var(--maxw) * .62,100svh + 80px);max-width:none;order:0;pointer-events:none}
-  .pkhero__photo img{-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 96%),linear-gradient(90deg,transparent 0,#000 14%);mask-image:linear-gradient(180deg,#000 62%,transparent 96%),linear-gradient(90deg,transparent 0,#000 14%);-webkit-mask-composite:source-in;mask-composite:intersect}
-}
 .pkhero__title{font:500 clamp(40px,6.2vw,92px)/.98 var(--font-display);letter-spacing:-.03em;max-width:15ch;text-wrap:balance}
 .pkhero__em{display:inline;color:var(--signal-text)}
 .pkhero__ctas{justify-content:flex-start;margin-top:var(--space-6)}

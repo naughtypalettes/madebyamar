@@ -61,7 +61,7 @@ FORMSPREE_ID='xeakjrql'
 # Cloudflare Web Analytics: production build only (the artifact preview can't load it).
 CF_BEACON='<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "aae81e53485e4f93b0b35543e644a32a"}\'></script>' if CLEAN else ''
 HEAD=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v={CSS_V}"><script>document.documentElement.classList.add('js');{STRIP}</script>{CF_BEACON}'''
-NAV=f'<nav class="nav" aria-label="Main"><a class="nav__brand" href="./">{pic("nav-avatar","","40px","nav__avatar",lazy=False)}<span>MadeByAmar</span></a><ul><li><a href="./#work">Work</a></li><li><a href="{url('marketing-packages.html')}">Packages</a></li><li><a href="./#about">About</a></li><li><a href="./#faq">FAQ</a></li><li><a href="https://madebyamarco.myshopify.com/">Shop Prints</a></li><li><a class="nav__cta" href="{url('contact.html')}">Contact</a></li></ul></nav>'
+NAV=f'<nav class="nav" aria-label="Main"><a class="nav__brand" href="./">MadeByAmar</a><ul><li><a href="./#work">Work</a></li><li><a href="{url('marketing-packages.html')}">Packages</a></li><li><a href="./#about">About</a></li><li><a href="./#faq">FAQ</a></li><li><a href="https://madebyamarco.myshopify.com/">Shop Prints</a></li><li><a class="nav__cta" href="{url('contact.html')}">Contact</a></li></ul></nav>'
 FOOT=f'''<footer class="footer"><div class="footer__inner"><p class="footer__big">Got a project?<br><a href="{url('contact.html')}">Let&#8217;s talk &rarr;</a></p><ul class="footer__links"><li><a href="mailto:hello@madebyamar.co">hello@madebyamar.co</a></li><li><a href="{LINKEDIN}" rel="noopener">LinkedIn</a></li><li><a href="https://instagram.com/madebyamar.co" rel="noopener">Instagram @madebyamar.co</a></li><li><a href="https://x.com/madebyamar" rel="noopener">X @madebyamar</a></li></ul><p class="footer__small">&copy; 2026 Amar Elkaz &middot; MadeByAmar</p></div></footer>'''
 TAIL=f'<script src="main.js?v={JS_V}" defer></script></body></html>\n'
 def esc(s): return s.replace('&','&amp;')
@@ -325,12 +325,15 @@ packages=f'''{HEAD}{meta('Small Business Marketing Packages | Amar Elkaz', PK_DE
 {NAV.replace(f'href="{PK_URL}">', f'href="{PK_URL}" aria-current="page">')}
 <header class="titlecard pkhero" aria-labelledby="pk-title">
   {pic("texture","",FULL,"titlecard__bg",lazy=False)}
-  <div class="titlecard__inner">
+  <div class="titlecard__inner pkhero__grid">
+    <div class="pkhero__copy">
     <p class="badge">Monthly marketing packages &middot; Alberta</p>
     <h1 id="pk-title" class="pkhero__title">{words("Your marketing partner.")} <span class="pkhero__em">{words("Without the overhead.")}</span></h1>
     <p class="titlecard__blurb anim" style="--d:.55s">Strategic marketing, creative design and ongoing digital support for small businesses. Work directly with an independent marketing professional who understands your business and helps move it forward.</p>
     <div class="ctas pkhero__ctas anim" style="--d:.7s"><a class="btn" href="{book}">Book a discovery call &rarr;</a><a class="btn btn--ghost" href="#packages">Explore packages</a></div>
     <dl class="data anim" style="--d:.85s"><dt>Packages</dt><dd>From $750 CAD / month</dd><dt>Who</dt><dd>Amar Elkaz, independent strategist</dd><dt>Where</dt><dd>Red Deer, Calgary + across Alberta</dd></dl>
+    </div>
+    <figure class="pkhero__photo anim" style="--d:.4s">{pic("about-portrait","Amar Elkaz, independent marketing strategist","(max-width: 959px) 220px, 34vw","",lazy=False,prio=True)}<figcaption>Amar Elkaz, your strategist</figcaption></figure>
   </div>
 </header>
 <main class="pk">

@@ -333,7 +333,7 @@ packages=f'''{HEAD}{meta('Small Business Marketing Packages | Amar Elkaz', PK_DE
     <div class="ctas pkhero__ctas anim" style="--d:.7s"><a class="btn" href="{book}">Book a discovery call &rarr;</a><a class="btn btn--ghost" href="#packages">Explore packages</a></div>
     <dl class="data anim" style="--d:.85s"><dt>Packages</dt><dd>From $750 CAD / month</dd><dt>Who</dt><dd>Amar Elkaz, independent strategist</dd><dt>Where</dt><dd>Red Deer, Calgary + across Alberta</dd></dl>
     </div>
-    <figure class="pkhero__photo anim" style="--d:.4s">{pic("about-portrait","Amar Elkaz, independent marketing strategist","(max-width: 959px) 220px, 34vw","",lazy=False,prio=True)}<figcaption>Amar Elkaz, your strategist</figcaption></figure>
+    <figure class="pkhero__photo anim" style="--d:.4s">{pic("about-portrait","Amar Elkaz, independent marketing strategist","(max-width: 959px) 220px, 34vw","",lazy=False,prio=True)}</figure>
   </div>
 </header>
 <main class="pk">

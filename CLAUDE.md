@@ -27,16 +27,18 @@ site/                 deployable output: upload this folder as-is to any static 
 source/images/        lossless PNG masters (the only image inputs)
 data/projects.json    case-study content: titles, blurbs, tags, accent colors, alt text per slice
 data/faq.json         home-page FAQ questions and answers (display order)
+data/packages.json    /marketing-packages content: tiers, flexible deliverables, industries, process, add-ons, FAQ
 data/images.json      GENERATED: master size + widths produced per image
 scripts/              build.py, optimize_images.py, check.py, serve.py
 ```
 
-Pages: `index.html` (hero, pitch + CTAs, 4 project cards, client quotes, About, FAQ, footer), `thanks.html` (after a form send, noindex), `nswp.html`, `sparks.html`, `bottle-drive.html`, `experimental.html` (case studies) and `contact.html`.
+Pages: `index.html` (hero, pitch + CTAs, 4 project cards, client quotes, About, FAQ, footer), `thanks.html` (after a form send, noindex), `nswp.html`, `sparks.html`, `bottle-drive.html`, `experimental.html` (case studies), `marketing-packages.html` (monthly retainer packages, linked as "Packages" in the nav) and `contact.html`.
 
 ## How content flows
 
 - **Case studies**: edit `data/projects.json`, then `make build`. Each project has a `slug` that is the image prefix. Its images are `source/images/<slug>-01.png`, `-02.png` and so on, stacked in order. `sections` holds one alt-text label per slice, so its length must equal the number of slices. Optional `alts` holds one descriptive alt sentence per slice (same order and length); when it's present, the page uses it instead of the short label. Order in the array is the display order and the "Next project" chain.
 - **FAQ**: edit `data/faq.json`, then `make build`. It renders as `<details>` accordions at `index.html#faq` (linked from the nav and the contact page) plus `FAQPage` JSON-LD in the home `<head>`. Each answer is a lead line (`a`) plus bullet points (`points`); both may contain `<a>`/`<strong>`/`<em>`.
+- **Marketing packages** (`/marketing-packages`): edit `data/packages.json`, then `make build`. Prices, inclusions, add-on prices and contract terms (onboarding $500, 3-month first term, then month to month, 30 days' notice) come from Amar's brief of 2026-12-06; don't change them without Amar. Each tier's CTA links to `contact#book` (Calendly) or `contact?package=<key>`, which `main.js` uses to preselect the optional "Monthly package" field and the "Monthly marketing support" chip on the contact form. The page has its own FAQ (same `<details>` component) plus `Service` (OfferCatalog, CAD per month), `FAQPage` and `BreadcrumbList` JSON-LD. It reuses `.titlecard`/`.endcta`, so the sticky "Book a call" pill works there too.
 - **Home hero, About, Contact, nav, footer**: these templates are f-strings near the bottom of `scripts/build.py` (`HEAD`, `NAV`, `FOOT`, `home`, `contact`).
 - **Grid layout**: `"layout": "grid"` on a project shows its slices in a 2-column grid (1 column under 700px), with `HALF` sizes; Experimental uses it.
 - **Adding a case study**: add the PNG slices and a `card-<name>.png` (970×693) to `source/images/`. Add an entry to `projects.json` with a new `file` name. Then run `make all`.

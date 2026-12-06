@@ -1,7 +1,7 @@
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // stagger index for split words
-  document.querySelectorAll('.hero__name, .titlecard__title').forEach(function(h){
+  document.querySelectorAll('.hero__name, .titlecard__title, .pkhero__title').forEach(function(h){
     h.querySelectorAll('.w > span').forEach(function(s,i){ s.style.setProperty('--i', i); });
   });
   // scroll reveal
@@ -52,6 +52,17 @@
   var btn = form.querySelector('button[type="submit"]');
   var TO = 'hello@madebyamar.co';
   var thanks = form.getAttribute('data-thanks');
+  // Links from /marketing-packages carry ?package=<key>: preselect that package and tick "Monthly marketing support".
+  var pkg = (location.search.match(/[?&]package=([\w-]+)/) || [])[1];
+  var sel = document.getElementById('f-package');
+  if (pkg && sel){
+    var opt = sel.querySelector('option[data-key="' + pkg + '"]');
+    if (opt){
+      sel.value = opt.value;
+      var box = form.querySelector('input[name="needs"][value="Monthly marketing support"]');
+      if (box) box.checked = true;
+    }
+  }
   function fail(msg){
     status.className = 'form__status err';
     status.innerHTML = msg.trim() + ' You can also write to <a href="mailto:' + TO + '">' + TO + '</a>.';
@@ -68,7 +79,7 @@
     if (bad){ status.className = 'form__status err'; status.textContent = 'Please fill in your name, a valid email and a short message.'; bad.focus(); return; }
     var d = new FormData(form);
     var needs = d.getAll('needs');
-    var subject = 'New project inquiry from ' + d.get('name') + (d.get('organization') ? ' (' + d.get('organization') + ')' : '');
+    var subject = (d.get('package') ? 'New retainer inquiry (' + d.get('package') + ') from ' : 'New project inquiry from ') + d.get('name') + (d.get('organization') ? ' (' + d.get('organization') + ')' : '');
     if (thanks){
       if (d.get('_gotcha')){ location.href = thanks; return; }   // bot filled the honeypot
       d.set('_subject', subject);
@@ -86,6 +97,7 @@
     }
     var body = 'Name: ' + d.get('name') + '\nEmail: ' + d.get('email') +
       (d.get('organization') ? '\nOrganization: ' + d.get('organization') : '') +
+      (d.get('package') ? '\nPackage: ' + d.get('package') : '') +
       (needs.length ? '\nNeeds: ' + needs.join(', ') : '') +
       (d.get('budget') ? '\nBudget: ' + d.get('budget') : '') +
       (d.get('timeline') ? '\nTimeline: ' + d.get('timeline') : '') + '\n\n' + d.get('message');

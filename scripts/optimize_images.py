@@ -19,7 +19,7 @@ SRC, OUT, DB = ROOT / "source/images", ROOT / "site/img", ROOT / "data/images.js
 def widths(name, w):
     """Breakpoints per image family; never upscale past the master's width."""
     if name.startswith("card-"): ws = [485, 970]
-    elif name == "about-portrait": ws = [360, 720, 1080]
+    elif name in ("about-portrait", "pkhero-portrait"): ws = [360, 720, 1080]
     elif name in ("home-hero", "texture"): ws = [720, 1080, 1440]
     elif name.startswith("og-"): ws = [1200]   # social share cards (1200x630)
     else: ws = [480, 960, 1440]          # case-study slices and posters
@@ -27,7 +27,8 @@ def widths(name, w):
 
 def job(path):
     name = path.stem
-    im = Image.open(path).convert("RGB")
+    src = Image.open(path)
+    im = src.convert("RGBA" if "A" in src.getbands() else "RGB")   # keep transparency (cut-out portraits)
     busy = name.startswith("exp-") or name == "card-experimental"   # noisy artwork hides artifacts
     out = {"w": im.width, "h": im.height, "sizes": []}
     for w in widths(name, im.width):

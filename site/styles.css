@@ -288,7 +288,7 @@ html{scroll-behavior:smooth}
 @media (min-width:960px){.pkhero__grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(40px,5vw,88px)}}
 .pkhero__photo{margin:0;width:100%;max-width:min(220px,60%);order:-1}
 @media (min-width:960px){.pkhero__photo{max-width:480px;justify-self:end;order:0}}
-.pkhero__photo img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;-webkit-mask-image:radial-gradient(closest-side at 52% 48%,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side at 52% 48%,#000 62%,transparent 100%)}
+.pkhero__photo img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;-webkit-mask-image:linear-gradient(180deg,#000 68%,transparent 98%);mask-image:linear-gradient(180deg,#000 68%,transparent 98%)}
 .pkhero__title{font:500 clamp(40px,6.2vw,92px)/.98 var(--font-display);letter-spacing:-.03em;max-width:15ch;text-wrap:balance}
 .pkhero__em{display:inline;color:var(--signal-text)}
 .pkhero__ctas{justify-content:flex-start;margin-top:var(--space-6)}

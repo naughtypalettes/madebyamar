@@ -457,4 +457,15 @@ thanks=f'''{HEAD}{meta('Thanks | Amar Elkaz', "Your message is on its way.", url
 {FOOT}
 {TAIL}'''
 (SITE / 'thanks.html').write_text(thanks)
+
+# sitemap.xml + robots.txt for search engines. Every indexable page, by its clean URL
+# (thanks.html is noindex, so it's left out). New pages show up here automatically
+# as long as they don't carry a noindex tag. No <lastmod>: the build can't know when
+# content really changed, and a lastmod that moves on every build gets ignored.
+pages=sorted(f.name for f in SITE.glob('*.html') if 'name="robots" content="noindex"' not in f.read_text())
+locs=[SITE_URL+('' if f=='index.html' else f[:-5]) for f in pages]
+locs.sort(key=lambda u:(u!=SITE_URL, u))   # home first
+(SITE/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+  +''.join(f'  <url><loc>{u}</loc></url>\n' for u in locs)+'</urlset>\n')
+(SITE/'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n')
 print(f"Built {len(P)+4} pages into site/ ({'AVIF + WebP' if AVIF else 'WebP only'})")

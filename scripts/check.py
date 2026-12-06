@@ -30,5 +30,12 @@ for name, d in json.loads((ROOT / "data/images.json").read_text()).items():
         for ext in ("avif", "webp"):
             if not (SITE / "img" / f"{name}-{w}.{ext}").exists(): bad.append(f"images.json: missing img/{name}-{w}.{ext}")
 
+# every sitemap URL must map to a built page
+sm = SITE / "sitemap.xml"
+if not sm.exists(): bad.append("sitemap.xml: missing (run make build)")
+else:
+    for loc in re.findall(r"<loc>https://madebyamar\.co/([^<]*)</loc>", sm.read_text()):
+        if not (SITE / f"{loc or 'index'}.html").is_file(): bad.append(f"sitemap.xml: no page for /{loc}")
+
 print("\n".join(bad[:25] + ([f"... and {len(bad)-25} more"] if len(bad) > 25 else [])) if bad else "OK: all local references resolve")
 sys.exit(1 if bad else 0)

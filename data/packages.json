@@ -1,0 +1,190 @@
+{
+  "_note": "Content for marketing-packages.html (/marketing-packages). Prices, inclusions, add-on prices and contract terms come from Amar's brief (2026-12-06). Copy is in the first person and Canadian English. 'key' is used in contact links (contact?package=<key>) to preselect the package on the form. 'facts' is the short comparison readout on each card; 'includes' is the full list. FAQ answers may use <a>/<strong>/<em>; build.py strips tags for the FAQPage JSON-LD.",
+  "tiers": [
+    {
+      "key": "essentials",
+      "name": "Marketing Essentials",
+      "price": 750,
+      "for": "For small businesses that need a consistent and professional digital presence.",
+      "facts": [["Posts / month", "6"], ["Short videos", "&#8212;"], ["Social platforms", "2"], ["Flexible deliverables", "&#8212;"], ["Paid ad channels", "&#8212;"], ["Strategy time", "30 min / month"]],
+      "includes": [
+        "Monthly content calendar",
+        "Six branded social media posts",
+        "Instagram and Facebook management",
+        "Copywriting and scheduling",
+        "Monthly performance summary",
+        "30-minute consultation"
+      ],
+      "cta": "Get started",
+      "href": "contact?package=essentials"
+    },
+    {
+      "key": "partner",
+      "name": "Marketing Partner",
+      "price": 1500,
+      "featured": true,
+      "for": "For small businesses that need ongoing marketing expertise without hiring a full-time employee.",
+      "facts": [["Posts / month", "8"], ["Short videos", "2"], ["Social platforms", "2"], ["Flexible deliverables", "1"], ["Paid ad channels", "&#8212;"], ["Strategy time", "60 min / month"]],
+      "includes": [
+        "Monthly marketing strategy",
+        "Eight static or carousel posts",
+        "Two short-form videos using supplied footage",
+        "Instagram and Facebook management",
+        "Creative design and copywriting",
+        "Content scheduling and publishing",
+        "One flexible marketing deliverable",
+        "Competitor and market monitoring",
+        "Monthly analytics and recommendations",
+        "60-minute strategy meeting",
+        "Ongoing email support"
+      ],
+      "cta": "Book a discovery call",
+      "href": "contact#book"
+    },
+    {
+      "key": "growth",
+      "name": "Marketing & Growth Partner",
+      "price": 2500,
+      "for": "For established businesses that want to strengthen their marketing and actively generate demand.",
+      "facts": [["Posts / month", "12"], ["Short videos", "4"], ["Social platforms", "Up to 3"], ["Flexible deliverables", "2"], ["Paid ad channels", "1"], ["Strategy time", "Every 2 weeks"]],
+      "includes": [
+        "Monthly strategy and campaign development",
+        "Twelve static or carousel posts",
+        "Four short-form videos using supplied footage",
+        "Management of up to three social platforms",
+        "Two flexible marketing deliverables",
+        "Management of one paid advertising channel",
+        "Conversion tracking where supported",
+        "Detailed performance reporting",
+        "Biweekly strategy meetings",
+        "Priority communication"
+      ],
+      "cta": "Discuss your goals",
+      "href": "contact?package=growth"
+    }
+  ],
+  "value": [
+    ["Consistent marketing", "Your business shows up every week, not only when you find the time. A steady presence builds trust with the people you want to reach."],
+    ["Strategic direction", "Each month starts with a plan tied to your goals, so every post and campaign has a job to do."],
+    ["Predictable monthly cost", "One fixed monthly price. You know what you pay and what you get, with no hourly surprises."],
+    ["Professional creative", "Design, copy and video editing that make your business look as good as the work you do."],
+    ["Less on your plate", "You spend less time on marketing and more time running your business. I plan and produce the work, and you approve it."],
+    ["One person, direct access", "You work with me, not an account manager. I learn your business and stay with it month after month."]
+  ],
+  "flex": [
+    "Email newsletters",
+    "Minor website updates",
+    "Promotional graphic design",
+    "Google Business Profile updates",
+    "Short blog articles",
+    "Promotional campaign assets",
+    "Digital advertising creative"
+  ],
+  "industries": [
+    ["Small and local businesses", "Shops, studios and service businesses that rely on their community."],
+    ["Trades and home services", "Contractors and home-service teams that need steady leads and a professional look."],
+    ["Professional services", "Clinics, consultants and firms that win clients on trust and expertise."],
+    ["Independent retail", "Stores that need to bring people through the door and online."],
+    ["Nonprofits and cultural organizations", "Arts groups, charities and community programs, where most of my portfolio comes from."],
+    ["Growing brands", "Businesses ready to move from ad-hoc posting to a real marketing plan."]
+  ],
+  "work": [
+    {"slug": "nswp", "shows": ["Marketing strategy", "Campaign development", "Digital content"]},
+    {"slug": "sparks", "shows": ["Campaign development", "Creative direction", "Digital content"]},
+    {"slug": "bd", "shows": ["Campaign development", "Brand identity", "Digital content"]},
+    {"slug": "exp", "shows": ["Creative direction", "Brand identity"]}
+  ],
+  "steps": [
+    ["Discover", "I learn your business, your audience, your challenges and what you want to achieve."],
+    ["Plan", "I build a marketing strategy and we agree on the priorities for each month."],
+    ["Create", "I produce the content and deliverables, and I publish and manage them."],
+    ["Improve", "Every month I review what worked, report back and refine the approach."]
+  ],
+  "addons": [
+    ["Additional social media post", "$100"],
+    ["Additional reel editing", "$175&#8211;$250"],
+    ["Email newsletter", "$200&#8211;$300"],
+    ["Paid advertising management", "$400&#8211;$600/month"],
+    ["Additional social platform", "$250/month"],
+    ["Community management", "$300&#8211;$500/month"],
+    ["Photography", "From $400"],
+    ["Landing page development", "From $750"],
+    ["Brand identity development", "From $1,500"],
+    ["Marketing audit", "From $500"],
+    ["Consulting", "$100/hour"]
+  ],
+  "faq": [
+    {
+      "q": "Who are these packages designed for?",
+      "a": "Small businesses and organizations that need professional marketing every month but aren&#8217;t ready to hire someone full time.",
+      "points": [
+        "<strong>Marketing Essentials:</strong> you need a consistent, professional presence on Instagram and Facebook",
+        "<strong>Marketing Partner:</strong> you want strategy, creative and ongoing support from one person",
+        "<strong>Marketing &amp; Growth Partner:</strong> you&#8217;re established and ready to generate demand with campaigns and paid ads"
+      ]
+    },
+    {
+      "q": "What happens during onboarding?",
+      "a": "Onboarding is a one-time fee of <strong>$500</strong>. It gives me what I need to do good work from the first month.",
+      "points": [
+        "A discovery session about your business, audience and goals",
+        "A review of your current marketing, social accounts and brand assets",
+        "Access to the accounts and tools I&#8217;ll manage",
+        "Your strategy and the plan for your first month"
+      ]
+    },
+    {
+      "q": "Is there a minimum commitment?",
+      "a": "Yes. The first term is <strong>three months</strong>, because marketing needs time to show results.",
+      "points": [
+        "After three months, the retainer continues month to month",
+        "Payment is monthly, in advance"
+      ]
+    },
+    {
+      "q": "Can I customize my package?",
+      "a": "Yes. The flexible deliverables let you change the focus each month, and you can add services when you need them.",
+      "points": [
+        "Each deliverable includes one consolidated round of revisions",
+        "Unused deliverables don&#8217;t roll over to the next month",
+        "If your needs don&#8217;t fit a package, <a href=\"contact.html\">tell me</a> and I&#8217;ll suggest a custom scope"
+      ]
+    },
+    {
+      "q": "Is advertising spend included?",
+      "a": "No. Ad spend is separate and you pay it directly to the platform, such as Meta or Google.",
+      "points": [
+        "The Marketing &amp; Growth Partner package includes management of one paid advertising channel",
+        "On other packages, you can add paid advertising management from $400/month"
+      ]
+    },
+    {
+      "q": "Who creates the photography and video footage?",
+      "a": "You supply the footage, and I turn it into finished short-form videos.",
+      "points": [
+        "Phone footage is fine. I&#8217;ll tell you what to film and how",
+        "Need professional photos? Photography is available from $400"
+      ]
+    },
+    {
+      "q": "What if I need additional services?",
+      "a": "You can add extra posts, reels, newsletters, landing pages and more. I quote larger projects separately, before any work starts.",
+      "points": [
+        "See the <a href=\"#addons\">additional services</a> list for starting prices"
+      ]
+    },
+    {
+      "q": "How is performance measured?",
+      "a": "We agree on goals at the start, and I report on them every month.",
+      "points": [
+        "Reports use the data your platforms provide, such as reach, engagement, clicks and conversions where tracking is set up",
+        "Each report comes with recommendations for the next month",
+        "I don&#8217;t promise specific numbers. I promise consistent work and honest reporting"
+      ]
+    },
+    {
+      "q": "Can I cancel my retainer?",
+      "a": "Yes. After the first three months, you can cancel with <strong>30 days&#8217; notice</strong>."
+    }
+  ]
+}

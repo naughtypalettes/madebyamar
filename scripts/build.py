@@ -60,7 +60,7 @@ LINKEDIN='https://linkedin.com/in/amar-elkaz'
 FORMSPREE_ID='xeakjrql'
 # Cloudflare Web Analytics: production build only (the artifact preview can't load it).
 CF_BEACON='<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "aae81e53485e4f93b0b35543e644a32a"}\'></script>' if CLEAN else ''
-HEAD=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v={CSS_V}"><script>document.documentElement.classList.add('js');{STRIP}</script>{CF_BEACON}'''
+HEAD=f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v={CSS_V}"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0b0a0b"><script>document.documentElement.classList.add('js');{STRIP}</script>{CF_BEACON}'''
 NAV=f'<nav class="nav" aria-label="Main"><a class="nav__brand" href="./">MadeByAmar</a><ul><li><a href="./#work">Work</a></li><li><a href="{url('marketing-packages.html')}">Packages</a></li><li><a href="./#about">About</a></li><li><a href="./#faq">FAQ</a></li><li><a href="https://madebyamarco.myshopify.com/">Shop Prints</a></li><li><a class="nav__cta" href="{url('contact.html')}">Contact</a></li></ul></nav>'
 FOOT=f'''<footer class="footer"><div class="footer__inner"><p class="footer__big">Got a project?<br><a href="{url('contact.html')}">Let&#8217;s talk &rarr;</a></p><ul class="footer__links"><li><a href="mailto:hello@madebyamar.co">hello@madebyamar.co</a></li><li><a href="{LINKEDIN}" rel="noopener">LinkedIn</a></li><li><a href="https://instagram.com/madebyamar.co" rel="noopener">Instagram @madebyamar.co</a></li><li><a href="https://x.com/madebyamar" rel="noopener">X @madebyamar</a></li></ul><p class="footer__small">&copy; 2026 Amar Elkaz &middot; MadeByAmar</p></div></footer>'''
 TAIL=f'<script src="main.js?v={JS_V}" defer></script></body></html>\n'
@@ -72,22 +72,32 @@ def ctas(book='Book a 30-min call', start='Start a project'):
 # <title>, description and social (Open Graph / Twitter) tags for one page.
 # Home is the full site name; every other page is "Page | Amar Elkaz".
 SITE_URL='https://madebyamar.co/'
-SITE_NAME='Amar Elkaz | Digital Marketing Strategist + Brand Designer'
-HOME_DESC=('Amar Elkaz is a digital marketing strategist and brand designer in Alberta. Campaign strategy, '
-           'brand systems, social content and landing pages for arts organizations, nonprofits and small teams.')
-def meta(title, desc, path='', image='og-home'):
+SITE_NAME='Amar Elkaz | Digital Marketing Strategist + Brand Designer, Alberta'
+BRAND='MadeByAmar'   # the site name (WebSite JSON-LD on home + og:site_name); keep the two the same
+# Keep descriptions under ~155 characters so Google doesn't cut them off mid-sentence.
+HOME_DESC=('Freelance digital marketing strategist and brand designer in Alberta. Campaigns, branding '
+           'and monthly marketing packages for small businesses and nonprofits.')
+OG_ALT='Amar Elkaz, digital marketing strategist and brand designer'
+# Stable ids that tie the structured data on every page to one business and one person.
+BIZ_ID=SITE_URL+'#business'; PERSON_ID=SITE_URL+'#amar'
+def meta(title, desc, path='', image='og-home', alt=OG_ALT):
     a=lambda v: v.replace('&','&amp;').replace('"','&quot;')
     img=IM[image]; w=img['sizes'][-1]; h=round(img['h']*w/img['w'])
     ext='jpg' if image.startswith(('og-','card-')) else 'webp'   # share images ship a JPEG for LinkedIn
     return (f'<title>{esc(title)}</title><meta name="description" content="{a(desc)}">'
             f'<link rel="canonical" href="{SITE_URL}{path}">'
-            f'<meta property="og:type" content="website"><meta property="og:site_name" content="Amar Elkaz">'
+            f'<meta property="og:type" content="website"><meta property="og:site_name" content="{BRAND}"><meta property="og:locale" content="en_CA">'
             f'<meta property="og:title" content="{a(title)}"><meta property="og:description" content="{a(desc)}">'
             f'<meta property="og:url" content="{SITE_URL}{path}">'
-            f'<meta property="og:image" content="{SITE_URL}img/{image}-{w}.{ext}"><meta property="og:image:width" content="{w}"><meta property="og:image:height" content="{h}">'
+            f'<meta property="og:image" content="{SITE_URL}img/{image}-{w}.{ext}"><meta property="og:image:width" content="{w}"><meta property="og:image:height" content="{h}"><meta property="og:image:alt" content="{a(alt)}">'
             f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@madebyamar">'
             f'<meta name="twitter:title" content="{a(title)}"><meta name="twitter:description" content="{a(desc)}">'
-            f'<meta name="twitter:image" content="{SITE_URL}img/{image}-{w}.{ext}">')
+            f'<meta name="twitter:image" content="{SITE_URL}img/{image}-{w}.{ext}"><meta name="twitter:image:alt" content="{a(alt)}">')
+def ld(o): return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace('</','<\\/')+'</script>'
+def crumbs(*items): return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+    {"@type":"ListItem","position":i,"name":n,"item":u} for i,(n,u) in enumerate(items,1)]}
+AB={"@type":"AdministrativeArea","name":"Alberta, Canada"}
+def city(n): return {"@type":"City","name":n,"containedInPlace":AB}
 def words(t): return ' '.join(f'<span class="w"><span>{esc(w)}</span></span>' for w in t.split())
 for n,p in enumerate(P):
     nxt=P[(n+1)%len(P)]
@@ -98,7 +108,15 @@ for n,p in enumerate(P):
         alt=esc(p['alts'][i-1]).replace('"','&quot;') if p.get('alts') else f'{esc(p["title"])}: {nm}'
         imgs.append('  '+pic(f"{p['slug']}-{i:02d}", alt, HALF if grid else FULL, 'reveal', lazy=i>(2 if grid else 1), prio=i==1))
     tags=''.join(f'<li>{esc(t)}</li>' for t in p['tags'])
-    html=f'''{HEAD}{meta(f'{p["title"]} | Amar Elkaz', p["blurb"], url(p["file"]), p["card"])}</head><body class="page-case">
+    case_ld={"@context":"https://schema.org","@type":"CreativeWork","name":p["title"],"description":p["blurb"],
+      "url":SITE_URL+url(p["file"]),"image":f"{SITE_URL}img/{p['card']}-{IM[p['card']]['sizes'][-1]}.jpg",
+      "keywords":', '.join(p["tags"]),"inLanguage":"en-CA",
+      "creator":{"@type":"Person","@id":PERSON_ID,"name":"Amar Elkaz","url":SITE_URL},
+      **({"sourceOrganization":{"@type":"Organization","name":p["client"]}} if p["client"]!='Personal work' else {})}
+    # Title says what the page is ("... case study") so the search result explains itself.
+    ttl=(f'{p["title"]} poster work | Amar Elkaz' if p['client']=='Personal work'
+         else f'{p["title"]}: {p["tags"][0]} case study | Amar Elkaz')
+    html=f'''{HEAD}{meta(ttl, p["blurb"], url(p["file"]), p["card"], f'{p["title"]} case study by Amar Elkaz')}{ld(case_ld)}{ld(crumbs(("Home",SITE_URL),(p["title"],SITE_URL+url(p["file"]))))}</head><body class="page-case">
 {NAV}
 <section class="titlecard" aria-labelledby="tc-title">
   {pic("texture","",FULL,"titlecard__bg",lazy=False)}
@@ -147,14 +165,26 @@ def faq_body(q):
 def faq_text(q): return ' '.join([plain(q['a'])]+[plain(t).rstrip('.')+'.' for t in q.get('points',[])])
 faq_items='\n'.join(f'''    <details class="faq__item"><summary><span class="faq__q">{q["q"]}</span><span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__a">{faq_body(q)}</div></details>''' for q in FAQ)
 faq_ld=json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":plain(q["q"]),"acceptedAnswer":{"@type":"Answer","text":faq_text(q)}} for q in FAQ]},ensure_ascii=False).replace('</','<\\/')
-# Who this is, for search engines and AI answers: a ProfessionalService run by a Person.
-biz_ld=json.dumps({"@context":"https://schema.org","@type":"ProfessionalService","name":"MadeByAmar","url":SITE_URL,
-  "email":"hello@madebyamar.co","image":f"{SITE_URL}img/og-home-1200.jpg","priceRange":"$750–$5,000 CAD",
-  "description":HOME_DESC,"areaServed":{"@type":"AdministrativeArea","name":"Alberta, Canada"},
-  "knowsAbout":["Campaign strategy","Brand identity","Design systems","Social media content","Landing pages","Print design","Motion design"],
-  "founder":{"@type":"Person","name":"Amar Elkaz","jobTitle":"Digital Marketing Strategist and Brand Designer","url":SITE_URL,
-             "sameAs":[LINKEDIN,"https://instagram.com/madebyamar.co","https://x.com/madebyamar"]},
-  "sameAs":[LINKEDIN,"https://instagram.com/madebyamar.co","https://x.com/madebyamar"]},ensure_ascii=False).replace('</','<\\/')
+# Who this is, for search engines and AI answers: one @graph that names the site (WebSite, which
+# sets the site name Google shows), the business (ProfessionalService) and the person behind it.
+# Other pages point back to these by @id (BIZ_ID, PERSON_ID). No street address: Amar works from
+# Alberta without a public storefront, so the address is region + country and areaServed lists
+# the cities served (keep it in step with the "Where" line on /marketing-packages).
+BIZ_REF={"@type":"ProfessionalService","@id":BIZ_ID,"name":BRAND,"url":SITE_URL,"email":"hello@madebyamar.co",
+  "address":{"@type":"PostalAddress","addressRegion":"AB","addressCountry":"CA"}}
+PERSON_REF={"@type":"Person","@id":PERSON_ID,"name":"Amar Elkaz","url":SITE_URL}
+AREA=[AB,city("Red Deer"),city("Calgary")]
+biz_ld=json.dumps({"@context":"https://schema.org","@graph":[
+  {"@type":"WebSite","@id":SITE_URL+"#website","name":BRAND,"alternateName":["Amar Elkaz","madebyamar.co"],
+   "url":SITE_URL,"inLanguage":"en-CA","publisher":{"@id":BIZ_ID}},
+  {**BIZ_REF,"image":f"{SITE_URL}img/og-home-1200.jpg","logo":f"{SITE_URL}favicon-192.png","priceRange":"$750–$5,000 CAD",
+   "description":HOME_DESC,"areaServed":AREA,"founder":{"@id":PERSON_ID},
+   "knowsAbout":["Digital marketing strategy","Small business marketing","Marketing retainers","Social media management",
+                 "Campaign strategy","Brand identity","Design systems","Landing pages","Print design","Motion design"],
+   "hasOfferCatalog":{"@type":"OfferCatalog","name":"Monthly marketing packages","url":SITE_URL+url('marketing-packages.html')},
+   "sameAs":["https://instagram.com/madebyamar.co","https://x.com/madebyamar"]},
+  {**PERSON_REF,"jobTitle":"Digital Marketing Strategist and Brand Designer","image":f"{SITE_URL}img/about-portrait-1080.webp",
+   "worksFor":{"@id":BIZ_ID},"homeLocation":AB,"sameAs":[LINKEDIN]}]},ensure_ascii=False).replace('</','<\\/')
 home=f'''{HEAD}{meta(SITE_NAME, HOME_DESC)}<script type="application/ld+json">{faq_ld}</script><script type="application/ld+json">{biz_ld}</script></head><body class="page-home">
 {NAV}
 <header class="hero">
@@ -218,7 +248,7 @@ form_attrs=(f'action="{FORMSPREE}" method="post" data-thanks="{url("thanks.html"
             else 'action="mailto:hello@madebyamar.co" method="post" enctype="text/plain"')
 cq=next((t for t in QUOTES if t.get('contact')), None)
 contact_quote=(f'''      <figure class="cquote anim" style="--d:.9s"><blockquote>&#8220;{cq["pull"]}&#8221;</blockquote><figcaption>{who(cq)}</figcaption></figure>''' if cq else '')
-contact=f'''{HEAD}{meta('Contact | Amar Elkaz', "Start a project with Amar Elkaz, or book a 30-minute call.", url('contact.html'))}</head><body class="page-contact">
+contact=f'''{HEAD}{meta('Contact | Amar Elkaz', "Start a project with Amar Elkaz, a freelance digital marketing strategist and brand designer in Alberta, or book a free 30-minute call.", url('contact.html'))}</head><body class="page-contact">
 {NAV}
 <main class="contact">
   {pic("texture","",FULL,"titlecard__bg",lazy=False)}
@@ -304,31 +334,27 @@ pk_work='\n'.join(f'''    <li class="pkwork__item reveal"><a class="card" href="
 pk_faq='\n'.join(f'''    <details class="faq__item"><summary><span class="faq__q">{q["q"]}</span><span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__a">{faq_body(q)}</div></details>''' for q in PK['faq'])
 PK_URL=url('marketing-packages.html')
 pk_faq_ld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":plain(q["q"]),"acceptedAnswer":{"@type":"Answer","text":faq_text(q)}} for q in PK['faq']]}
-provider={"@type":"ProfessionalService","name":"MadeByAmar","url":SITE_URL,"email":"hello@madebyamar.co",
-  "founder":{"@type":"Person","name":"Amar Elkaz","jobTitle":"Digital Marketing Strategist","url":SITE_URL,"sameAs":[LINKEDIN]}}
+provider={**BIZ_REF,"founder":PERSON_REF}
 pk_service_ld={"@context":"https://schema.org","@type":"Service","name":"Monthly marketing packages for small businesses",
   "serviceType":"Marketing retainer","url":f"{SITE_URL}{PK_URL}","provider":provider,
   "description":"Monthly marketing retainers for small businesses: strategy, creative design, social media management and ongoing digital marketing support from an independent marketing strategist.",
-  "areaServed":[{"@type":"AdministrativeArea","name":"Alberta, Canada"},{"@type":"City","name":"Red Deer"},{"@type":"City","name":"Calgary"}],
+  "areaServed":AREA,
   "hasOfferCatalog":{"@type":"OfferCatalog","name":"Monthly marketing packages","itemListElement":[
     {"@type":"Offer","name":t["name"],"description":plain(t["for"]),"price":str(t["price"]),"priceCurrency":"CAD","url":f"{SITE_URL}{PK_URL}#tier-{t['key']}",
      "priceSpecification":{"@type":"UnitPriceSpecification","price":str(t["price"]),"priceCurrency":"CAD","unitCode":"MON","unitText":"month","valueAddedTaxIncluded":False}}
     for t in PK['tiers']]}}
-pk_crumbs={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
-  {"@type":"ListItem","position":1,"name":"Home","item":SITE_URL},
-  {"@type":"ListItem","position":2,"name":"Marketing packages","item":f"{SITE_URL}{PK_URL}"}]}
-ld=lambda o: '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace('</','<\\/')+'</script>'
-PK_DESC=('Flexible monthly marketing packages for small businesses in Alberta. Get professional marketing strategy, '
-         'creative design and digital support starting at $750 per month.')
+pk_crumbs=crumbs(("Home",SITE_URL),("Marketing packages",f"{SITE_URL}{PK_URL}"))
+PK_DESC=('Monthly marketing packages for Alberta small businesses, from $750 CAD. Strategy, creative design '
+         'and social media from an independent marketing consultant.')
 book=f"{url('contact.html')}#book"
-packages=f'''{HEAD}{meta('Small Business Marketing Packages | Amar Elkaz', PK_DESC, PK_URL)}{ld(pk_service_ld)}{ld(pk_faq_ld)}{ld(pk_crumbs)}</head><body class="page-packages">
+packages=f'''{HEAD}{meta('Small Business Marketing Packages in Alberta | Amar Elkaz', PK_DESC, PK_URL)}{ld(pk_service_ld)}{ld(pk_faq_ld)}{ld(pk_crumbs)}</head><body class="page-packages">
 {NAV.replace(f'href="{PK_URL}">', f'href="{PK_URL}" aria-current="page">')}
 <header class="titlecard pkhero" aria-labelledby="pk-title">
   {pic("texture","",FULL,"titlecard__bg",lazy=False)}
   <div class="titlecard__inner">
     <p class="badge">Monthly marketing packages &middot; Alberta</p>
     <h1 id="pk-title" class="pkhero__title">{words("Your marketing partner.")} <span class="pkhero__em">{words("Without the overhead.")}</span></h1>
-    <p class="titlecard__blurb anim" style="--d:.55s">Strategic marketing, creative design and ongoing digital support for small businesses. Work directly with an independent marketing professional who understands your business and helps move it forward.</p>
+    <p class="titlecard__blurb anim" style="--d:.55s">Strategic marketing, creative design and ongoing digital support for small businesses. Work directly with an independent marketing consultant who understands your business and helps move it forward.</p>
     <div class="ctas pkhero__ctas anim" style="--d:.7s"><a class="btn" href="{book}">Book a discovery call &rarr;</a><a class="btn btn--ghost" href="#packages">Explore packages</a></div>
     <dl class="data anim" style="--d:.85s"><dt>Packages</dt><dd>From $750 CAD / month</dd><dt>Who</dt><dd>Amar Elkaz, independent strategist</dd><dt>Where</dt><dd>Red Deer, Calgary + across Alberta</dd></dl>
   </div>
@@ -458,6 +484,25 @@ thanks=f'''{HEAD}{meta('Thanks | Amar Elkaz', "Your message is on its way.", url
 {TAIL}'''
 (SITE / 'thanks.html').write_text(thanks)
 
+# 404 page. GitHub Pages serves site/404.html for any unknown URL, at that URL, so a deep path
+# like /work/old-page would break relative links: <base href="/"> anchors them to the root
+# (production only; the artifact preview isn't at a domain root). noindex keeps it out of the sitemap.
+base='<base href="/">' if CLEAN else ''
+notfound=f'''{HEAD.replace('<meta charset="utf-8">', '<meta charset="utf-8">'+base)}<title>Page not found | Amar Elkaz</title><meta name="robots" content="noindex"></head><body class="page-contact">
+{NAV}
+<main class="contact thanks">
+  {pic("texture","",FULL,"titlecard__bg",lazy=False)}
+  <div class="thanks__inner">
+    <p class="badge">Error 404</p>
+    <h1 class="titlecard__title">{words("Page not found")}</h1>
+    <p class="titlecard__blurb anim" style="--d:.5s">This page has moved or never existed. Try the work, the monthly marketing packages, or get in touch.</p>
+    <div class="ctas anim" style="--d:.65s"><a class="btn" href="./#work">See the work &rarr;</a><a class="btn btn--ghost" href="{url('marketing-packages.html')}">Marketing packages</a></div>
+  </div>
+</main>
+{FOOT}
+{TAIL}'''
+(SITE / '404.html').write_text(notfound)
+
 # sitemap.xml + robots.txt for search engines. Every indexable page, by its clean URL
 # (thanks.html is noindex, so it's left out). New pages show up here automatically
 # as long as they don't carry a noindex tag. No <lastmod>: the build can't know when
@@ -468,4 +513,4 @@ locs.sort(key=lambda u:(u!=SITE_URL, u))   # home first
 (SITE/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   +''.join(f'  <url><loc>{u}</loc></url>\n' for u in locs)+'</urlset>\n')
 (SITE/'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n')
-print(f"Built {len(P)+4} pages into site/ ({'AVIF + WebP' if AVIF else 'WebP only'})")
+print(f"Built {len(P)+5} pages into site/ ({'AVIF + WebP' if AVIF else 'WebP only'})")

@@ -1,5 +1,5 @@
 {
-  "_note": "Content for marketing-packages.html (/marketing-packages). Prices, inclusions, add-on prices and contract terms come from Amar's brief (2026-12-06). Copy is in the first person and Canadian English. 'key' is used in contact links (contact?package=<key>) to preselect the package on the form. 'facts' is the short comparison readout on each card; 'includes' is the full list. FAQ answers may use <a>/<strong>/<em>; build.py strips tags for the FAQPage JSON-LD.",
+  "_note": "Content for marketing-packages.html (/marketing-packages). Prices, inclusions, add-on prices and contract terms come from Amar's brief (2026-12-06). Copy is in the first person and Canadian English. 'key' is used in contact links (contact?package=<key>) to preselect the package on the form. 'href' opens the contact page with the package preselected on the form, scrolled to the booking calendar (#book). 'next' is the 'what happens after you book' list in the closing section. 'facts' is the short comparison readout on each card; 'includes' is the full list. FAQ answers may use <a>/<strong>/<em>; build.py strips tags for the FAQPage JSON-LD.",
   "tiers": [
     {
       "key": "essentials",
@@ -15,8 +15,8 @@
         "Monthly performance summary",
         "30-minute consultation"
       ],
-      "cta": "Get started",
-      "href": "contact?package=essentials"
+      "cta": "Book a discovery call",
+      "href": "contact?package=essentials#book"
     },
     {
       "key": "partner",
@@ -39,7 +39,7 @@
         "Ongoing email support"
       ],
       "cta": "Book a discovery call",
-      "href": "contact#book"
+      "href": "contact?package=partner#book"
     },
     {
       "key": "growth",
@@ -59,17 +59,14 @@
         "Biweekly strategy meetings",
         "Priority communication"
       ],
-      "cta": "Discuss your goals",
-      "href": "contact?package=growth"
+      "cta": "Book a discovery call",
+      "href": "contact?package=growth#book"
     }
   ],
   "value": [
-    ["Consistent marketing", "Your business shows up every week, not only when you find the time. A steady presence builds trust with the people you want to reach."],
-    ["Strategic direction", "Each month starts with a plan tied to your goals, so every post and campaign has a job to do."],
-    ["Predictable monthly cost", "One fixed monthly price. You know what you pay and what you get, with no hourly surprises."],
-    ["Professional creative", "Design, copy and video editing that make your business look as good as the work you do."],
-    ["Less on your plate", "You spend less time on marketing and more time running your business. I plan and produce the work, and you approve it."],
-    ["One person, direct access", "You work with me, not an account manager. I learn your business and stay with it month after month."]
+    ["One fixed monthly price", "You know what you pay and what you get, with no hourly surprises."],
+    ["Less on your plate", "I plan and make the work, and you approve it. You get your time back for running your business."],
+    ["You work with me", "No account manager in between. I learn your business and stay with it month after month."]
   ],
   "flex": [
     "Email newsletters",
@@ -80,25 +77,17 @@
     "Promotional campaign assets",
     "Digital advertising creative"
   ],
-  "industries": [
-    ["Small and local businesses", "Shops, studios and service businesses that rely on their community."],
-    ["Trades and home services", "Contractors and home-service teams that need steady leads and a professional look."],
-    ["Professional services", "Clinics, consultants and firms that win clients on trust and expertise."],
-    ["Independent retail", "Stores that need to bring people through the door and online."],
-    ["Nonprofits and cultural organizations", "Arts groups, charities and community programs, where most of my portfolio comes from."],
-    ["Growing brands", "Businesses ready to move from ad-hoc posting to a real marketing plan."]
-  ],
   "work": [
     {"slug": "nswp", "shows": ["Marketing strategy", "Campaign development", "Digital content"]},
     {"slug": "sparks", "shows": ["Campaign development", "Creative direction", "Digital content"]},
     {"slug": "bd", "shows": ["Campaign development", "Brand identity", "Digital content"]},
     {"slug": "exp", "shows": ["Creative direction", "Brand identity"]}
   ],
-  "steps": [
-    ["Discover", "I learn your business, your audience, your challenges and what you want to achieve."],
-    ["Plan", "I build a marketing strategy and we agree on the priorities for each month."],
-    ["Create", "I produce the content and deliverables, and I publish and manage them."],
-    ["Improve", "Every month I review what worked, report back and refine the approach."]
+  "next": [
+    ["1. A free 30-minute call", "We talk about your business, your goals and what your marketing needs right now."],
+    ["2. My recommendation", "I suggest the package that fits and what your first month would cover. No pressure to sign."],
+    ["3. Onboarding", "A one-time $500 fee. I review your current marketing, get access to your accounts and learn your brand."],
+    ["4. Your first month", "I build your plan and the work starts. The first term is three months, then month to month."]
   ],
   "addons": [
     ["Additional social media post", "$100"],

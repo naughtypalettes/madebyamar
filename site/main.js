@@ -124,6 +124,12 @@
     f.onload = function(){ box.classList.add('loaded'); };
     box.appendChild(f);
   }
+  // A finished booking goes to /booked, so bookings count as page views in analytics.
+  var booked = box.getAttribute('data-booked');
+  window.addEventListener('message', function(ev){
+    if (!booked || !/(^|\.)calendly\.com$/.test((ev.origin || '').replace(/^https?:\/\//, ''))) return;
+    if (ev.data && ev.data.event === 'calendly.event_scheduled') setTimeout(function(){ location.href = booked; }, 1500);
+  });
   if ('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(es){
       if (es.some(function(e){ return e.isIntersecting; })){ io.disconnect(); load(); }
@@ -132,15 +138,16 @@
   } else load();
 })();
 
-// Case studies: sticky "Book a call" pill (CSS shows it on narrow screens only).
+// Sticky "Book a call" pill on home, packages and case studies (CSS shows it on narrow screens only).
+// Hidden while a section that already has a booking button is on screen.
 (function(){
   var pill = document.querySelector('.stickycta');
   if (!pill || !('IntersectionObserver' in window)) return;
   var vis = {};
-  var watch = ['.titlecard', '.endcta', '.footer'].map(function(s){ return document.querySelector(s); }).filter(Boolean);
+  var watch = ['.titlecard', '.hero', '.pitch', '.endcta', '.footer'].map(function(s){ return document.querySelector(s); }).filter(Boolean);
   var io = new IntersectionObserver(function(es){
     es.forEach(function(e){ vis[e.target.className.split(' ')[0]] = e.isIntersecting; });
-    var on = !vis.titlecard && !vis.endcta && !vis.footer;
+    var on = !Object.keys(vis).some(function(k){ return vis[k]; });
     pill.classList.toggle('show', on);
     pill.setAttribute('aria-hidden', on ? 'false' : 'true');
     pill.tabIndex = on ? 0 : -1;

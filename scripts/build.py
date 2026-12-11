@@ -61,8 +61,8 @@ FORMSPREE_ID='xeakjrql'
 # Cloudflare Web Analytics: production build only (the artifact preview can't load it).
 CF_BEACON='<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "aae81e53485e4f93b0b35543e644a32a"}\'></script>' if CLEAN else ''
 HEAD=f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v={CSS_V}"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0b0a0b"><script>document.documentElement.classList.add('js');{STRIP}</script>{CF_BEACON}'''
-NAV=f'<nav class="nav" aria-label="Main"><a class="nav__brand" href="./">MadeByAmar</a><ul><li><a href="./#work">Work</a></li><li><a href="{url('marketing-packages.html')}">Packages</a></li><li><a href="./#about">About</a></li><li><a href="./#faq">FAQ</a></li><li><a href="https://madebyamarco.myshopify.com/">Shop prints</a></li><li><a class="nav__cta" href="{url('contact.html')}">Contact</a></li></ul></nav>'
-FOOT=f'''<footer class="footer"><div class="footer__inner"><p class="footer__big">Got a project?<br><a href="{url('contact.html')}">Let&#8217;s talk &rarr;</a></p><ul class="footer__links"><li><a href="mailto:hello@madebyamar.co">hello@madebyamar.co</a></li><li><a href="{LINKEDIN}" rel="noopener">LinkedIn</a></li><li><a href="https://instagram.com/madebyamar.co" rel="noopener">Instagram @madebyamar.co</a></li><li><a href="https://x.com/madebyamar" rel="noopener">X @madebyamar</a></li></ul><p class="footer__small">&copy; 2026 Amar Elkaz &middot; MadeByAmar</p></div></footer>'''
+NAV=f'<nav class="nav" aria-label="Main"><a class="nav__brand" href="./">MadeByAmar</a><ul><li><a href="./#work">Work</a></li><li><a href="{url('marketing-packages.html')}">Packages</a></li><li class="nav__more"><a href="./#about">About</a></li><li class="nav__more"><a href="./#faq">FAQ</a></li><li><a class="nav__cta" href="{url('contact.html')}">Contact</a></li></ul></nav>'
+FOOT=f'''<footer class="footer"><div class="footer__inner"><p class="footer__big">Got a project?<br><a href="{url('contact.html')}">Let&#8217;s talk &rarr;</a></p><ul class="footer__links"><li><a href="./#about">About</a></li><li><a href="./#faq">FAQ</a></li><li><a href="mailto:hello@madebyamar.co">hello@madebyamar.co</a></li><li><a href="{LINKEDIN}" rel="noopener">LinkedIn</a></li><li><a href="https://instagram.com/madebyamar.co" rel="noopener">Instagram @madebyamar.co</a></li><li><a href="https://x.com/madebyamar" rel="noopener">X @madebyamar</a></li><li><a href="https://madebyamarco.myshopify.com/" rel="noopener">Shop prints</a></li></ul><p class="footer__small">&copy; 2026 Amar Elkaz &middot; MadeByAmar</p></div></footer>'''
 TAIL=f'<script src="main.js?v={JS_V}" defer></script></body></html>\n'
 def esc(s): return s.replace('&','&amp;')
 def ctas(book='Book a 30-min call', start='Start a project'):
@@ -99,8 +99,9 @@ def crumbs(*items): return {"@context":"https://schema.org","@type":"BreadcrumbL
 AB={"@type":"AdministrativeArea","name":"Alberta, Canada"}
 def city(n): return {"@type":"City","name":n,"containedInPlace":AB}
 def words(t): return ' '.join(f'<span class="w"><span>{esc(w)}</span></span>' for w in t.split())
+CLIENT_P=[p for p in P if p['client']!='Personal work']   # numbered "Case study 01 / 03"; personal work is labelled as such
 for n,p in enumerate(P):
-    nxt=P[(n+1)%len(P)]
+    nxt=P[(n+1)%len(P)]; prv=P[n-1]
     names=p['sections']
     grid=p.get('layout')=='grid'   # "layout": "grid" in projects.json = 2-column grid
     imgs=[]
@@ -121,7 +122,7 @@ for n,p in enumerate(P):
 <section class="titlecard" aria-labelledby="tc-title">
   {pic("texture","",FULL,"titlecard__bg",lazy=False)}
   <div class="titlecard__inner">
-    <p class="badge">Case study {n+1:02d} / {len(P):02d}</p>
+    <p class="badge">{"Personal work" if p["client"]=="Personal work" else f"Case study {CLIENT_P.index(p)+1:02d} / {len(CLIENT_P):02d}"}</p>
     <h1 id="tc-title" class="titlecard__title">{words(p["title"])}</h1>
     <p class="titlecard__blurb anim" style="--d:.55s">{esc(p["blurb"])}</p>
     <dl class="data anim" style="--d:.7s"><dt>Client</dt><dd>{esc(p["client"])}</dd><dt>Year</dt><dd>{esc(p["year"])}</dd><dt>Scope</dt><dd>{' · '.join(esc(t) for t in p["tags"][:2])}</dd></dl>
@@ -138,21 +139,25 @@ for n,p in enumerate(P):
   {ctas()}
 </section>
 <a class="stickycta" href="{url('contact.html')}#book" aria-hidden="true" tabindex="-1">Book a call &rarr;</a>
-<a class="next" href="{url(nxt['file'])}"><span>Next project</span>{esc(nxt['short'])} &rarr;</a>
+<nav class="prevnext" aria-label="More projects"><a class="next next--prev" href="{url(prv['file'])}"><span>Previous project</span>&larr; {esc(prv['short'])}</a><a class="next" href="{url(nxt['file'])}"><span>Next project</span>{esc(nxt['short'])} &rarr;</a></nav>
 {FOOT}
 {TAIL}'''
     (SITE / p['file']).write_text(html)
 cards=[]
 for n,p in enumerate(P):
+    kind='project' if p['client']=='Personal work' else 'case study'
     cards.append(f'''  <article class="project reveal">
     <header class="project__head"><h2 class="project__title">{esc(p["title"])}</h2><ul class="project__tags">{''.join(f"<li>{esc(t)}</li>" for t in p["tags"][:3])}</ul></header>
-    <a class="card" href="{url(p['file'])}" aria-label="View {esc(p['title'])} case study">{pic(p['card'],"",CARD,lazy=n>0)}<span class="card__cta">View case study &rarr;</span></a>
+    <a class="card" href="{url(p['file'])}" aria-label="View {esc(p['title'])} {kind}">{pic(p['card'],"",CARD,lazy=n>0)}<span class="card__cta">View {kind} &rarr;</span></a>
   </article>''')
 # Client quotes (data/testimonials.json): the pull line large, then the rest of the quote
 # (the pull sentence is taken out of the body so it isn't read twice).
 def body(t): return [x for x in (q.replace(t['pull'],'',1).strip() for q in t['quote']) if x]
 def who(t): return f'<cite class="quote__who"><b>{t["name"]}</b>' + (f'<span>{t["role"]}</span>' if t.get('role') else '') + '</cite>'
-quotes='\n'.join(f'''    <figure class="quote reveal"><blockquote><p class="quote__pull">&#8220;{t["pull"]}&#8221;</p>{''.join(f'<p>{x}</p>' for x in body(t))}</blockquote><figcaption>{who(t)}</figcaption></figure>''' for t in QUOTES)
+def more(t):
+    b=''.join(f'<p>{x}</p>' for x in body(t))
+    return f'<details class="quote__more"><summary>Read the full quote</summary>{b}</details>' if b else ''
+quotes='\n'.join(f'''    <figure class="quote reveal"><blockquote><p class="quote__pull">&#8220;{t["pull"]}&#8221;</p>{more(t)}</blockquote><figcaption>{who(t)}</figcaption></figure>''' for t in QUOTES)
 # FAQ (data/faq.json): native <details> accordions, so it works without JS and with
 # keyboard/screen readers. FAQPage JSON-LD mirrors the same text for search and AI answers.
 # Page links in answers are written as "contact.html" and pass through url() like every other link.
@@ -239,6 +244,7 @@ home=f'''{HEAD}{meta(SITE_NAME, HOME_DESC)}<script type="application/ld+json">{f
   </div>
 </section>
 </main>
+<a class="stickycta" href="{url('contact.html')}#book" aria-hidden="true" tabindex="-1">Book a call &rarr;</a>
 {FOOT}
 {TAIL}'''
 (SITE / 'index.html').write_text(home)
@@ -263,10 +269,11 @@ contact=f'''{HEAD}{meta('Contact | Amar Elkaz', "Start a project with Amar Elkaz
 {contact_quote}
     </div>
     <form class="form anim" style="--d:.4s" id="contact-form" {form_attrs} novalidate>
+      <p class="form__note"><span class="req" aria-hidden="true">*</span> Required. Everything else is optional.</p>
       <input type="hidden" name="_subject" value="New project inquiry (madebyamar.co)">
       <div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" name="_gotcha" tabindex="-1" autocomplete="off"></div>
-      <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
-      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="f-name">Name <span class="req" aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required aria-required="true"></div>
+      <div class="field"><label for="f-email">Email <span class="req" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required aria-required="true"></div>
       <div class="field"><label for="f-org">Organization <span>(optional)</span></label><input id="f-org" name="organization" autocomplete="organization"></div>
       <fieldset class="field"><legend>What do you need?</legend><div class="chips">
         <label><input type="checkbox" name="needs" value="Campaign strategy"><span>Campaign strategy</span></label>
@@ -282,7 +289,7 @@ contact=f'''{HEAD}{meta('Contact | Amar Elkaz', "Start a project with Amar Elkaz
         <div class="field"><label for="f-when">Timeline</label><select id="f-when" name="timeline"><option value="">Choose one</option><option>As soon as possible</option><option>In 1&#8211;3 months</option><option>In 3+ months</option><option>Just exploring</option></select></div>
       </div>
       <div class="field"><label for="f-package">Monthly package <span>(optional)</span></label><select id="f-package" name="package"><option value="">Not a monthly package</option>{''.join(f'<option value="{esc(t["name"])}" data-key="{t["key"]}">{esc(t["name"])} (${t["price"]:,}/month)</option>' for t in PK["tiers"])}<option value="Not sure which package" data-key="unsure">Not sure which package yet</option></select></div>
-      <div class="field"><label for="f-msg">Tell me about the project</label><textarea id="f-msg" name="message" rows="6" required></textarea></div>
+      <div class="field"><label for="f-msg">Tell me about the project <span class="req" aria-hidden="true">*</span></label><textarea id="f-msg" name="message" rows="6" required aria-required="true"></textarea></div>
       <button class="btn" type="submit">Send message &rarr;</button>
       <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
     </form>
@@ -293,7 +300,7 @@ contact=f'''{HEAD}{meta('Contact | Amar Elkaz', "Start a project with Amar Elkaz
       <h2 class="book__title" id="book-title">Book a 30&#8209;minute call</h2>
       <p class="book__blurb">Free, no obligation. Calls run Monday to Friday: pick a time that works for you and we&#8217;ll talk through your project, goals and timeline.</p>
     </div>
-    <div class="book__frame" data-calendly="{CALENDLY}?hide_gdpr_banner=1&amp;background_color=161415&amp;text_color=efeae2&amp;primary_color=cd1426">
+    <div class="book__frame" data-booked="{url('booked.html')}" data-calendly="{CALENDLY}?hide_gdpr_banner=1&amp;background_color=161415&amp;text_color=efeae2&amp;primary_color=cd1426">
       <p class="book__fallback">The booking calendar loads here. If it doesn&#8217;t, <a href="{CALENDLY}" target="_blank" rel="noopener">open it on Calendly &rarr;</a></p>
     </div>
   </section>
@@ -365,7 +372,7 @@ packages=f'''{HEAD}{meta('Small Business Marketing Packages in Alberta | Amar El
 <section id="packages" class="pksec pkprices" aria-labelledby="packages-title">
   <div class="pksec__head reveal">
     <h2 id="packages-title" class="pksec__title">Pick the package that fits <span>your business.</span></h2>
-    <p class="pksec__lead">Each package is one fixed price a month. Most of my clients start with Marketing Partner, because it covers strategy, creative and ongoing support in one plan.</p>
+    <p class="pksec__lead">Each package is one fixed price a month. Marketing Partner is the package I recommend, because it covers strategy, creative and ongoing support in one plan.</p>
   </div>
   <div class="tiers">
 {tiers}
@@ -464,6 +471,25 @@ thanks=f'''{HEAD}{meta('Thanks | Amar Elkaz', "Your message is on its way.", url
 {TAIL}'''
 (SITE / 'thanks.html').write_text(thanks)
 
+# After a Calendly booking on /contact, main.js sends the visitor here, so bookings show up as
+# page views of /booked in Cloudflare Web Analytics (it has no custom events). Calendly still
+# emails the invite and confirmation as usual.
+booked=f'''{HEAD}{meta('Call booked | Amar Elkaz', "Your call is booked.", url('booked.html'))}<meta name="robots" content="noindex"></head><body class="page-contact">
+{NAV}
+<main class="contact thanks">
+  {pic("texture","",FULL,"titlecard__bg",lazy=False)}
+  <div class="thanks__inner">
+    <p class="badge">Call booked</p>
+    <h1 class="titlecard__title">{words("You’re booked, talk soon")}</h1>
+    <p class="titlecard__blurb anim" style="--d:.5s">Calendly has emailed you the invite and the call link. Need to change the time? Use the links in that email.</p>
+    <p class="titlecard__blurb anim" style="--d:.65s">Before we talk, have a look at the work, or the monthly packages if you want ongoing support.</p>
+    <div class="ctas anim" style="--d:.8s"><a class="btn" href="./#work">See the work &rarr;</a><a class="btn btn--ghost" href="{url('marketing-packages.html')}">Marketing packages</a></div>
+  </div>
+</main>
+{FOOT}
+{TAIL}'''
+(SITE / 'booked.html').write_text(booked)
+
 # 404 page. GitHub Pages serves site/404.html for any unknown URL, at that URL, so a deep path
 # like /work/old-page would break relative links: <base href="/"> anchors them to the root
 # (production only; the artifact preview isn't at a domain root). noindex keeps it out of the sitemap.
@@ -493,4 +519,4 @@ locs.sort(key=lambda u:(u!=SITE_URL, u))   # home first
 (SITE/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   +''.join(f'  <url><loc>{u}</loc></url>\n' for u in locs)+'</urlset>\n')
 (SITE/'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n')
-print(f"Built {len(P)+5} pages into site/ ({'AVIF + WebP' if AVIF else 'WebP only'})")
+print(f"Built {len(P)+6} pages into site/ ({'AVIF + WebP' if AVIF else 'WebP only'})")

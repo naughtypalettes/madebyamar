@@ -43,17 +43,26 @@ a{color:inherit}
 .ctas{display:flex;flex-wrap:wrap;gap:var(--space-3);justify-content:center}
 
 /* Home hero (Figma 35:3). The header image is unchanged. */
-.hero{position:relative;height:min(1047px,72.7vw);overflow:hidden;isolation:isolate}
-.hero__bg{position:absolute;top:0;left:50%;width:min(100%,var(--maxw));height:100%;object-fit:cover;z-index:-1;translate:-50% 0}
+.hero{--hero-h:min(1047px,72.7vw);--hero-w:min(100%,var(--maxw));position:relative;height:var(--hero-h);overflow:hidden;isolation:isolate}
+.hero__bg{position:absolute;top:0;left:50%;width:var(--hero-w);height:100%;object-fit:cover;z-index:-1;translate:-50% 0}
+/* Short desktop screens (e.g. 1440x900): scale the whole hero down so the pitch line and the
+   Book a call button under it are in the first screen. At the Figma frame's full height
+   (1440x1047+ viewports) nothing changes. The photo keeps its proportions and its sides fade
+   into the ground; the fade is 0 when the photo isn't narrowed. */
+@media (min-width:700px) and (min-height:500px){
+  .hero{--hero-h:min(1047px,72.7vw,max(460px,100svh - 200px));--hero-w:min(100%,var(--maxw),var(--hero-h) / .727);--hero-fade:min(160px,max(0px,(min(100vw,var(--maxw)) - var(--hero-w)) / 2))}
+  .hero__bg{-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--hero-fade),#000 calc(100% - var(--hero-fade)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--hero-fade),#000 calc(100% - var(--hero-fade)),transparent)}
+}
 /* Wider than the 1440 Figma frame: mirrored texture copies continue the photo past its edges. */
 @media (min-width:1441px){
-  .hero::before,.hero::after{content:"";position:absolute;top:0;bottom:0;width:calc((100% - var(--maxw)) / 2 + 1px);z-index:-2;transform:scaleX(-1);background-repeat:no-repeat}
-  .hero::before{left:0;background-image:linear-gradient(180deg,transparent 66.9%,rgba(11,10,11,.6) 74%,var(--ground) 81.2%),linear-gradient(270deg,var(--ground),transparent 75%),url(img/texture-1440.webp);background-position:0 0,0 0,left top;background-size:100% 100%,100% 100%,var(--maxw) 100%}
-  .hero::after{right:0;background-image:linear-gradient(180deg,transparent 66.9%,rgba(11,10,11,.6) 74%,var(--ground) 81.2%),linear-gradient(90deg,var(--ground),transparent 75%),url(img/texture-1440.webp);background-position:0 0,0 0,right top;background-size:100% 100%,100% 100%,var(--maxw) 100%}
+  .hero__bg{-webkit-mask-image:none;mask-image:none}
+  .hero::before,.hero::after{content:"";position:absolute;top:0;bottom:0;width:calc((100% - var(--hero-w)) / 2 + 1px);z-index:-2;transform:scaleX(-1);background-repeat:no-repeat}
+  .hero::before{left:0;background-image:linear-gradient(180deg,transparent 66.9%,rgba(11,10,11,.6) 74%,var(--ground) 81.2%),linear-gradient(270deg,var(--ground),transparent 75%),url(img/texture-1440.webp);background-position:0 0,0 0,left top;background-size:100% 100%,100% 100%,var(--hero-w) 100%}
+  .hero::after{right:0;background-image:linear-gradient(180deg,transparent 66.9%,rgba(11,10,11,.6) 74%,var(--ground) 81.2%),linear-gradient(90deg,var(--ground),transparent 75%),url(img/texture-1440.webp);background-position:0 0,0 0,right top;background-size:100% 100%,100% 100%,var(--hero-w) 100%}
 }
 /* The photo fades to #080808; blend that into the ground (#0b0a0b) so there's no seam. */
 .hero__text{position:absolute;left:0;right:0;top:67.5%;bottom:0;text-align:center;background:linear-gradient(180deg,transparent 30%,var(--ground))}
-.hero__name{display:flex;justify-content:center;gap:.22em;font:500 min(154px,10.7vw)/1.21 var(--font-display);letter-spacing:-.03em;white-space:nowrap}
+.hero__name{display:flex;justify-content:center;gap:.22em;font:500 min(154px,10.7vw,var(--hero-h) * .147)/1.21 var(--font-display);letter-spacing:-.03em;white-space:nowrap}
 .hero__role{display:block;width:max-content;margin:-.1em auto 0;font:500 min(18px,2.6vw)/1.35 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);white-space:nowrap}
 .hero__role b{font-weight:500;color:var(--signal-text)}
 
@@ -119,25 +128,27 @@ a{color:inherit}
 
 /* Motion (only when JS runs and motion is allowed) */
 @media (prefers-reduced-motion:no-preference){
-  html.js body{animation:pagein .5s var(--ease) both}
+  html.js body{animation:pagein .25s var(--ease) both}
   html.js body.leaving{animation:pageout .28s ease-in both}
   @keyframes pagein{from{opacity:0}to{opacity:1}}
   @keyframes pageout{to{opacity:0}}
-  html.js .w>span{transform:translateY(105%);animation:rise .9s var(--ease) forwards;animation-delay:calc(.12s + var(--i,0)*.09s)}
+  html.js .w>span{transform:translateY(105%);animation:rise .6s var(--ease) forwards;animation-delay:calc(.05s + var(--i,0)*.05s)}
   @keyframes rise{to{transform:none}}
-  html.js .anim{opacity:0;transform:translateY(16px);animation:fadeup .8s var(--ease) forwards;animation-delay:var(--d,0s)}
+  html.js .anim{opacity:0;transform:translateY(12px);animation:fadeup .5s var(--ease) forwards;animation-delay:calc(var(--d,0s) * .4)}
   @keyframes fadeup{to{opacity:1;transform:none}}
-  html.js .badge{opacity:0;clip-path:inset(0 100% 0 0);animation:type .7s var(--ease) .05s forwards}
+  html.js .badge{opacity:0;clip-path:inset(0 100% 0 0);animation:type .45s var(--ease) .05s forwards}
   @keyframes type{to{opacity:1;clip-path:inset(0)}}
-  html.js .hero__bg{animation:settle 2.2s var(--ease) both}
-  @keyframes settle{from{transform:scale(1.08);filter:brightness(.4)}to{transform:none;filter:none}}
-  html.js .hero::before,html.js .hero::after{animation:dim 2.2s var(--ease) both}
-  @keyframes dim{from{filter:brightness(.4)}to{filter:none}}
-  html.js .titlecard__bg{animation:settle2 2.2s var(--ease) both}
+  html.js .hero__bg{animation:settle 1.2s var(--ease) both}
+  @keyframes settle{from{transform:scale(1.04);filter:brightness(.6)}to{transform:none;filter:none}}
+  html.js .hero::before,html.js .hero::after{animation:dim 1.2s var(--ease) both}
+  @keyframes dim{from{filter:brightness(.6)}to{filter:none}}
+  html.js .titlecard__bg{animation:settle2 1.2s var(--ease) both}
   @keyframes settle2{from{transform:scale(1.08);opacity:0}to{transform:none;opacity:.45}}
-  html.js .reveal{opacity:0;transform:translateY(48px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  html.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
   html.js .reveal.in{opacity:1;transform:none}
 }
+/* Phones: no scroll fades, so content never shows up blank while scrolling. */
+@media (max-width:699px){html.js .reveal{opacity:1;transform:none;transition:none}}
 
 /* Nav */
 html{scroll-behavior:smooth}
@@ -381,3 +392,25 @@ html{scroll-behavior:smooth}
 .pknext p{font:400 15px/1.55 var(--font-sans);color:var(--ink-muted)}
 @media (max-width:980px){.pknext{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.pknext{grid-template-columns:1fr}}
+/* Case studies: previous + next project */
+.prevnext{display:grid;grid-template-columns:1fr 1fr;border-top:var(--stroke-hair) solid var(--line);max-width:1180px;margin:clamp(56px,7vw,96px) auto 0}
+.page-case .prevnext .next{border-top:0;margin:0;max-width:none;font-size:clamp(20px,3.2vw,40px);padding:var(--space-8) 16px}
+.prevnext .next--prev{border-right:var(--stroke-hair) solid var(--line)}
+@media (max-width:599px){.prevnext{grid-template-columns:1fr}.prevnext .next--prev{border-right:0;border-bottom:var(--stroke-hair) solid var(--line)}}
+/* Home quotes: the pull line shows; the rest opens on request */
+.quote__more summary{cursor:pointer;font:500 15px/1.4 var(--font-sans);color:var(--cobalt-text);text-decoration:underline;text-underline-offset:3px;width:max-content}
+.quote__more[open] summary{margin-bottom:var(--space-2)}
+.quote .quote__pull:has(+ .quote__more){margin-bottom:var(--space-4);padding-bottom:var(--space-4)}
+/* Contact form: required markers */
+.req{color:var(--signal-text);font-weight:600}
+.form__note{font:400 14px/1.4 var(--font-sans);color:var(--ink-muted);margin:0}
+/* Small screens: the nav keeps Work, Packages and Contact so it fits on one line (About and FAQ
+   are on the home page and linked from the footer). */
+@media (max-width:599px){.nav__more{display:none}.nav{align-items:center}.nav ul{flex-wrap:nowrap}}
+/* Phones: the form comes right after the intro; the client quote moves under it. */
+@media (max-width:860px){
+  .contact__grid{row-gap:0}
+  .contact__intro{display:contents}
+  .contact .form{order:1;margin-top:var(--space-6)}
+  .contact .cquote{order:2;margin-top:var(--space-8)}
+}

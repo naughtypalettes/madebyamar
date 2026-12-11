@@ -61,7 +61,7 @@ FORMSPREE_ID='xeakjrql'
 # Cloudflare Web Analytics: production build only (the artifact preview can't load it).
 CF_BEACON='<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "aae81e53485e4f93b0b35543e644a32a"}\'></script>' if CLEAN else ''
 HEAD=f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v={CSS_V}"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0b0a0b"><script>document.documentElement.classList.add('js');{STRIP}</script>{CF_BEACON}'''
-NAV=f'<nav class="nav" aria-label="Main"><a class="nav__brand" href="./">MadeByAmar</a><ul><li><a href="./#work">Work</a></li><li><a href="{url('marketing-packages.html')}">Packages</a></li><li><a href="./#about">About</a></li><li><a href="./#faq">FAQ</a></li><li><a href="https://madebyamarco.myshopify.com/">Shop Prints</a></li><li><a class="nav__cta" href="{url('contact.html')}">Contact</a></li></ul></nav>'
+NAV=f'<nav class="nav" aria-label="Main"><a class="nav__brand" href="./">MadeByAmar</a><ul><li><a href="./#work">Work</a></li><li><a href="{url('marketing-packages.html')}">Packages</a></li><li><a href="./#about">About</a></li><li><a href="./#faq">FAQ</a></li><li><a href="https://madebyamarco.myshopify.com/">Shop prints</a></li><li><a class="nav__cta" href="{url('contact.html')}">Contact</a></li></ul></nav>'
 FOOT=f'''<footer class="footer"><div class="footer__inner"><p class="footer__big">Got a project?<br><a href="{url('contact.html')}">Let&#8217;s talk &rarr;</a></p><ul class="footer__links"><li><a href="mailto:hello@madebyamar.co">hello@madebyamar.co</a></li><li><a href="{LINKEDIN}" rel="noopener">LinkedIn</a></li><li><a href="https://instagram.com/madebyamar.co" rel="noopener">Instagram @madebyamar.co</a></li><li><a href="https://x.com/madebyamar" rel="noopener">X @madebyamar</a></li></ul><p class="footer__small">&copy; 2026 Amar Elkaz &middot; MadeByAmar</p></div></footer>'''
 TAIL=f'<script src="main.js?v={JS_V}" defer></script></body></html>\n'
 def esc(s): return s.replace('&','&amp;')
@@ -145,7 +145,7 @@ for n,p in enumerate(P):
 cards=[]
 for n,p in enumerate(P):
     cards.append(f'''  <article class="project reveal">
-    <header class="project__head"><span class="project__num">[ {n+1:02d} ]</span><h2 class="project__title">{esc(p["title"])}</h2><ul class="project__tags">{''.join(f"<li>{esc(t)}</li>" for t in p["tags"][:3])}</ul></header>
+    <header class="project__head"><h2 class="project__title">{esc(p["title"])}</h2><ul class="project__tags">{''.join(f"<li>{esc(t)}</li>" for t in p["tags"][:3])}</ul></header>
     <a class="card" href="{url(p['file'])}" aria-label="View {esc(p['title'])} case study">{pic(p['card'],"",CARD,lazy=n>0)}<span class="card__cta">View case study &rarr;</span></a>
   </article>''')
 # Client quotes (data/testimonials.json): the pull line large, then the rest of the quote
@@ -216,7 +216,7 @@ home=f'''{HEAD}{meta(SITE_NAME, HOME_DESC)}<script type="application/ld+json">{f
     {pic("about-portrait","Amar Elkaz","(max-width: 760px) min(420px, calc(100vw - 32px)), 460px","about__photo reveal")}
     <div class="about__copy reveal">
       <p class="badge">Strategist + creative</p>
-      <h2 id="about-title" class="about__title">Strategy first. <span>Then the stuff people remember.</span></h2>
+      <h2 id="about-title" class="about__title">I start with the strategy, <span>then make the work people remember.</span></h2>
       <p>I&#8217;m Amar Elkaz, a digital marketing strategist and brand designer based in Alberta. I work with arts organizations, nonprofits and small teams to turn a goal into a campaign people actually notice: the plan, the visual system and every piece that ships.</p>
       <p>Most of my projects start with a hard question (who is this for, and why would they care?) and end with a complete kit: social content, landing pages, booking flows, print and motion, all speaking the same language.</p>
       <p>Need ongoing support rather than a one-off project? I also work with small businesses on a <a class="about__link" href="{url('marketing-packages.html')}">monthly marketing retainer</a>, from $750 a month.</p>
@@ -224,14 +224,14 @@ home=f'''{HEAD}{meta(SITE_NAME, HOME_DESC)}<script type="application/ld+json">{f
     </div>
   </div>
   <ul class="services reveal" aria-label="Services">
-    <li><b>01</b>Campaign strategy</li><li><b>02</b>Brand &amp; design systems</li><li><b>03</b>Social content</li><li><b>04</b>Web &amp; landing pages</li><li><b>05</b>Print &amp; merch</li><li><b>06</b>Motion</li>
+    <li>Campaign strategy</li><li>Brand &amp; design systems</li><li>Social content</li><li>Web &amp; landing pages</li><li>Print &amp; merch</li><li>Motion</li>
   </ul>
 </section>
 <section id="faq" class="faq" aria-labelledby="faq-title">
   <div class="faq__head reveal">
     <p class="badge">Good questions</p>
-    <h2 id="faq-title" class="faq__title">Before you <span>ask.</span></h2>
-    <p class="faq__blurb">The things clients usually want to know before we start. Don&#8217;t see yours?</p>
+    <h2 id="faq-title" class="faq__title">Questions clients ask <span>before we start.</span></h2>
+    <p class="faq__blurb">Cost, timing, revisions and what you get. Don&#8217;t see yours?</p>
     <a class="btn" href="{url('contact.html')}">Ask me directly &rarr;</a>
   </div>
   <div class="faq__list reveal">
@@ -321,10 +321,8 @@ def tier(t):
       <ul class="tier__inc">{inc}</ul>
     </article>'''
 tiers='\n'.join(tier(t) for t in PK['tiers'])
-value='\n'.join(f'    <li><b>{i:02d}</b><h3>{esc(h)}</h3><p>{esc(b)}</p></li>' for i,(h,b) in enumerate(PK['value'],1))
+value='\n'.join(f'    <li><h3>{esc(h)}</h3><p>{esc(b)}</p></li>' for h,b in PK['value'])
 flex=''.join(f'<li>{esc(x)}</li>' for x in PK['flex'])
-inds='\n'.join(f'    <li><h3>{esc(h)}</h3><p>{esc(b)}</p></li>' for h,b in PK['industries'])
-steps='\n'.join(f'    <li><b>{i:02d}</b><h3>{esc(h)}</h3><p>{esc(b)}</p></li>' for i,(h,b) in enumerate(PK['steps'],1))
 addons='\n'.join(f'      <tr><th scope="row">{esc(a)}</th><td>{b}</td></tr>' for a,b in PK['addons'])
 BYSLUG={p['slug']:p for p in P}
 pk_work='\n'.join(f'''    <li class="pkwork__item reveal"><a class="card" href="{url(BYSLUG[w['slug']]['file'])}" aria-label="View {esc(BYSLUG[w['slug']]['title'])} case study">{pic(BYSLUG[w['slug']]['card'],"",'(max-width: 699px) calc(100vw - 32px), 560px')}</a>
@@ -347,34 +345,27 @@ pk_crumbs=crumbs(("Home",SITE_URL),("Marketing packages",f"{SITE_URL}{PK_URL}"))
 PK_DESC=('Monthly marketing packages for Alberta small businesses, from $750 CAD. Strategy, creative design '
          'and social media from an independent marketing consultant.')
 book=f"{url('contact.html')}#book"
+# Short quotes next to the prices: the pull line + who said it (full quotes are on home).
+pk_quotes='\n'.join(f'''    <figure class="quote quote--short reveal"><blockquote><p class="quote__pull">&#8220;{t["pull"]}&#8221;</p></blockquote><figcaption>{who(t)}</figcaption></figure>''' for t in QUOTES)
+nextsteps='\n'.join(f'    <li><h3>{esc(h)}</h3><p>{esc(b)}</p></li>' for h,b in PK['next'])
+# Focused nav on the sales page: fewer ways out, one clear action.
+PK_NAV=f'<nav class="nav" aria-label="Main"><a class="nav__brand" href="./">MadeByAmar</a><ul><li><a href="./#work">Work</a></li><li><a class="nav__cta" href="{book}">Book a call</a></li></ul></nav>'
 packages=f'''{HEAD}{meta('Small Business Marketing Packages in Alberta | Amar Elkaz', PK_DESC, PK_URL)}{ld(pk_service_ld)}{ld(pk_faq_ld)}{ld(pk_crumbs)}</head><body class="page-packages">
-{NAV.replace(f'href="{PK_URL}">', f'href="{PK_URL}" aria-current="page">')}
+{PK_NAV}
 <header class="titlecard pkhero" aria-labelledby="pk-title">
   {pic("texture","",FULL,"titlecard__bg",lazy=False)}
   <div class="titlecard__inner">
-    <p class="badge">Monthly marketing packages &middot; Alberta</p>
-    <h1 id="pk-title" class="pkhero__title">{words("Your marketing partner.")} <span class="pkhero__em">{words("Without the overhead.")}</span></h1>
-    <p class="titlecard__blurb anim" style="--d:.55s">Strategic marketing, creative design and ongoing digital support for small businesses. Work directly with an independent marketing consultant who understands your business and helps move it forward.</p>
-    <div class="ctas pkhero__ctas anim" style="--d:.7s"><a class="btn" href="{book}">Book a discovery call &rarr;</a><a class="btn btn--ghost" href="#packages">Explore packages</a></div>
-    <dl class="data anim" style="--d:.85s"><dt>Packages</dt><dd>From $750 CAD / month</dd><dt>Who</dt><dd>Amar Elkaz, independent strategist</dd><dt>Where</dt><dd>Red Deer, Calgary + across Alberta</dd></dl>
+    <p class="badge">Monthly marketing for small businesses in Alberta</p>
+    <h1 id="pk-title" class="pkhero__title">{words("I run your marketing every month,")} <span class="pkhero__em">{words("for one fixed price.")}</span></h1>
+    <p class="titlecard__blurb anim" style="--d:.55s">I plan, design and post your social media, make short videos and keep your marketing on track, so you can get back to running your business. You work with me directly. Packages start at $750 a month.</p>
+    <div class="ctas pkhero__ctas anim" style="--d:.7s"><a class="btn" href="{book}">Book a discovery call &rarr;</a><a class="btn btn--ghost" href="#packages">See the packages</a></div>
   </div>
 </header>
 <main class="pk">
-<section class="pksec pkvalue" aria-labelledby="value-title">
-  <div class="pksec__head reveal">
-    <p class="eyebrow">[ 01 ] Why a monthly partner</p>
-    <h2 id="value-title" class="pksec__title">Professional marketing, <span>without hiring an employee.</span></h2>
-    <p class="pksec__lead">A full-time marketing hire costs a salary, benefits and training. Hiring a new freelancer for every task costs your time. A monthly retainer gives you an experienced outsourced marketing partner who knows your business and keeps your marketing moving.</p>
-  </div>
-  <ul class="pkgrid pkgrid--3 reveal">
-{value}
-  </ul>
-</section>
 <section id="packages" class="pksec pkprices" aria-labelledby="packages-title">
   <div class="pksec__head reveal">
-    <p class="eyebrow">[ 02 ] Monthly packages</p>
-    <h2 id="packages-title" class="pksec__title">Choose the support <span>your business needs.</span></h2>
-    <p class="pksec__lead">Three marketing retainer packages with clear monthly prices. Most of my clients start with Marketing Partner: it covers strategy, creative and ongoing support in one plan.</p>
+    <h2 id="packages-title" class="pksec__title">Pick the package that fits <span>your business.</span></h2>
+    <p class="pksec__lead">Each package is one fixed price a month. Most of my clients start with Marketing Partner, because it covers strategy, creative and ongoing support in one plan.</p>
   </div>
   <div class="tiers">
 {tiers}
@@ -384,14 +375,13 @@ packages=f'''{HEAD}{meta('Small Business Marketing Packages in Alberta | Amar El
     <li>Advertising spend is separate.</li>
     <li>One-time onboarding fee of $500. First term is three months, then month to month.</li>
   </ul>
-</section>
-<section id="flexible" class="pksec pkflex" aria-labelledby="flex-title">
-  <div class="pkflex__grid">
+  <div class="pkquotes" aria-label="What clients and colleagues say">
+{pk_quotes}
+  </div>
+  <div id="flexible" class="pkflex__grid pkflex">
     <div class="pksec__head reveal">
-      <p class="eyebrow">[ 03 ] Flexible marketing support</p>
-      <h2 id="flex-title" class="pksec__title">Marketing that adapts <span>to your business.</span></h2>
-      <p class="pksec__lead">Your priorities change. Your marketing support should too. Whether you need a newsletter, promotional campaign, website update or new creative, your monthly package gives you the flexibility to focus on what matters most.</p>
-      <dl class="data"><dt>Marketing Partner</dt><dd>1 deliverable / month</dd><dt>Marketing &amp; Growth Partner</dt><dd>2 deliverables / month</dd></dl>
+      <h3 class="pksec__sub">What a flexible deliverable can be</h3>
+      <p class="pksec__lead">Marketing Partner includes one flexible deliverable a month, and Marketing &amp; Growth Partner includes two. When your priorities change, you choose what it goes to.</p>
     </div>
     <div class="pkflex__list reveal">
       <p class="pkflex__label">Each month, choose from:</p>
@@ -400,41 +390,29 @@ packages=f'''{HEAD}{meta('Small Business Marketing Packages in Alberta | Amar El
     </div>
   </div>
 </section>
-<section class="pksec" aria-labelledby="who-title">
+<section class="pksec pkvalue" aria-labelledby="value-title">
   <div class="pksec__head reveal">
-    <p class="eyebrow">[ 04 ] Who I work with</p>
-    <h2 id="who-title" class="pksec__title">Small businesses <span>across Alberta.</span></h2>
-    <p class="pksec__lead">I&#8217;m a freelance digital marketing strategist based in Alberta. I work with small businesses and organizations in Red Deer, Calgary and across the province.</p>
+    <h2 id="value-title" class="pksec__title">A marketing partner costs less than <span>a marketing hire.</span></h2>
+    <p class="pksec__lead">A full-time hire costs a salary, benefits and training. A new freelancer for every task costs your time. I work with shops, trades, clinics, independent stores, nonprofits and growing brands in Red Deer, Calgary and across Alberta.</p>
   </div>
-  <ul class="pkgrid pkgrid--3 pkgrid--plain reveal">
-{inds}
+  <ul class="pkgrid pkgrid--3 reveal">
+{value}
   </ul>
 </section>
 <section class="pksec" aria-labelledby="pkwork-title">
   <div class="pksec__head reveal">
-    <p class="eyebrow">[ 05 ] Selected work</p>
-    <h2 id="pkwork-title" class="pksec__title">The work <span>behind the packages.</span></h2>
-    <p class="pksec__lead">The same strategy and creative skills go into every monthly package. Here is some of the work I&#8217;ve done for clients and for myself.</p>
+    <h2 id="pkwork-title" class="pksec__title">Work I&#8217;ve made for clients <span>and for myself.</span></h2>
+    <p class="pksec__lead">The same strategy and creative skills go into every monthly package.</p>
   </div>
   <ul class="pkwork">
 {pk_work}
   </ul>
 </section>
-<section class="pksec" aria-labelledby="how-title">
-  <div class="pksec__head reveal">
-    <p class="eyebrow">[ 06 ] How it works</p>
-    <h2 id="how-title" class="pksec__title">A simple process, <span>repeated every month.</span></h2>
-  </div>
-  <ol class="pkgrid pkgrid--4 reveal">
-{steps}
-  </ol>
-</section>
 <section id="addons" class="pksec pkaddons" aria-labelledby="addons-title">
   <div class="pkaddons__grid">
     <div class="pksec__head reveal">
-      <p class="eyebrow">[ 07 ] Additional services</p>
-      <h2 id="addons-title" class="pksec__title">Add more <span>when you need it.</span></h2>
-      <p class="pksec__lead">Add these to any package, or book them on their own. Prices are starting points in CAD, before tax. I quote larger projects before any work starts.</p>
+      <h2 id="addons-title" class="pksec__title">Extra services you can add <span>to any package.</span></h2>
+      <p class="pksec__lead">You can also book these on their own. Prices are starting points in CAD, before tax. I quote larger projects before any work starts.</p>
     </div>
     <table class="addons reveal">
       <caption class="sr-only">Additional services and starting prices</caption>
@@ -447,9 +425,8 @@ packages=f'''{HEAD}{meta('Small Business Marketing Packages in Alberta | Amar El
 </section>
 <section id="faq" class="faq" aria-labelledby="faq-title">
   <div class="faq__head reveal">
-    <p class="eyebrow">[ 08 ] Questions</p>
-    <h2 id="faq-title" class="faq__title">Before you <span>commit.</span></h2>
-    <p class="faq__blurb">How the monthly packages work: commitment, onboarding, payment and more. Don&#8217;t see your question?</p>
+    <h2 id="faq-title" class="faq__title">Questions about <span>the packages.</span></h2>
+    <p class="faq__blurb">Commitment, onboarding, payment and more. Don&#8217;t see your question?</p>
     <a class="btn btn--ghost" href="{url('contact.html')}">Ask me directly &rarr;</a>
   </div>
   <div class="faq__list reveal">
@@ -458,9 +435,12 @@ packages=f'''{HEAD}{meta('Small Business Marketing Packages in Alberta | Amar El
 </section>
 </main>
 <section class="endcta pkend reveal" aria-labelledby="endcta-title">
-  <h2 id="endcta-title" class="endcta__title">Let&#8217;s build something that moves <span>your business forward.</span></h2>
-  <p class="endcta__blurb">Get consistent marketing support, professional creative execution and a clear strategy for growing your business.</p>
-  <div class="ctas"><a class="btn" href="{book}">Book a discovery call &rarr;</a><a class="btn btn--ghost" href="{url('contact.html')}">Get in touch</a></div>
+  <h2 id="endcta-title" class="endcta__title">Ready to talk about <span>your marketing?</span></h2>
+  <p class="endcta__blurb">Book a free 30-minute call. Here&#8217;s what happens after you book.</p>
+  <ol class="pknext">
+{nextsteps}
+  </ol>
+  <div class="ctas"><a class="btn" href="{book}">Book a discovery call &rarr;</a><a class="btn btn--ghost" href="{url('contact.html')}">Send a message instead</a></div>
 </section>
 <a class="stickycta" href="{book}" aria-hidden="true" tabindex="-1">Book a call &rarr;</a>
 {FOOT}

@@ -32,7 +32,7 @@ data/images.json      GENERATED: master size + widths produced per image
 scripts/              build.py, optimize_images.py, check.py, serve.py
 ```
 
-Pages: `index.html` (hero, pitch + CTAs, 4 project cards, client quotes, About, FAQ, footer), `thanks.html` (after a form send, noindex), `404.html` (GitHub Pages' not-found page, noindex, `<base href="/">` in production), `nswp.html`, `sparks.html`, `bottle-drive.html`, `experimental.html` (case studies), `marketing-packages.html` (monthly retainer packages, linked as "Packages" in the nav) and `contact.html`.
+Pages: `index.html` (hero, pitch + CTAs, 4 project cards, client quotes, About, FAQ, footer), `thanks.html` (after a form send, noindex), `booked.html` (after a Calendly booking on /contact, noindex), `404.html` (GitHub Pages' not-found page, noindex, `<base href="/">` in production), `nswp.html`, `sparks.html`, `bottle-drive.html`, `experimental.html` (case studies), `marketing-packages.html` (monthly retainer packages, linked as "Packages" in the nav) and `contact.html`.
 
 ## How content flows
 
@@ -67,7 +67,7 @@ Conventions:
 - **Clean URLs**: pages are files like `contact.html`, but every link, canonical and `og:url` uses the bare path (`contact`, `https://madebyamar.co/nswp`). Build links with `url('contact.html')` in `build.py`. GitHub Pages serves `contact.html` at `/contact`, old `.html` links still load, and the inline `HEAD` script rewrites `/index.html` to `/` and `/x.html` to `/x` in the address bar. `make serve` (`scripts/serve.py`) resolves bare paths the same way; plain `python -m http.server` does not. `make preview` keeps `.html` links because artifact hosting can't resolve bare paths.
 - BEM-ish class names (`.titlecard__title`, `.project__head`).
 - Mobile first, fluid sizes with `clamp()`/`min()`. There must be no horizontal scroll at 390px.
-- Keep the home hero geometry matched to Figma. At a 1440px viewport, the hero is 1047px tall, with the name at y=707 and 970×693 cards with 142px gaps, as in frame `35:3`.
+- Keep the home hero geometry matched to Figma. At a 1440px-wide viewport at least ~1250px tall, the hero is 1047px tall, with the name at y=707 and 970×693 cards with 142px gaps, as in frame `35:3`. On shorter desktop screens (from 700px wide) the hero scales down as a whole (`--hero-h`, `--hero-w` in `styles.css`) so the pitch line and "Book a 30-min call" are in the first screen (audit 2026-12-11; Amar chose to keep the name as the headline rather than a value statement).
 
 ## Motion (main.js + bottom of styles.css)
 
@@ -77,7 +77,7 @@ Conventions:
 
 ## Contact form
 
-`contact.html` posts to Formspree when `FORMSPREE_ID` in `build.py` is set (the id after `/f/` in the endpoint): `main.js` sends it with `fetch` (`Accept: application/json`) and goes to `thanks.html` on success, so thank-you page views count inquiries in analytics. A `_gotcha` honeypot catches bots. While `FORMSPREE_ID` is empty, the form falls back to building a `mailto:hello@madebyamar.co` link, as before. Keep the visible fallback email link either way. Budget (CAD ranges) and timeline are optional dropdowns.
+`contact.html` posts to Formspree when `FORMSPREE_ID` in `build.py` is set (the id after `/f/` in the endpoint): `main.js` sends it with `fetch` (`Accept: application/json`) and goes to `thanks.html` on success, so thank-you page views count inquiries in analytics. Likewise, when the Calendly embed posts `calendly.event_scheduled`, `main.js` goes to `booked.html`, so bookings count as `/booked` page views. Required fields (name, email, message) carry a red `*`. A `_gotcha` honeypot catches bots. While `FORMSPREE_ID` is empty, the form falls back to building a `mailto:hello@madebyamar.co` link, as before. Keep the visible fallback email link either way. Budget (CAD ranges) and timeline are optional dropdowns.
 
 ## Analytics, quotes, CTAs
 
@@ -85,7 +85,10 @@ Conventions:
 - Client quotes: `data/testimonials.json` (verbatim; don't reword). `pull` is a sentence from `quote` shown large, and it's removed from the body so it isn't read twice. Shown on home after the work; the entry with `"contact": true` also shows on the contact page.
 - `ctas()` in `build.py` is the "Book a 30-min call" + "Start a project" button pair used in the home pitch (under the hero, outside it so the Figma hero geometry is unchanged), at the end of every case study, and on `thanks.html`.
 - LinkedIn: `LINKEDIN` in `build.py`, linked in the footer.
-- Case studies show a sticky "Book a call" pill under 860px (`.stickycta`), hidden while the title card, end CTA or footer is on screen.
+- Home, packages and case studies show a sticky "Book a call" pill under 860px (`.stickycta`), hidden while the hero, pitch, title card, end CTA or footer is on screen.
+- Nav: Work, Packages, About, FAQ, Contact. Under 600px About and FAQ are hidden so it fits one line; both are also in the footer. "Shop prints" is in the footer only.
+- Case-study badges count client work only ("Case study 01 / 03"); `client: "Personal work"` pages say "Personal work". Each case study has Previous and Next links.
+- Home quotes show the pull line; the rest of each quote is behind a "Read the full quote" `<details>`.
 - Structured data: home `<head>` has `FAQPage` plus a `ProfessionalService` (MadeByAmar, founder Amar Elkaz, Alberta, price range, socials). Home description is `HOME_DESC`.
 - Share images: `source/images/og-home.png` (1200×630, rendered from HTML with the hero portrait) is the default `og:image`; case studies use their card. `optimize_images.py` also writes a JPEG of `og-*` and the largest `card-*` width, and `meta()` points `og:image` at the JPEG because LinkedIn doesn't reliably show WebP previews.
 

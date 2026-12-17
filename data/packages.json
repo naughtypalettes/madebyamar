@@ -148,6 +148,15 @@
       ]
     },
     {
+      "q": "Do you offer a non-profit rate?",
+      "a": "Yes. For non-profits and arts organizations, I build a custom monthly retainer at a non-profit rate of about <strong>$75 an hour</strong>.",
+      "points": [
+        "Each option has a set number of hours a month and the work that fits in them, such as social posts, emails, campaigns and Meta Ads",
+        "Unused hours move to the next month only",
+        "<a href=\"contact.html\">Tell me about your organization</a> and I&#8217;ll send you a proposal"
+      ]
+    },
+    {
       "q": "Who creates the photography and video footage?",
       "a": "You supply the footage, and I turn it into finished short-form videos.",
       "points": [

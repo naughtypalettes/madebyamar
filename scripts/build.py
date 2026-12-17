@@ -381,6 +381,7 @@ packages=f'''{HEAD}{meta('Small Business Marketing Packages in Alberta | Amar El
     <li>All prices are in Canadian dollars, before applicable taxes.</li>
     <li>Advertising spend is separate.</li>
     <li>One-time onboarding fee of $500. First term is three months, then month to month.</li>
+    <li>Non-profit? I also offer a custom monthly retainer at a non-profit rate. <a href="{url('contact.html')}">Ask me about it</a>.</li>
   </ul>
   <div class="pkquotes" aria-label="What clients and colleagues say">
 {pk_quotes}

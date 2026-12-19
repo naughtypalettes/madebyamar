@@ -65,7 +65,10 @@
   }
   function fail(msg){
     status.className = 'form__status err';
-    status.innerHTML = msg.trim() + ' You can also write to <a href="mailto:' + TO + '">' + TO + '</a>.';
+    // Built as text + one link, so an error message from the server can't inject markup.
+    var a = document.createElement('a'); a.href = 'mailto:' + TO; a.textContent = TO;
+    status.textContent = msg.trim() + ' You can also write to ';
+    status.appendChild(a); status.appendChild(document.createTextNode('.'));
   }
   form.addEventListener('submit', function(ev){
     ev.preventDefault();

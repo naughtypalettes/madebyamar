@@ -106,6 +106,8 @@ a{color:inherit}
 /* Case study pages */
 .case{max-width:var(--maxw);margin:0 auto;scroll-margin-top:0}
 .case img{width:100%;height:auto}
+/* Stacked slices: one rounded panel, inset like the grid, so the slices still join seamlessly */
+.case:not(.case--grid){width:calc(100% - 2 * clamp(8px,1.1vw,16px));border-radius:var(--radius-lg);overflow:hidden}
 .case picture,.card picture{display:block}
 .case--grid{display:grid;grid-template-columns:1fr;gap:clamp(8px,1.1vw,16px);padding:clamp(8px,1.1vw,16px)}
 .case--grid img{border-radius:var(--radius-md)}

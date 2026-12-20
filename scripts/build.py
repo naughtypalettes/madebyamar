@@ -13,7 +13,7 @@ contact.html at /contact, and links, canonical and og:url all use the bare form.
 .html links still load and the HEAD script trims .html from the address bar.
 The preview build keeps .html links because artifact hosting doesn't resolve bare paths.
 """
-import argparse, hashlib, json, pathlib, re
+import argparse, datetime, hashlib, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -53,6 +53,10 @@ CSS_V, JS_V = ver('styles.css'), ver('main.js')
 # Address-bar cleanup when someone lands on an old link: /index.html -> /, /contact.html -> /contact.
 STRIP=("(function(){var p=location.pathname,c=p.replace(/\\/index\\.html$/,'/')"+(".replace(/\\.html$/,'')" if CLEAN else "")+
        ";if(c!==p)history.replaceState(null,'',c+location.search+location.hash)})()")
+# Self-hosted fonts (site/fonts/, @font-face in styles.css). Preload the two seen in the first screen
+# (Outfit headings, Inter text) so they usually arrive before first paint; mono labels load on demand.
+FONT_PRELOAD=''.join(f'<link rel="preload" href="fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for f in ('outfit','inter'))
+YEAR=datetime.date.today().year   # footer copyright; the Pages workflow rebuilds on every deploy and each 1 January
 CALENDLY='https://calendly.com/madebyamarco/30min'
 LINKEDIN='https://linkedin.com/in/amar-elkaz'
 # Formspree form ID (the part after /f/ in https://formspree.io/f/<id>). While it's empty the
@@ -60,9 +64,9 @@ LINKEDIN='https://linkedin.com/in/amar-elkaz'
 FORMSPREE_ID='xeakjrql'
 # Cloudflare Web Analytics: production build only (the artifact preview can't load it).
 CF_BEACON='<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "aae81e53485e4f93b0b35543e644a32a"}\'></script>' if CLEAN else ''
-HEAD=f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v={CSS_V}"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0b0a0b"><script>document.documentElement.classList.add('js');{STRIP}</script>{CF_BEACON}'''
-NAV=f'<nav class="nav" aria-label="Main"><a class="nav__brand" href="./">MadeByAmar</a><ul><li><a href="./#work">Work</a></li><li><a href="{url('marketing-packages.html')}">Packages</a></li><li class="nav__more"><a href="./#about">About</a></li><li class="nav__more"><a href="./#faq">FAQ</a></li><li><a class="nav__cta" href="{url('contact.html')}">Contact</a></li></ul></nav>'
-FOOT=f'''<footer class="footer"><div class="footer__inner"><p class="footer__big">Got a project?<br><a href="{url('contact.html')}">Let&#8217;s talk &rarr;</a></p><ul class="footer__links"><li><a href="./#about">About</a></li><li><a href="./#faq">FAQ</a></li><li><a href="mailto:hello@madebyamar.co">hello@madebyamar.co</a></li><li><a href="{LINKEDIN}" rel="noopener">LinkedIn</a></li><li><a href="https://instagram.com/madebyamar.co" rel="noopener">Instagram @madebyamar.co</a></li><li><a href="https://x.com/madebyamar" rel="noopener">X @madebyamar</a></li><li><a href="https://madebyamarco.myshopify.com/" rel="noopener">Shop prints</a></li></ul><p class="footer__small">&copy; 2026 Amar Elkaz &middot; MadeByAmar</p></div></footer>'''
+HEAD=f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{FONT_PRELOAD}<link rel="stylesheet" href="styles.css?v={CSS_V}"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0b0a0b"><script>document.documentElement.classList.add('js');{STRIP}</script>{CF_BEACON}'''
+NAV=f'<a class="skip" href="#main">Skip to content</a><nav class="nav" aria-label="Main"><a class="nav__brand" href="./">MadeByAmar</a><ul><li><a href="./#work">Work</a></li><li><a href="{url('marketing-packages.html')}">Packages</a></li><li class="nav__more"><a href="./#about">About</a></li><li class="nav__more"><a href="./#faq">FAQ</a></li><li><a class="nav__cta" href="{url('contact.html')}">Contact</a></li></ul></nav>'
+FOOT=f'''<footer class="footer"><div class="footer__inner"><p class="footer__big">Got a project?<br><a href="{url('contact.html')}">Let&#8217;s talk &rarr;</a></p><ul class="footer__links"><li><a href="./#about">About</a></li><li><a href="./#faq">FAQ</a></li><li><a href="mailto:hello@madebyamar.co">hello@madebyamar.co</a></li><li><a href="{LINKEDIN}" rel="noopener">LinkedIn</a></li><li><a href="https://instagram.com/madebyamar.co" rel="noopener">Instagram @madebyamar.co</a></li><li><a href="https://x.com/madebyamar" rel="noopener">X @madebyamar</a></li><li><a href="https://madebyamarco.myshopify.com/" rel="noopener">Shop prints</a></li></ul><p class="footer__small">&copy; {YEAR} Amar Elkaz &middot; MadeByAmar</p></div></footer>'''
 TAIL=f'<script src="main.js?v={JS_V}" defer></script></body></html>\n'
 def esc(s): return s.replace('&','&amp;')
 def ctas(book='Book a 30-min call', start='Start a project'):
@@ -119,7 +123,7 @@ for n,p in enumerate(P):
          else f'{p["title"]}: {p["tags"][0]} case study | Amar Elkaz')
     html=f'''{HEAD}{meta(ttl, p["blurb"], url(p["file"]), p["card"], f'{p["title"]} case study by Amar Elkaz')}{ld(case_ld)}{ld(crumbs(("Home",SITE_URL),(p["title"],SITE_URL+url(p["file"]))))}</head><body class="page-case">
 {NAV}
-<section class="titlecard" aria-labelledby="tc-title">
+<section id="main" class="titlecard" aria-labelledby="tc-title">
   {pic("texture","",FULL,"titlecard__bg",lazy=False)}
   <div class="titlecard__inner">
     <p class="badge">{"Personal work" if p["client"]=="Personal work" else f"Case study {CLIENT_P.index(p)+1:02d} / {len(CLIENT_P):02d}"}</p>
@@ -192,7 +196,7 @@ biz_ld=json.dumps({"@context":"https://schema.org","@graph":[
    "worksFor":{"@id":BIZ_ID},"homeLocation":AB,"sameAs":[LINKEDIN]}]},ensure_ascii=False).replace('</','<\\/')
 home=f'''{HEAD}{meta(SITE_NAME, HOME_DESC)}<script type="application/ld+json">{faq_ld}</script><script type="application/ld+json">{biz_ld}</script></head><body class="page-home">
 {NAV}
-<header class="hero">
+<header id="main" class="hero">
   {pic("home-hero","Portrait of Amar Elkaz",FULL,"hero__bg",lazy=False,prio=True)}
   <div class="hero__text">
     <h1 class="hero__name">{words("AMAR ELKAZ")}</h1>
@@ -256,7 +260,7 @@ cq=next((t for t in QUOTES if t.get('contact')), None)
 contact_quote=(f'''      <figure class="cquote anim" style="--d:.9s"><blockquote>&#8220;{cq["pull"]}&#8221;</blockquote><figcaption>{who(cq)}</figcaption></figure>''' if cq else '')
 contact=f'''{HEAD}{meta('Contact | Amar Elkaz', "Start a project with Amar Elkaz, a freelance digital marketing strategist and brand designer in Alberta, or book a free 30-minute call.", url('contact.html'))}</head><body class="page-contact">
 {NAV}
-<main class="contact">
+<main id="main" class="contact">
   {pic("texture","",FULL,"titlecard__bg",lazy=False)}
   <div class="contact__grid">
     <div class="contact__intro">
@@ -356,10 +360,10 @@ book=f"{url('contact.html')}#book"
 pk_quotes='\n'.join(f'''    <figure class="quote quote--short reveal"><blockquote><p class="quote__pull">&#8220;{t["pull"]}&#8221;</p></blockquote><figcaption>{who(t)}</figcaption></figure>''' for t in QUOTES)
 nextsteps='\n'.join(f'    <li><h3>{esc(h)}</h3><p>{esc(b)}</p></li>' for h,b in PK['next'])
 # Focused nav on the sales page: fewer ways out, one clear action.
-PK_NAV=f'<nav class="nav" aria-label="Main"><a class="nav__brand" href="./">MadeByAmar</a><ul><li><a href="./#work">Work</a></li><li><a class="nav__cta" href="{book}">Book a call</a></li></ul></nav>'
+PK_NAV=f'<a class="skip" href="#main">Skip to content</a><nav class="nav" aria-label="Main"><a class="nav__brand" href="./">MadeByAmar</a><ul><li><a href="./#work">Work</a></li><li><a class="nav__cta" href="{book}">Book a call</a></li></ul></nav>'
 packages=f'''{HEAD}{meta('Small Business Marketing Packages in Alberta | Amar Elkaz', PK_DESC, PK_URL)}{ld(pk_service_ld)}{ld(pk_faq_ld)}{ld(pk_crumbs)}</head><body class="page-packages">
 {PK_NAV}
-<header class="titlecard pkhero" aria-labelledby="pk-title">
+<header id="main" class="titlecard pkhero" aria-labelledby="pk-title">
   {pic("texture","",FULL,"titlecard__bg",lazy=False)}
   <div class="titlecard__inner">
     <p class="badge">Monthly marketing for small businesses in Alberta</p>
@@ -458,7 +462,7 @@ packages=f'''{HEAD}{meta('Small Business Marketing Packages in Alberta | Amar El
 # Thank-you page after a Formspree submission. Its page views count sent inquiries in analytics.
 thanks=f'''{HEAD}{meta('Thanks | Amar Elkaz', "Your message is on its way.", url('thanks.html'))}<meta name="robots" content="noindex"></head><body class="page-contact">
 {NAV}
-<main class="contact thanks">
+<main id="main" class="contact thanks">
   {pic("texture","",FULL,"titlecard__bg",lazy=False)}
   <div class="thanks__inner">
     <p class="badge">Message sent</p>
@@ -477,7 +481,7 @@ thanks=f'''{HEAD}{meta('Thanks | Amar Elkaz', "Your message is on its way.", url
 # emails the invite and confirmation as usual.
 booked=f'''{HEAD}{meta('Call booked | Amar Elkaz', "Your call is booked.", url('booked.html'))}<meta name="robots" content="noindex"></head><body class="page-contact">
 {NAV}
-<main class="contact thanks">
+<main id="main" class="contact thanks">
   {pic("texture","",FULL,"titlecard__bg",lazy=False)}
   <div class="thanks__inner">
     <p class="badge">Call booked</p>
@@ -497,7 +501,7 @@ booked=f'''{HEAD}{meta('Call booked | Amar Elkaz', "Your call is booked.", url('
 base='<base href="/">' if CLEAN else ''
 notfound=f'''{HEAD.replace('<meta charset="utf-8">', '<meta charset="utf-8">'+base)}<title>Page not found | Amar Elkaz</title><meta name="robots" content="noindex"></head><body class="page-contact">
 {NAV}
-<main class="contact thanks">
+<main id="main" class="contact thanks">
   {pic("texture","",FULL,"titlecard__bg",lazy=False)}
   <div class="thanks__inner">
     <p class="badge">Error 404</p>

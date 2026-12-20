@@ -25,6 +25,15 @@ for page in sorted(SITE.glob("*.html")):
         # clean URLs: "contact" resolves to contact.html, as GitHub Pages serves it
         if path and not (SITE / path).exists() and not (SITE / f"{path}.html").is_file(): bad.append(f"{page.name}: missing {ref}")
 
+# url(...) references in the stylesheet (self-hosted fonts)
+for ref in re.findall(r"url\(([^)]+)\)", (SITE / "styles.css").read_text()):
+    ref = ref.strip("'\"")
+    if not re.match(r"^(https?:|data:)", ref) and not (SITE / ref.partition("?")[0]).exists(): bad.append(f"styles.css: missing {ref}")
+
+# production HTML must carry AVIF sources; a `make preview` build (WebP only) must not ship
+if "--allow-preview" not in sys.argv and 'type="image/avif"' not in (SITE / "index.html").read_text():
+    bad.append("index.html: no AVIF sources, this looks like a `make preview` build (run `make build`)")
+
 for name, d in json.loads((ROOT / "data/images.json").read_text()).items():
     for w in d["sizes"]:
         for ext in ("avif", "webp"):

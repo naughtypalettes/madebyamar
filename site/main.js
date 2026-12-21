@@ -1,5 +1,23 @@
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Mobile menu: About and FAQ stay reachable under 980px. Tap targets stay at least 44px.
+  var nav = document.querySelector('.nav');
+  var toggle = nav && nav.querySelector('.nav__toggle');
+  var menu = document.getElementById('nav-menu');
+  function setMenu(open){
+    if (!nav || !toggle) return;
+    nav.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.textContent = open ? 'Close' : 'Menu';
+  }
+  if (toggle && menu){
+    toggle.addEventListener('click', function(){ setMenu(!nav.classList.contains('is-open')); });
+    menu.addEventListener('click', function(ev){ if (ev.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') setMenu(false); });
+    document.addEventListener('click', function(ev){
+      if (nav.classList.contains('is-open') && !nav.contains(ev.target)) setMenu(false);
+    });
+  }
   // stagger index for split words
   document.querySelectorAll('.hero__name, .titlecard__title, .pkhero__title').forEach(function(h){
     h.querySelectorAll('.w > span').forEach(function(s,i){ s.style.setProperty('--i', i); });
@@ -42,6 +60,15 @@
   });
   // returning via back/forward cache: clear the fade-out state
   window.addEventListener('pageshow', function(){ document.body.classList.remove('leaving'); });
+  // Hash jumps such as contact#book can land short if layout above the target is still settling.
+  if (location.hash){
+    var hashed = document.getElementById(location.hash.slice(1));
+    if (hashed){
+      var jump = function(){ hashed.scrollIntoView({behavior: 'auto', block: 'start'}); };
+      window.addEventListener('load', jump);
+      setTimeout(jump, 350);
+    }
+  }
 })();
 // contact form: posts to Formspree when the form has data-thanks (FORMSPREE_ID set in build.py),
 // otherwise builds a mailto: link. Either way the visible email address stays as a fallback.
@@ -61,6 +88,14 @@
       sel.value = opt.value;
       var box = form.querySelector('input[name="needs"][value="Monthly marketing support"]');
       if (box) box.checked = true;
+    }
+  }
+  var banner = document.getElementById('pkg-banner');
+  if (pkg && banner && sel){
+    var chosen = sel.querySelector('option[data-key="' + pkg + '"]');
+    if (chosen){
+      banner.hidden = false;
+      banner.textContent = 'Selected package: ' + chosen.value.replace(/\s*\(\$[\d,]+\/month\)\s*$/, '');
     }
   }
   function fail(msg){
@@ -118,13 +153,20 @@
   var box = document.querySelector('[data-calendly]');
   if (!box) return;
   function load(){
-    if (box.classList.contains('loaded')) return;
+    if (box.classList.contains('loaded') || box.classList.contains('loading')) return;
+    box.classList.add('loading');
     var u = box.getAttribute('data-calendly');
     var f = document.createElement('iframe');
     f.src = u + (u.indexOf('?') < 0 ? '?' : '&') + 'embed_type=Inline&embed_domain=' + encodeURIComponent(location.hostname || 'localhost');
-    f.title = 'Book a 30-minute call with Amar on Calendly';
+    f.title = 'Book a free 30-minute call with Amar on Calendly';
     f.loading = 'lazy';
-    f.onload = function(){ box.classList.add('loaded'); };
+    f.onload = function(){
+      box.classList.add('loaded');
+      box.classList.remove('loading');
+      // Calendly Basic ignores embed colour params, so the iframe stays light.
+      // Invert it onto the #0b0a0b surface; hue-rotate keeps the brand colours close.
+      box.classList.add('book__frame--invert');
+    };
     box.appendChild(f);
   }
   // A finished booking goes to /booked, so bookings count as page views in analytics.

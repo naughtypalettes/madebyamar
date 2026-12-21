@@ -5,7 +5,7 @@
       "key": "essentials",
       "name": "Marketing Essentials",
       "price": 750,
-      "for": "For small businesses that need a consistent and professional digital presence.",
+      "for": "For nonprofits, arts organizations and local small businesses that need a consistent and professional digital presence.",
       "facts": [["Posts / month", "6"], ["Short videos", "&#8212;"], ["Social platforms", "2"], ["Flexible deliverables", "&#8212;"], ["Paid ad channels", "&#8212;"], ["Strategy time", "30 min / month"]],
       "includes": [
         "Monthly content calendar",
@@ -15,7 +15,7 @@
         "Monthly performance summary",
         "30-minute consultation"
       ],
-      "cta": "Book a discovery call",
+      "cta": "Book a free 30-minute call",
       "href": "contact?package=essentials#book"
     },
     {
@@ -23,7 +23,7 @@
       "name": "Marketing Partner",
       "price": 1500,
       "featured": true,
-      "for": "For small businesses that need ongoing marketing expertise without hiring a full-time employee.",
+      "for": "For nonprofits, arts organizations and local small businesses that need ongoing marketing expertise without hiring a full-time employee.",
       "facts": [["Posts / month", "8"], ["Short videos", "2"], ["Social platforms", "2"], ["Flexible deliverables", "1"], ["Paid ad channels", "&#8212;"], ["Strategy time", "60 min / month"]],
       "includes": [
         "Monthly marketing strategy",
@@ -38,7 +38,7 @@
         "60-minute strategy meeting",
         "Ongoing email support"
       ],
-      "cta": "Book a discovery call",
+      "cta": "Book a free 30-minute call",
       "href": "contact?package=partner#book"
     },
     {
@@ -59,7 +59,7 @@
         "Biweekly strategy meetings",
         "Priority communication"
       ],
-      "cta": "Book a discovery call",
+      "cta": "Book a free 30-minute call",
       "href": "contact?package=growth#book"
     }
   ],
@@ -80,8 +80,7 @@
   "work": [
     {"slug": "nswp", "shows": ["Marketing strategy", "Campaign development", "Digital content"]},
     {"slug": "sparks", "shows": ["Campaign development", "Creative direction", "Digital content"]},
-    {"slug": "bd", "shows": ["Campaign development", "Brand identity", "Digital content"]},
-    {"slug": "exp", "shows": ["Creative direction", "Brand identity"]}
+    {"slug": "bd", "shows": ["Campaign development", "Brand identity", "Digital content"]}
   ],
   "next": [
     ["1. A free 30-minute call", "We talk about your business, your goals and what your marketing needs right now."],
@@ -105,7 +104,7 @@
   "faq": [
     {
       "q": "Who are these packages designed for?",
-      "a": "Small businesses and organizations that need professional marketing every month but aren&#8217;t ready to hire someone full time.",
+      "a": "Nonprofits, arts organizations and local small businesses across Alberta that need professional marketing every month but aren&#8217;t ready to hire someone full time.",
       "points": [
         "<strong>Marketing Essentials:</strong> you need a consistent, professional presence on Instagram and Facebook",
         "<strong>Marketing Partner:</strong> you want strategy, creative and ongoing support from one person",

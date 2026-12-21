@@ -170,13 +170,15 @@ html{scroll-behavior:smooth}
 .nav{position:fixed;top:clamp(16px,1.6vw,32px);left:clamp(16px,3vw,64px);right:clamp(16px,3vw,64px);z-index:20;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
 .nav>*{pointer-events:auto}
 .nav__brand,.nav ul{border-radius:var(--radius-md);background:rgba(11,10,11,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.nav__brand{font:500 20px/1 var(--font-display);letter-spacing:-.02em;text-decoration:none;padding:12px 16px;min-height:44px;display:inline-flex;align-items:center}
+.nav__brand{text-decoration:none;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;max-width:calc(100vw - 148px)}
+/* Stacked wordmark. A set width (not the 996px file) keeps the flex item from overflowing the viewport. */
+.nav__logo{display:block;width:calc(52px * 996 / 512);height:auto;aspect-ratio:996/512;max-width:100%}
 .nav ul{display:flex;gap:2px;list-style:none;padding:4px;background:rgba(11,10,11,.96)}
 .nav ul a{display:flex;align-items:center;min-height:44px;border-radius:var(--radius-sm);font:500 14px/1 var(--font-sans);text-decoration:none;padding:11px 12px;transition:background .2s,color .2s}
 .nav ul a:hover{background:var(--ground-raised);color:var(--ink)}
 .nav ul a.nav__cta{color:var(--on-signal);background:var(--signal)}
 .nav ul a.nav__cta:hover{filter:brightness(1.12);background:var(--signal)}
-.nav__toggle{display:none;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 14px;border:0;border-radius:var(--radius-md);background:rgba(11,10,11,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink);font:500 15px/1 var(--font-sans);cursor:pointer}
+.nav__toggle{display:none;align-self:center;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 14px;border:0;border-radius:var(--radius-md);background:rgba(11,10,11,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink);font:500 15px/1 var(--font-sans);cursor:pointer}
 .nav__toggle:hover{background:var(--ground-raised)}
 @media (max-width:980px){
   .nav{align-items:flex-start}

@@ -93,9 +93,36 @@
       "a": "Pick whichever is easier:",
       "points": [
         "Send a message through the <a href=\"contact.html\">contact form</a>",
-        "Or <a href=\"contact.html#book\">book a 30-minute call</a>",
+        "Or <a href=\"contact.html#book\">book a free 30-minute call</a>",
         "Tell me what you&#8217;re working on and when you need it",
         "I usually reply within two business days"
+      ]
+    },
+    {
+      "q": "Where do you work?",
+      "a": "I&#8217;m based in Red Deer, Alberta, and I work with clients in Red Deer, Calgary and across Alberta, plus remotely.",
+      "points": [
+        "Most projects run over video calls, email and shared files",
+        "In-person meetings in Red Deer or Calgary can be arranged when they help",
+        "Remote clients outside Alberta are welcome"
+      ]
+    },
+    {
+      "q": "Can you work alongside our existing designer or agency?",
+      "a": "Yes. I can plug into a team that already has a designer, an agency or in-house marketing.",
+      "points": [
+        "I can take one part of the work: campaign strategy, a social content system, a landing page or a brand refresh",
+        "If you already have a brand, I work within your guidelines",
+        "I coordinate with whoever owns the final call so the work stays consistent"
+      ]
+    },
+    {
+      "q": "Are you available right now?",
+      "a": "Discovery calls run Monday to Friday. <a href=\"contact.html#book\">Book a free 30-minute call</a> to see the next open times.",
+      "points": [
+        "I usually reply to messages within two business days",
+        "Tell me your timeline on the call or in the form, and I&#8217;ll confirm whether I can take the project on",
+        "If a start date is tight, I&#8217;ll say so before any work begins"
       ]
     }
   ]

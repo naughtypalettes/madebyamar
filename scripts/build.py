@@ -51,6 +51,7 @@ CARD='(max-width: 1002px) calc(100vw - 32px), 970px'
 def ver(f): return hashlib.sha1((SITE/f).read_bytes()).hexdigest()[:8]
 CSS_V, JS_V = ver('styles.css'), ver('main.js')
 # Address-bar cleanup when someone lands on an old link: /index.html -> /, /contact.html -> /contact.
+# Trailing slashes (/contact/) are redirected on the 404 page and by scripts/serve.py locally.
 STRIP=("(function(){var p=location.pathname,c=p.replace(/\\/index\\.html$/,'/')"+(".replace(/\\.html$/,'')" if CLEAN else "")+
        ";if(c!==p)history.replaceState(null,'',c+location.search+location.hash)})()")
 # Self-hosted fonts (site/fonts/, @font-face in styles.css). Preload the two seen in the first screen
@@ -65,23 +66,41 @@ FORMSPREE_ID='xeakjrql'
 # Cloudflare Web Analytics: production build only (the artifact preview can't load it).
 CF_BEACON='<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "aae81e53485e4f93b0b35543e644a32a"}\'></script>' if CLEAN else ''
 HEAD=f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{FONT_PRELOAD}<link rel="stylesheet" href="styles.css?v={CSS_V}"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0b0a0b"><script>document.documentElement.classList.add('js');{STRIP}</script>{CF_BEACON}'''
-NAV=f'<a class="skip" href="#main">Skip to content</a><nav class="nav" aria-label="Main"><a class="nav__brand" href="./">MadeByAmar</a><ul><li><a href="./#work">Work</a></li><li><a href="{url('marketing-packages.html')}">Packages</a></li><li class="nav__more"><a href="./#about">About</a></li><li class="nav__more"><a href="./#faq">FAQ</a></li><li><a class="nav__cta" href="{url('contact.html')}">Contact</a></li></ul></nav>'
+BOOK_CTA='Book a free 30-minute call'
+NAV=(f'<a class="skip" href="#main">Skip to content</a><nav class="nav" aria-label="Main">'
+     f'<a class="nav__brand" href="./">MadeByAmar</a>'
+     f'<button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>'
+     f'<ul id="nav-menu"><li><a href="./#work">Work</a></li><li><a href="{url("marketing-packages.html")}">Packages</a></li>'
+     f'<li><a href="./#about">About</a></li><li><a href="./#faq">FAQ</a></li>'
+     f'<li><a class="nav__cta" href="{url("contact.html")}#book">{BOOK_CTA}</a></li></ul></nav>')
 FOOT=f'''<footer class="footer"><div class="footer__inner"><p class="footer__big">Got a project?<br><a href="{url('contact.html')}">Let&#8217;s talk &rarr;</a></p><ul class="footer__links"><li><a href="./#about">About</a></li><li><a href="./#faq">FAQ</a></li><li><a href="mailto:hello@madebyamar.co">hello@madebyamar.co</a></li><li><a href="{LINKEDIN}" rel="noopener">LinkedIn</a></li><li><a href="https://instagram.com/madebyamar.co" rel="noopener">Instagram @madebyamar.co</a></li><li><a href="https://x.com/madebyamar" rel="noopener">X @madebyamar</a></li><li><a href="https://madebyamarco.myshopify.com/" rel="noopener">Shop prints</a></li></ul><p class="footer__small">&copy; {YEAR} Amar Elkaz &middot; MadeByAmar</p></div></footer>'''
 TAIL=f'<script src="main.js?v={JS_V}" defer></script></body></html>\n'
 def esc(s): return s.replace('&','&amp;')
-def ctas(book='Book a 30-min call', start='Start a project'):
+def ctas(book=BOOK_CTA, start='Start a project'):
     """The two next steps offered everywhere: book a call, or write in."""
     return (f'<div class="ctas"><a class="btn" href="{url('contact.html')}#book">{book} &rarr;</a>'
             f'<a class="btn btn--ghost" href="{url('contact.html')}">{start}</a></div>')
+def callsteps():
+    """What happens on the free 30-minute call. Used on home and /contact."""
+    steps=(
+        ('Share your project or goals','Tell me what you are working on, who it is for, and what you want the work to do.'),
+        ('Amar asks focused questions','I ask about audience, timeline, budget and what success looks like, so the scope is clear.'),
+        ('Receive a written proposal with a fixed price','You get what is included, what is not, and one fixed price before any work starts.'),
+    )
+    items=''.join(f'<li><h3>{h}</h3><p>{b}</p></li>' for h,b in steps)
+    return (f'<section class="callsteps" aria-labelledby="callsteps-title">'
+            f'<div class="callsteps__head"><p class="badge">The first conversation</p>'
+            f'<h2 id="callsteps-title" class="callsteps__title">What happens on the call</h2></div>'
+            f'<ol class="callsteps__list">{items}</ol></section>')
 # <title>, description and social (Open Graph / Twitter) tags for one page.
 # Home is the full site name; every other page is "Page | Amar Elkaz".
 SITE_URL='https://madebyamar.co/'
-SITE_NAME='Amar Elkaz | Digital Marketing Strategist + Brand Designer, Alberta'
+SITE_NAME='MadeByAmar | Brand Designer & Marketing Strategist, Alberta'
 BRAND='MadeByAmar'   # the site name (WebSite JSON-LD on home + og:site_name); keep the two the same
 # Keep descriptions under ~155 characters so Google doesn't cut them off mid-sentence.
-HOME_DESC=('Freelance digital marketing strategist and brand designer in Alberta. Campaigns, branding '
-           'and monthly marketing packages for small businesses and nonprofits.')
-OG_ALT='Amar Elkaz, digital marketing strategist and brand designer'
+HOME_DESC=('Brand designer and marketing strategist in Alberta. Campaigns, branding and monthly '
+           'packages for nonprofits, arts organizations and local small businesses.')
+OG_ALT='Amar Elkaz, brand designer and marketing strategist'
 # Stable ids that tie the structured data on every page to one business and one person.
 BIZ_ID=SITE_URL+'#business'; PERSON_ID=SITE_URL+'#amar'
 def meta(title, desc, path='', image='og-home', alt=OG_ALT):
@@ -104,8 +123,18 @@ AB={"@type":"AdministrativeArea","name":"Alberta, Canada"}
 def city(n): return {"@type":"City","name":n,"containedInPlace":AB}
 def words(t): return ' '.join(f'<span class="w"><span>{esc(w)}</span></span>' for w in t.split())
 CLIENT_P=[p for p in P if p['client']!='Personal work']   # numbered "Case study 01 / 03"; personal work is labelled as such
+PERSONAL_P=[p for p in P if p['client']=='Personal work']
+def casesum(p):
+    s=p.get('summary')
+    if not s: return ''
+    rows=(('The brief',s['problem']),('My role',s['role']),('Deliverables',s['deliverables']),('Status',s['status']))
+    body=''.join(f'<div class="casesum__item"><h2>{h}</h2><p>{esc(t)}</p></div>' for h,t in rows)
+    return f'<section class="casesum" aria-label="Case study summary">{body}</section>'
 for n,p in enumerate(P):
-    nxt=P[(n+1)%len(P)]; prv=P[n-1]
+    personal=p['client']=='Personal work'
+    chain=PERSONAL_P if personal else CLIENT_P
+    idx=chain.index(p)
+    nxt=chain[(idx+1)%len(chain)]; prv=chain[idx-1]
     names=p['sections']
     grid=p.get('layout')=='grid'   # "layout": "grid" in projects.json = 2-column grid
     imgs=[]
@@ -117,42 +146,63 @@ for n,p in enumerate(P):
       "url":SITE_URL+url(p["file"]),"image":f"{SITE_URL}img/{p['card']}-{IM[p['card']]['sizes'][-1]}.jpg",
       "keywords":', '.join(p["tags"]),"inLanguage":"en-CA",
       "creator":{"@type":"Person","@id":PERSON_ID,"name":"Amar Elkaz","url":SITE_URL},
-      **({"sourceOrganization":{"@type":"Organization","name":p["client"]}} if p["client"]!='Personal work' else {})}
-    # Title says what the page is ("... case study") so the search result explains itself.
-    ttl=(f'{p["title"]} poster work | Amar Elkaz' if p['client']=='Personal work'
-         else f'{p["title"]}: {p["tags"][0]} case study | Amar Elkaz')
-    html=f'''{HEAD}{meta(ttl, p["blurb"], url(p["file"]), p["card"], f'{p["title"]} case study by Amar Elkaz')}{ld(case_ld)}{ld(crumbs(("Home",SITE_URL),(p["title"],SITE_URL+url(p["file"]))))}</head><body class="page-case">
+      **({"sourceOrganization":{"@type":"Organization","name":p["client"]}} if not personal else {})}
+    # Titles lead with MadeByAmar and stay short enough for search results.
+    ttl=(f'MadeByAmar | {p["title"]} poster work' if personal
+         else f'MadeByAmar | {p["short"]} case study')
+    og_alt=f'{p["title"]} {"poster work" if personal else "case study"} by Amar Elkaz'
+    if personal:
+        endcta=f'''<section class="endcta reveal" aria-labelledby="endcta-title">
+  <h2 id="endcta-title" class="endcta__title">This is personal work, <span>not a client project.</span></h2>
+  <p class="endcta__blurb">These posters are where I test collage, type and image before they reach client work. For campaign and brand projects, see the case studies.</p>
+  <div class="ctas"><a class="btn" href="./#work">See client work &rarr;</a><a class="btn btn--ghost" href="{url('contact.html')}">Send a message</a></div>
+</section>'''
+        more=(f'<nav class="prevnext prevnext--solo" aria-label="More work">'
+              f'<a class="next" href="./#work"><span>Client work</span>See the case studies &rarr;</a></nav>')
+        sticky=''
+    else:
+        endcta=f'''<section class="endcta reveal" aria-labelledby="endcta-title">
+  <h2 id="endcta-title" class="endcta__title">Have a project like this <span>in mind?</span></h2>
+  <p class="endcta__blurb">Tell me what you&#8217;re working on, or book a free 30-minute call to talk it through.</p>
+  {ctas()}
+</section>'''
+        more=(f'<nav class="prevnext" aria-label="More projects"><a class="next next--prev" href="{url(prv["file"])}"><span>Previous project</span>&larr; {esc(prv["short"])}</a>'
+              f'<a class="next" href="{url(nxt["file"])}"><span>Next project</span>{esc(nxt["short"])} &rarr;</a></nav>')
+        sticky=f'<a class="stickycta" href="{url("contact.html")}#book" aria-hidden="true" tabindex="-1">{BOOK_CTA} &rarr;</a>'
+    html=f'''{HEAD}{meta(ttl, p["blurb"], url(p["file"]), p["card"], og_alt)}{ld(case_ld)}{ld(crumbs(("Home",SITE_URL),(p["title"],SITE_URL+url(p["file"]))))}</head><body class="page-case{" page-personal" if personal else ""}">
 {NAV}
 <section id="main" class="titlecard" aria-labelledby="tc-title">
   {pic("texture","",FULL,"titlecard__bg",lazy=False)}
   <div class="titlecard__inner">
-    <p class="badge">{"Personal work" if p["client"]=="Personal work" else f"Case study {CLIENT_P.index(p)+1:02d} / {len(CLIENT_P):02d}"}</p>
+    <p class="badge">{"Personal work" if personal else f"Case study {CLIENT_P.index(p)+1:02d} / {len(CLIENT_P):02d}"}</p>
     <h1 id="tc-title" class="titlecard__title">{words(p["title"])}</h1>
     <p class="titlecard__blurb anim" style="--d:.55s">{esc(p["blurb"])}</p>
-    <dl class="data anim" style="--d:.7s"><dt>Client</dt><dd>{esc(p["client"])}</dd><dt>Year</dt><dd>{esc(p["year"])}</dd><dt>Scope</dt><dd>{' · '.join(esc(t) for t in p["tags"][:2])}</dd></dl>
+    <dl class="data anim" style="--d:.7s"><dt>{"Type" if personal else "Client"}</dt><dd>{esc(p["client"])}</dd><dt>Year</dt><dd>{esc(p["year"])}</dd><dt>Scope</dt><dd>{' · '.join(esc(t) for t in p["tags"][:2])}</dd></dl>
     <ul class="tags anim" style="--d:.85s">{tags}</ul>
   </div>
   <a class="scrollcue anim" style="--d:1.1s" href="#work" aria-label="Scroll to the case study"><span></span></a>
 </section>
-<main id="work" class="case{" case--grid" if grid else ""}" aria-label="{esc(p["title"])} case study">
+{casesum(p)}
+<main id="work" class="case{" case--grid" if grid else ""}" aria-label="{esc(p["title"])} {"poster work" if personal else "case study"}">
 {chr(10).join(imgs)}
 </main>
-<section class="endcta reveal" aria-labelledby="endcta-title">
-  <h2 id="endcta-title" class="endcta__title">Have a project like this <span>in mind?</span></h2>
-  <p class="endcta__blurb">Tell me what you&#8217;re working on, or book a free 30-minute call to talk it through.</p>
-  {ctas()}
-</section>
-<a class="stickycta" href="{url('contact.html')}#book" aria-hidden="true" tabindex="-1">Book a call &rarr;</a>
-<nav class="prevnext" aria-label="More projects"><a class="next next--prev" href="{url(prv['file'])}"><span>Previous project</span>&larr; {esc(prv['short'])}</a><a class="next" href="{url(nxt['file'])}"><span>Next project</span>{esc(nxt['short'])} &rarr;</a></nav>
+{endcta}
+{sticky}
+{more}
 {FOOT}
 {TAIL}'''
     (SITE / p['file']).write_text(html)
 cards=[]
-for n,p in enumerate(P):
-    kind='project' if p['client']=='Personal work' else 'case study'
+for n,p in enumerate(CLIENT_P):
     cards.append(f'''  <article class="project reveal">
     <header class="project__head"><h2 class="project__title">{esc(p["title"])}</h2><ul class="project__tags">{''.join(f"<li>{esc(t)}</li>" for t in p["tags"][:3])}</ul></header>
-    <a class="card" href="{url(p['file'])}" aria-label="View {esc(p['title'])} {kind}">{pic(p['card'],"",CARD,lazy=n>0)}<span class="card__cta">View {kind} &rarr;</span></a>
+    <a class="card" href="{url(p['file'])}" aria-label="View {esc(p['title'])} case study">{pic(p['card'],"",CARD,lazy=n>0)}<span class="card__cta">View case study &rarr;</span></a>
+  </article>''')
+personal_cards=[]
+for p in PERSONAL_P:
+    personal_cards.append(f'''  <article class="personal__card reveal">
+    <a class="card card--sm" href="{url(p['file'])}" aria-label="View {esc(p['title'])} personal work">{pic(p['card'],"",'(max-width: 699px) calc(100vw - 32px), 480px',lazy=True)}<span class="card__cta">View personal work &rarr;</span></a>
+    <div class="personal__copy"><p class="badge">Personal work</p><h2 class="personal__title">{esc(p["title"])}</h2><p>{esc(p["blurb"])}</p><ul class="project__tags">{''.join(f"<li>{esc(t)}</li>" for t in p["tags"][:3])}</ul></div>
   </article>''')
 # Client quotes (data/testimonials.json): the pull line large, then the rest of the quote
 # (the pull sentence is taken out of the body so it isn't read twice).
@@ -188,28 +238,67 @@ biz_ld=json.dumps({"@context":"https://schema.org","@graph":[
    "url":SITE_URL,"inLanguage":"en-CA","publisher":{"@id":BIZ_ID}},
   {**BIZ_REF,"image":f"{SITE_URL}img/og-home-1200.jpg","logo":f"{SITE_URL}favicon-192.png","priceRange":"$750–$5,000 CAD",
    "description":HOME_DESC,"areaServed":AREA,"founder":{"@id":PERSON_ID},
-   "knowsAbout":["Digital marketing strategy","Small business marketing","Marketing retainers","Social media management",
-                 "Campaign strategy","Brand identity","Design systems","Landing pages","Print design","Motion design"],
+   "knowsAbout":["Brand strategy","Visual identity","Campaign strategy","Social content","Web pages",
+                 "Paid ads","Analytics","Marketing retainers","Small business marketing","Nonprofit marketing"],
    "hasOfferCatalog":{"@type":"OfferCatalog","name":"Monthly marketing packages","url":SITE_URL+url('marketing-packages.html')},
    "sameAs":["https://instagram.com/madebyamar.co","https://x.com/madebyamar"]},
-  {**PERSON_REF,"jobTitle":"Digital Marketing Strategist and Brand Designer","image":f"{SITE_URL}img/about-portrait-1080.webp",
-   "worksFor":{"@id":BIZ_ID},"homeLocation":AB,"sameAs":[LINKEDIN]}]},ensure_ascii=False).replace('</','<\\/')
+  {**PERSON_REF,"jobTitle":"Brand Designer and Marketing Strategist","image":f"{SITE_URL}img/about-portrait-1080.webp",
+   "worksFor":{"@id":BIZ_ID},"homeLocation":{"@type":"City","name":"Red Deer","containedInPlace":AB},"sameAs":[LINKEDIN]}]},ensure_ascii=False).replace('</','<\\/')
 home=f'''{HEAD}{meta(SITE_NAME, HOME_DESC)}<script type="application/ld+json">{faq_ld}</script><script type="application/ld+json">{biz_ld}</script></head><body class="page-home">
 {NAV}
 <header id="main" class="hero">
   {pic("home-hero","Portrait of Amar Elkaz",FULL,"hero__bg",lazy=False,prio=True)}
   <div class="hero__text">
     <h1 class="hero__name">{words("AMAR ELKAZ")}</h1>
-    <p class="hero__role anim" style="--d:.6s">Digital marketing strategist <b>+</b> brand designer</p>
+    <p class="hero__role anim" style="--d:.6s">Brand Designer <b>&amp;</b> Marketing Strategist</p>
   </div>
 </header>
 <section class="pitch" aria-label="What I do">
-  <p class="pitch__line anim" style="--d:.8s">I plan and design campaigns for arts organizations, nonprofits and small teams, <span>from the strategy to every piece that ships.</span></p>
+  <p class="pitch__line anim" style="--d:.8s">I plan and design campaigns for nonprofits, arts organizations and local small businesses across Alberta, <span>from the strategy to every piece that ships.</span></p>
   <div class="anim" style="--d:.95s">{ctas().replace(f'href="{url("contact.html")}">Start a project', 'href="./#work">See the work')}</div>
 </section>
+<section class="offers" aria-labelledby="offers-title">
+  <div class="offers__head">
+    <p class="badge">Two ways to work together</p>
+    <h2 id="offers-title" class="offers__title">Project work, or monthly marketing.</h2>
+  </div>
+  <div class="offers__grid">
+    <article class="offer">
+      <h3 class="offer__name">Project work</h3>
+      <p class="offer__price">$750 to $5,000 <span>CAD</span></p>
+      <p class="offer__lead">A fixed-price project with a written proposal before any work starts.</p>
+      <ul class="offer__list">
+        <li>Logo-only projects from $750</li>
+        <li>Landing pages from $750</li>
+        <li>Brand identity from $1,500</li>
+        <li>Full branding and web packages up to $5,000</li>
+      </ul>
+      <a class="btn btn--ghost" href="{url('contact.html')}">Start a project</a>
+    </article>
+    <article class="offer">
+      <h3 class="offer__name">Monthly marketing</h3>
+      <p class="offer__price">From $750/month <span>CAD</span></p>
+      <p class="offer__lead">Ongoing strategy, creative and social for nonprofits, arts organizations and local small businesses.</p>
+      <ul class="offer__list">
+        <li>Marketing Essentials, $750/month</li>
+        <li>Marketing Partner, $1,500/month</li>
+        <li>Marketing &amp; Growth Partner, $2,500/month</li>
+      </ul>
+      <a class="btn btn--ghost" href="{url('marketing-packages.html')}">See monthly packages</a>
+    </article>
+  </div>
+</section>
+{callsteps()}
 <main>
 <section id="work" class="work" aria-label="Selected work">
 {chr(10).join(cards)}
+</section>
+<section class="personal" aria-labelledby="personal-title">
+  <div class="personal__head">
+    <p class="badge">Personal work</p>
+    <h2 id="personal-title" class="personal__heading">Poster experiments, kept separate from client work.</h2>
+  </div>
+{chr(10).join(personal_cards)}
 </section>
 <section class="quotes" aria-labelledby="quotes-title">
   <div class="quotes__head reveal">
@@ -226,29 +315,38 @@ home=f'''{HEAD}{meta(SITE_NAME, HOME_DESC)}<script type="application/ld+json">{f
     <div class="about__copy reveal">
       <p class="badge">Strategist + creative</p>
       <h2 id="about-title" class="about__title">I start with the strategy, <span>then make the work people remember.</span></h2>
-      <p>I&#8217;m Amar Elkaz, a digital marketing strategist and brand designer based in Alberta. I work with arts organizations, nonprofits and small teams to turn a goal into a campaign people actually notice: the plan, the visual system and every piece that ships.</p>
-      <p>Most of my projects start with a hard question (who is this for, and why would they care?) and end with a complete kit: social content, landing pages, booking flows, print and motion, all speaking the same language.</p>
-      <p>Need ongoing support rather than a one-off project? I also work with small businesses on a <a class="about__link" href="{url('marketing-packages.html')}">monthly marketing retainer</a>, from $750 a month.</p>
+      <p>I&#8217;m Amar Elkaz, a brand designer and marketing strategist based in Red Deer, Alberta. I work with nonprofits, arts organizations and local small businesses across Alberta to turn a goal into a campaign people actually notice: the plan, the visual system and every piece that ships.</p>
+      <p>Most of my projects start with a hard question (who is this for, and why would they care?) and end with a complete kit: social content, landing pages, booking flows, and the campaign creative that ships with them.</p>
+      <p>Need ongoing support rather than a one-off project? I also work with nonprofits, arts organizations and local small businesses on a <a class="about__link" href="{url('marketing-packages.html')}">monthly marketing retainer</a>, from $750 a month.</p>
+      <div class="history">
+        <p class="badge">Work history</p>
+        <ul>
+          <li><strong>Homegrown Arts &amp; Media Collective</strong> Marketing Coordinator, 2026</li>
+          <li><strong>Trail Appliances</strong> Digital Marketing Assistant, 2021&#8211;2023. Weekly Google Analytics reporting, with a verified 5% click-through-rate lift.</li>
+          <li><strong>Family Services of Central Alberta</strong> Marketing Assistant, 2021</li>
+        </ul>
+      </div>
       <a class="btn" href="{url('contact.html')}">Start a project &rarr;</a>
     </div>
   </div>
   <ul class="services reveal" aria-label="Services">
-    <li>Campaign strategy</li><li>Brand &amp; design systems</li><li>Social content</li><li>Web &amp; landing pages</li><li>Print &amp; merch</li><li>Motion</li>
+    <li>Brand strategy and visual identity</li><li>Campaign strategy and creative</li><li>Social content and web pages</li><li>Paid ads and analytics</li>
   </ul>
+  <p class="services__note reveal">Print, merch and motion are available as add-ons when a project needs them.</p>
 </section>
 <section id="faq" class="faq" aria-labelledby="faq-title">
   <div class="faq__head reveal">
     <p class="badge">Good questions</p>
     <h2 id="faq-title" class="faq__title">Questions clients ask <span>before we start.</span></h2>
     <p class="faq__blurb">Cost, timing, revisions and what you get. Don&#8217;t see yours?</p>
-    <a class="btn" href="{url('contact.html')}">Ask me directly &rarr;</a>
+    <a class="btn" href="{url('contact.html')}">Send a message &rarr;</a>
   </div>
   <div class="faq__list reveal">
 {faq_items}
   </div>
 </section>
 </main>
-<a class="stickycta" href="{url('contact.html')}#book" aria-hidden="true" tabindex="-1">Book a call &rarr;</a>
+<a class="stickycta" href="{url('contact.html')}#book" aria-hidden="true" tabindex="-1">{BOOK_CTA} &rarr;</a>
 {FOOT}
 {TAIL}'''
 (SITE / 'index.html').write_text(home)
@@ -258,7 +356,7 @@ form_attrs=(f'action="{FORMSPREE}" method="post" data-thanks="{url("thanks.html"
             else 'action="mailto:hello@madebyamar.co" method="post" enctype="text/plain"')
 cq=next((t for t in QUOTES if t.get('contact')), None)
 contact_quote=(f'''      <figure class="cquote anim" style="--d:.9s"><blockquote>&#8220;{cq["pull"]}&#8221;</blockquote><figcaption>{who(cq)}</figcaption></figure>''' if cq else '')
-contact=f'''{HEAD}{meta('Contact | Amar Elkaz', "Start a project with Amar Elkaz, a freelance digital marketing strategist and brand designer in Alberta, or book a free 30-minute call.", url('contact.html'))}</head><body class="page-contact">
+contact=f'''{HEAD}{meta('MadeByAmar | Contact', "Start a project with Amar Elkaz, a freelance brand designer and marketing strategist in Alberta, or book a free 30-minute call.", url('contact.html'))}</head><body class="page-contact">
 {NAV}
 <main id="main" class="contact">
   {pic("texture","",FULL,"titlecard__bg",lazy=False)}
@@ -267,7 +365,7 @@ contact=f'''{HEAD}{meta('Contact | Amar Elkaz', "Start a project with Amar Elkaz
       <p class="badge">Let&#8217;s talk</p>
       <h1 class="titlecard__title">{words("Start a project")}</h1>
       <p class="titlecard__blurb anim" style="--d:.5s">Tell me what you&#8217;re working on. I usually reply within two business days.</p>
-      <p class="anim" style="--d:.6s"><a class="btn btn--ghost contact__book" href="#book">Rather talk? Book a 30-min call &darr;</a></p>
+      <p class="anim" style="--d:.6s"><a class="btn btn--ghost contact__book" href="#book">Rather talk? Book a free 30-minute call &darr;</a></p>
       <p class="contact__direct anim" style="--d:.7s">Prefer email? <a href="mailto:hello@madebyamar.co">hello@madebyamar.co</a></p>
       <p class="contact__direct anim" style="--d:.8s">Questions first? <a href="./#faq">Read the FAQ &rarr;</a></p>
 {contact_quote}
@@ -287,6 +385,7 @@ contact=f'''{HEAD}{meta('Contact | Amar Elkaz', "Start a project with Amar Elkaz
         <label><input type="checkbox" name="needs" value="Print"><span>Print</span></label>
         <label><input type="checkbox" name="needs" value="Motion"><span>Motion</span></label>
         <label><input type="checkbox" name="needs" value="Monthly marketing support"><span>Monthly marketing support</span></label>
+        <label class="chips__job"><input type="checkbox" name="needs" value="Job or hiring inquiry"><span>Job or hiring inquiry</span></label>
       </div></fieldset>
       <div class="field2">
         <div class="field"><label for="f-budget">Budget <span>(CAD)</span></label><select id="f-budget" name="budget"><option value="">Choose a range</option><option>Under $1,500</option><option>$1,500&#8211;$3,000</option><option>$3,000&#8211;$5,000</option><option>$5,000+</option><option>Not sure yet</option></select></div>
@@ -294,18 +393,20 @@ contact=f'''{HEAD}{meta('Contact | Amar Elkaz', "Start a project with Amar Elkaz
       </div>
       <div class="field"><label for="f-package">Monthly package <span>(optional)</span></label><select id="f-package" name="package"><option value="">Not a monthly package</option>{''.join(f'<option value="{esc(t["name"])}" data-key="{t["key"]}">{esc(t["name"])} (${t["price"]:,}/month)</option>' for t in PK["tiers"])}<option value="Not sure which package" data-key="unsure">Not sure which package yet</option></select></div>
       <div class="field"><label for="f-msg">Tell me about the project <span class="req" aria-hidden="true">*</span></label><textarea id="f-msg" name="message" rows="6" required aria-required="true"></textarea></div>
-      <button class="btn" type="submit">Send message &rarr;</button>
+      <button class="btn" type="submit">Send a message &rarr;</button>
       <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
     </form>
   </div>
+  {callsteps()}
   <section class="book" id="book" aria-labelledby="book-title">
     <div class="book__head reveal">
       <p class="eyebrow">Or skip the email</p>
-      <h2 class="book__title" id="book-title">Book a 30&#8209;minute call</h2>
+      <h2 class="book__title" id="book-title">Book a free 30&#8209;minute call</h2>
       <p class="book__blurb">Free, no obligation. Calls run Monday to Friday: pick a time that works for you and we&#8217;ll talk through your project, goals and timeline.</p>
+      <p class="book__pkg" id="pkg-banner" hidden></p>
     </div>
-    <div class="book__frame" data-booked="{url('booked.html')}" data-calendly="{CALENDLY}?hide_gdpr_banner=1&amp;background_color=161415&amp;text_color=efeae2&amp;primary_color=cd1426">
-      <p class="book__fallback">The booking calendar loads here. If it doesn&#8217;t, <a href="{CALENDLY}" target="_blank" rel="noopener">open it on Calendly &rarr;</a></p>
+    <div class="book__frame" data-booked="{url('booked.html')}" data-calendly="{CALENDLY}?hide_gdpr_banner=1&amp;hide_event_type_details=1&amp;background_color=0b0a0b&amp;text_color=efeae2&amp;primary_color=cd1426">
+      <p class="book__fallback"><span class="book__spinner" aria-hidden="true"></span>Loading the booking calendar. If it doesn&#8217;t appear, <a href="{CALENDLY}" target="_blank" rel="noopener">open it on Calendly &rarr;</a></p>
     </div>
   </section>
 </main>
@@ -344,39 +445,37 @@ pk_faq='\n'.join(f'''    <details class="faq__item"><summary><span class="faq__q
 PK_URL=url('marketing-packages.html')
 pk_faq_ld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":plain(q["q"]),"acceptedAnswer":{"@type":"Answer","text":faq_text(q)}} for q in PK['faq']]}
 provider={**BIZ_REF,"founder":PERSON_REF}
-pk_service_ld={"@context":"https://schema.org","@type":"Service","name":"Monthly marketing packages for small businesses",
+pk_service_ld={"@context":"https://schema.org","@type":"Service","name":"Monthly marketing packages for nonprofits, arts organizations and local small businesses",
   "serviceType":"Marketing retainer","url":f"{SITE_URL}{PK_URL}","provider":provider,
-  "description":"Monthly marketing retainers for small businesses: strategy, creative design, social media management and ongoing digital marketing support from an independent marketing strategist.",
+  "description":"Monthly marketing retainers for nonprofits, arts organizations and local small businesses across Alberta: strategy, creative design, social media management and ongoing digital marketing support.",
   "areaServed":AREA,
   "hasOfferCatalog":{"@type":"OfferCatalog","name":"Monthly marketing packages","itemListElement":[
     {"@type":"Offer","name":t["name"],"description":plain(t["for"]),"price":str(t["price"]),"priceCurrency":"CAD","url":f"{SITE_URL}{PK_URL}#tier-{t['key']}",
      "priceSpecification":{"@type":"UnitPriceSpecification","price":str(t["price"]),"priceCurrency":"CAD","unitCode":"MON","unitText":"month","valueAddedTaxIncluded":False}}
     for t in PK['tiers']]}}
 pk_crumbs=crumbs(("Home",SITE_URL),("Marketing packages",f"{SITE_URL}{PK_URL}"))
-PK_DESC=('Monthly marketing packages for Alberta small businesses, from $750 CAD. Strategy, creative design '
-         'and social media from an independent marketing consultant.')
+PK_DESC=('Monthly marketing from $750 CAD for Alberta nonprofits, arts organizations and local small businesses. '
+         'Strategy, creative and social media.')
 book=f"{url('contact.html')}#book"
 # Short quotes next to the prices: the pull line + who said it (full quotes are on home).
 pk_quotes='\n'.join(f'''    <figure class="quote quote--short reveal"><blockquote><p class="quote__pull">&#8220;{t["pull"]}&#8221;</p></blockquote><figcaption>{who(t)}</figcaption></figure>''' for t in QUOTES)
 nextsteps='\n'.join(f'    <li><h3>{esc(h)}</h3><p>{esc(b)}</p></li>' for h,b in PK['next'])
-# Focused nav on the sales page: fewer ways out, one clear action.
-PK_NAV=f'<a class="skip" href="#main">Skip to content</a><nav class="nav" aria-label="Main"><a class="nav__brand" href="./">MadeByAmar</a><ul><li><a href="./#work">Work</a></li><li><a class="nav__cta" href="{book}">Book a call</a></li></ul></nav>'
-packages=f'''{HEAD}{meta('Small Business Marketing Packages in Alberta | Amar Elkaz', PK_DESC, PK_URL)}{ld(pk_service_ld)}{ld(pk_faq_ld)}{ld(pk_crumbs)}</head><body class="page-packages">
-{PK_NAV}
+packages=f'''{HEAD}{meta('MadeByAmar | Marketing packages in Alberta', PK_DESC, PK_URL)}{ld(pk_service_ld)}{ld(pk_faq_ld)}{ld(pk_crumbs)}</head><body class="page-packages">
+{NAV}
 <header id="main" class="titlecard pkhero" aria-labelledby="pk-title">
   {pic("texture","",FULL,"titlecard__bg",lazy=False)}
   <div class="titlecard__inner">
-    <p class="badge">Monthly marketing for small businesses in Alberta</p>
+    <p class="badge">Monthly marketing for nonprofits, arts organizations and local small businesses in Alberta</p>
     <h1 id="pk-title" class="pkhero__title">{words("I run your marketing every month,")} <span class="pkhero__em">{words("for one fixed price.")}</span></h1>
-    <p class="titlecard__blurb anim" style="--d:.55s">I plan, design and post your social media, make short videos and keep your marketing on track, so you can get back to running your business. You work with me directly. Packages start at $750 a month.</p>
-    <div class="ctas pkhero__ctas anim" style="--d:.7s"><a class="btn" href="{book}">Book a discovery call &rarr;</a><a class="btn btn--ghost" href="#packages">See the packages</a></div>
+    <p class="titlecard__blurb anim" style="--d:.55s">I plan, design and post your social media, make short videos and keep your marketing on track, so you can get back to the work of your organization or business. You work with me directly. Packages start at $750 a month. Nonprofits and arts organizations can also ask about a custom monthly retainer.</p>
+    <div class="ctas pkhero__ctas anim" style="--d:.7s"><a class="btn" href="{book}">{BOOK_CTA} &rarr;</a><a class="btn btn--ghost" href="#packages">See the packages</a></div>
   </div>
 </header>
 <main class="pk">
 <section id="packages" class="pksec pkprices" aria-labelledby="packages-title">
   <div class="pksec__head reveal">
-    <h2 id="packages-title" class="pksec__title">Pick the package that fits <span>your business.</span></h2>
-    <p class="pksec__lead">Each package is one fixed price a month. Marketing Partner is the package I recommend, because it covers strategy, creative and ongoing support in one plan.</p>
+    <h2 id="packages-title" class="pksec__title">Pick the package that fits <span>your organization.</span></h2>
+    <p class="pksec__lead">Each package is one fixed price a month, for nonprofits, arts organizations and local small businesses. Marketing Partner is the package I recommend, because it covers strategy, creative and ongoing support in one plan.</p>
   </div>
   <div class="tiers">
 {tiers}
@@ -385,7 +484,7 @@ packages=f'''{HEAD}{meta('Small Business Marketing Packages in Alberta | Amar El
     <li>All prices are in Canadian dollars, before applicable taxes.</li>
     <li>Advertising spend is separate.</li>
     <li>One-time onboarding fee of $500. First term is three months, then month to month.</li>
-    <li>Non-profit? I also offer a custom monthly retainer at a non-profit rate. <a href="{url('contact.html')}">Ask me about it</a>.</li>
+    <li>Nonprofit or arts organization? I also offer a custom monthly retainer at a nonprofit rate. <a href="{url('contact.html')}">Ask me about it</a>.</li>
   </ul>
   <div class="pkquotes" aria-label="What clients and colleagues say">
 {pk_quotes}
@@ -405,7 +504,7 @@ packages=f'''{HEAD}{meta('Small Business Marketing Packages in Alberta | Amar El
 <section class="pksec pkvalue" aria-labelledby="value-title">
   <div class="pksec__head reveal">
     <h2 id="value-title" class="pksec__title">A marketing partner costs less than <span>a marketing hire.</span></h2>
-    <p class="pksec__lead">A full-time hire costs a salary, benefits and training. A new freelancer for every task costs your time. I work with shops, trades, clinics, independent stores, nonprofits and growing brands in Red Deer, Calgary and across Alberta.</p>
+    <p class="pksec__lead">A full-time hire costs a salary, benefits and training. A new freelancer for every task costs your time. I work with nonprofits, arts organizations and local small businesses, including shops, trades, clinics and independent stores, in Red Deer, Calgary and across Alberta.</p>
   </div>
   <ul class="pkgrid pkgrid--3 reveal">
 {value}
@@ -413,7 +512,7 @@ packages=f'''{HEAD}{meta('Small Business Marketing Packages in Alberta | Amar El
 </section>
 <section class="pksec" aria-labelledby="pkwork-title">
   <div class="pksec__head reveal">
-    <h2 id="pkwork-title" class="pksec__title">Work I&#8217;ve made for clients <span>and for myself.</span></h2>
+    <h2 id="pkwork-title" class="pksec__title">Work I&#8217;ve made <span>for clients.</span></h2>
     <p class="pksec__lead">The same strategy and creative skills go into every monthly package.</p>
   </div>
   <ul class="pkwork">
@@ -439,7 +538,7 @@ packages=f'''{HEAD}{meta('Small Business Marketing Packages in Alberta | Amar El
   <div class="faq__head reveal">
     <h2 id="faq-title" class="faq__title">Questions about <span>the packages.</span></h2>
     <p class="faq__blurb">Commitment, onboarding, payment and more. Don&#8217;t see your question?</p>
-    <a class="btn btn--ghost" href="{url('contact.html')}">Ask me directly &rarr;</a>
+    <a class="btn btn--ghost" href="{url('contact.html')}">Send a message &rarr;</a>
   </div>
   <div class="faq__list reveal">
 {pk_faq}
@@ -452,15 +551,15 @@ packages=f'''{HEAD}{meta('Small Business Marketing Packages in Alberta | Amar El
   <ol class="pknext">
 {nextsteps}
   </ol>
-  <div class="ctas"><a class="btn" href="{book}">Book a discovery call &rarr;</a><a class="btn btn--ghost" href="{url('contact.html')}">Send a message instead</a></div>
+  <div class="ctas"><a class="btn" href="{book}">{BOOK_CTA} &rarr;</a><a class="btn btn--ghost" href="{url('contact.html')}">Send a message</a></div>
 </section>
-<a class="stickycta" href="{book}" aria-hidden="true" tabindex="-1">Book a call &rarr;</a>
+<a class="stickycta" href="{book}" aria-hidden="true" tabindex="-1">{BOOK_CTA} &rarr;</a>
 {FOOT}
 {TAIL}'''
 (SITE / 'marketing-packages.html').write_text(packages)
 
 # Thank-you page after a Formspree submission. Its page views count sent inquiries in analytics.
-thanks=f'''{HEAD}{meta('Thanks | Amar Elkaz', "Your message is on its way.", url('thanks.html'))}<meta name="robots" content="noindex"></head><body class="page-contact">
+thanks=f'''{HEAD}{meta('MadeByAmar | Thanks', "Your message is on its way.", url('thanks.html'))}<meta name="robots" content="noindex"></head><body class="page-contact">
 {NAV}
 <main id="main" class="contact thanks">
   {pic("texture","",FULL,"titlecard__bg",lazy=False)}
@@ -479,7 +578,7 @@ thanks=f'''{HEAD}{meta('Thanks | Amar Elkaz', "Your message is on its way.", url
 # After a Calendly booking on /contact, main.js sends the visitor here, so bookings show up as
 # page views of /booked in Cloudflare Web Analytics (it has no custom events). Calendly still
 # emails the invite and confirmation as usual.
-booked=f'''{HEAD}{meta('Call booked | Amar Elkaz', "Your call is booked.", url('booked.html'))}<meta name="robots" content="noindex"></head><body class="page-contact">
+booked=f'''{HEAD}{meta('MadeByAmar | Call booked', "Your call is booked.", url('booked.html'))}<meta name="robots" content="noindex"></head><body class="page-contact">
 {NAV}
 <main id="main" class="contact thanks">
   {pic("texture","",FULL,"titlecard__bg",lazy=False)}
@@ -499,7 +598,10 @@ booked=f'''{HEAD}{meta('Call booked | Amar Elkaz', "Your call is booked.", url('
 # like /work/old-page would break relative links: <base href="/"> anchors them to the root
 # (production only; the artifact preview isn't at a domain root). noindex keeps it out of the sitemap.
 base='<base href="/">' if CLEAN else ''
-notfound=f'''{HEAD.replace('<meta charset="utf-8">', '<meta charset="utf-8">'+base)}<title>Page not found | Amar Elkaz</title><meta name="robots" content="noindex"></head><body class="page-contact">
+# GitHub Pages has no trailing-slash rewrite, so /contact/ lands here. Send those URLs to the clean path.
+SLASH=("<script>(function(){var p=location.pathname;if(p.length>1&&p.charAt(p.length-1)==='/')"
+       "{location.replace(p.replace(/\\/+$/,'')+location.search+location.hash)}})()</script>")
+notfound=f'''{HEAD.replace('<meta charset="utf-8">', '<meta charset="utf-8">'+base+SLASH)}<title>MadeByAmar | Page not found</title><meta name="robots" content="noindex"></head><body class="page-contact">
 {NAV}
 <main id="main" class="contact thanks">
   {pic("texture","",FULL,"titlecard__bg",lazy=False)}

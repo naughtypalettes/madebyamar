@@ -69,10 +69,11 @@ FORMSPREE_ID='xeakjrql'
 CF_BEACON='<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "aae81e53485e4f93b0b35543e644a32a"}\'></script>' if CLEAN else ''
 HEAD=f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{FONT_PRELOAD}<link rel="stylesheet" href="styles.css?v={CSS_V}"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#232323"><script>document.documentElement.classList.add('js');{STRIP}</script>{CF_BEACON}'''
 BOOK_CTA='Book a free 30-minute call'
-# Wordmark (source/brand/logo.png, copied to site/logo.png): white on transparency,
-# so it only sits on the dark nav. The square favicon stays the "M" mark.
+# Wordmark (source/brand/logo.png, copied to site/logo.png): droplet-free "made by amar",
+# white glyphs with a true alpha-0 background (1437×661). The nav link has no plate.
+# The square favicon stays the "M" mark.
 NAV=(f'<a class="skip" href="#main">Skip to content</a><nav class="nav" aria-label="Main">'
-     f'<a class="nav__brand" href="./"><img class="nav__logo" src="logo.png" alt="MadeByAmar" width="996" height="512"></a>'
+     f'<a class="nav__brand" href="./"><img class="nav__logo" src="logo.png" alt="MadeByAmar" width="1437" height="661"></a>'
      f'<button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>'
      f'<ul id="nav-menu"><li><a href="./#work">Work</a></li><li><a href="{url("marketing-packages.html")}">Packages</a></li>'
      f'<li><a href="./#about">About</a></li><li><a href="./#faq">FAQ</a></li>'
@@ -212,10 +213,17 @@ for p in PERSONAL_P:
 # (the pull sentence is taken out of the body so it isn't read twice).
 def body(t): return [x for x in (q.replace(t['pull'],'',1).strip() for q in t['quote']) if x]
 def who(t): return f'<cite class="quote__who"><b>{t["name"]}</b>' + (f'<span>{t["role"]}</span>' if t.get('role') else '') + '</cite>'
+def pull_html(t):
+    """Keep pull verbatim for body(); wrap only the listed key phrases in yellow."""
+    s=t['pull']
+    for h in t.get('highlights',[]):
+        if h not in s: raise SystemExit(f'testimonials.json: highlight {h!r} is not in the pull quote')
+        s=s.replace(h, f'<span class="quote__hl">{h}</span>', 1)
+    return s
 def more(t):
     b=''.join(f'<p>{x}</p>' for x in body(t))
     return f'<details class="quote__more"><summary>Read the full quote</summary>{b}</details>' if b else ''
-quotes='\n'.join(f'''    <figure class="quote reveal"><blockquote><p class="quote__pull">&#8220;{t["pull"]}&#8221;</p>{more(t)}</blockquote><figcaption>{who(t)}</figcaption></figure>''' for t in QUOTES)
+quotes='\n'.join(f'''    <figure class="quote reveal"><blockquote><p class="quote__pull">&#8220;{pull_html(t)}&#8221;</p>{more(t)}</blockquote><figcaption>{who(t)}</figcaption></figure>''' for t in QUOTES)
 # FAQ (data/faq.json): native <details> accordions, so it works without JS and with
 # keyboard/screen readers. FAQPage JSON-LD mirrors the same text for search and AI answers.
 # Page links in answers are written as "contact.html" and pass through url() like every other link.
@@ -359,7 +367,7 @@ FORMSPREE=f'https://formspree.io/f/{FORMSPREE_ID}' if FORMSPREE_ID else ''
 form_attrs=(f'action="{FORMSPREE}" method="post" data-thanks="{url("thanks.html")}"' if FORMSPREE
             else 'action="mailto:hello@madebyamar.co" method="post" enctype="text/plain"')
 cq=next((t for t in QUOTES if t.get('contact')), None)
-contact_quote=(f'''      <figure class="cquote anim" style="--d:.9s"><blockquote>&#8220;{cq["pull"]}&#8221;</blockquote><figcaption>{who(cq)}</figcaption></figure>''' if cq else '')
+contact_quote=(f'''      <figure class="cquote anim" style="--d:.9s"><blockquote>&#8220;{pull_html(cq)}&#8221;</blockquote><figcaption>{who(cq)}</figcaption></figure>''' if cq else '')
 contact=f'''{HEAD}{meta('MadeByAmar | Contact', "Start a project with Amar Elkaz, a freelance brand designer and marketing strategist in Alberta, or book a free 30-minute call.", url('contact.html'))}</head><body class="page-contact">
 {NAV}
 <main id="main" class="contact">
@@ -462,7 +470,7 @@ PK_DESC=('Monthly marketing from $750 CAD for Alberta nonprofits, arts organizat
          'Strategy, creative and social media.')
 book=f"{url('contact.html')}#book"
 # Short quotes next to the prices: the pull line + who said it (full quotes are on home).
-pk_quotes='\n'.join(f'''    <figure class="quote quote--short reveal"><blockquote><p class="quote__pull">&#8220;{t["pull"]}&#8221;</p></blockquote><figcaption>{who(t)}</figcaption></figure>''' for t in QUOTES)
+pk_quotes='\n'.join(f'''    <figure class="quote quote--short reveal"><blockquote><p class="quote__pull">&#8220;{pull_html(t)}&#8221;</p></blockquote><figcaption>{who(t)}</figcaption></figure>''' for t in QUOTES)
 nextsteps='\n'.join(f'    <li><h3>{esc(h)}</h3><p>{esc(b)}</p></li>' for h,b in PK['next'])
 packages=f'''{HEAD}{meta('MadeByAmar | Marketing packages in Alberta', PK_DESC, PK_URL)}{ld(pk_service_ld)}{ld(pk_faq_ld)}{ld(pk_crumbs)}</head><body class="page-packages">
 {NAV}

@@ -96,4 +96,4 @@ Conventions:
 
 ## claude.ai artifact preview
 
-A preview is published as a claude.ai artifact (https://claude.ai/artifact/3cRQjnSC9DCicox3BizQmP). Artifact hosting can't review AVIF files, and a version containing them shows an error to viewers outside the org. So the preview is built with `make preview` and uploads only the `.webp` files. Run `make build` again afterwards to restore the production HTML.
+The redesign preview is https://claude.ai/artifact/X51Vkg6dHaSHXzKr25JAvZ (the old look is at https://claude.ai/artifact/3cRQjnSC9DCicox3BizQmP). The form and Calendly can't run there. Artifact hosting can't review AVIF files, and a version containing them shows an error to viewers outside the org. So the preview is built with `make preview` and uploads only the `.webp` files. Run `make build` again afterwards to restore the production HTML.

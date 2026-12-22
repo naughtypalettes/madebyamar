@@ -1,5 +1,5 @@
 {
-  "_comment": "One entry per case study, in display order. 'slug' is the image prefix in source/images (e.g. nswp-01.png); 'sections' has one alt-text label per image slice, in order; 'card' is the home-page card image name. 'alts' (optional) has one descriptive alt sentence per slice, in the same order; when present it's used instead of the 'sections' label. 'intro' is the line under the title. 'art' + 'art_pos' (CSS object-position) is the cover image, 'features' are the image + text pairs, and 'fan' is the pair of tiles shown when another case study links here. All of these name images in data/images.json. The full set of slices sits behind 'See every board'.",
+  "_comment": "One entry per case study, in display order. 'slug' is the image prefix in source/images (e.g. nswp-01.png); 'sections' has one alt-text label per image slice, in order; 'card' is the home-page card image name. 'alts' (optional) has one descriptive alt sentence per slice, in the same order; when present it's used instead of the 'sections' label. 'desc' is the search and link-preview description (under ~155 characters). 'intro' is the line under the title. 'art' + 'art_pos' (CSS object-position) is the cover image, 'features' are the image + text pairs, and 'fan' is the pair of tiles shown when another case study links here. All of these name images in data/images.json. The full set of slices sits behind 'See every board'.",
   "projects": [
     {
       "slug": "nswp",
@@ -9,6 +9,7 @@
       "client": "Homegrown Arts & Media Collective",
       "year": "2026",
       "blurb": "Campaign strategy and design system for Alberta's first embedded support program for the arts sector.",
+      "desc": "A bilingual launch campaign for the Nomad Social Work Project: strategy, social system and landing page design for Alberta's arts sector.",
       "tags": [
         "Campaign",
         "Social system",
@@ -108,6 +109,7 @@
       "client": "Homegrown Arts & Media Collective",
       "year": "2026–27",
       "blurb": "Launch campaign and social content system for a project-based mentorship program pairing Alberta's emerging storytellers with working mentors.",
+      "desc": "Launch campaign for SPARKS 2027, a mentorship program in Alberta: strategy, art direction and a social system for storytellers and mentors.",
       "tags": [
         "Campaign strategy",
         "Art direction",
@@ -197,6 +199,7 @@
       "client": "Homegrown Arts & Media Collective",
       "year": "2026",
       "blurb": "Campaign strategy, pixel-art system, booking web app and print kit for a holiday bottle drive in Calgary & Red Deer.",
+      "desc": "A holiday bottle drive in Calgary and Red Deer for artist mental health: campaign strategy, pixel art, a pickup booking app and a print kit.",
       "tags": [
         "Campaign",
         "Web app",
@@ -302,6 +305,7 @@
       "client": "Personal work",
       "year": "Ongoing",
       "blurb": "Poster experiments in collage, glitch and type. Where new ideas get tested before they reach client work.",
+      "desc": "Posters by Amar Elkaz in collage, glitch and type. Personal work, where new ideas get tested before they reach client projects.",
       "tags": [
         "Poster art",
         "Collage",

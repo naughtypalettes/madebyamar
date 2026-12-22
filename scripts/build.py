@@ -54,7 +54,7 @@ def tile(name, alt, pos, css_w, ratio=1, cls='', lazy=True, prio=False):
 # Cache-busting: ?v=<content hash> changes whenever the file changes, so browsers never
 # pair new HTML with a stale cached styles.css or main.js.
 def ver(f): return hashlib.sha1((SITE/f).read_bytes()).hexdigest()[:8]
-CSS_V, JS_V = ver('styles.css'), ver('main.js')
+CSS_V, JS_V, ICON_V = ver('styles.css'), ver('main.js'), ver('favicon-192.png')
 # Address-bar cleanup when someone lands on an old link: /index.html -> /, /contact.html -> /contact.
 # Trailing slashes (/contact/) are redirected on the 404 page and by scripts/serve.py locally.
 STRIP=("(function(){var p=location.pathname,c=p.replace(/\\/index\\.html$/,'/')"+(".replace(/\\.html$/,'')" if CLEAN else "")+
@@ -74,8 +74,8 @@ THEME_JS="try{var t=localStorage.getItem('mba-theme');if(/^(bone|violet|volt|voi
 def head(theme='bone', extra=''):
     """Everything up to <title>. theme is the page's own default; a visitor's pick overrides it."""
     return (f'<!doctype html><html lang="en-CA" data-theme="{theme}"><head><meta charset="utf-8">{extra}<meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'{FONT_PRELOAD}<link rel="stylesheet" href="styles.css?v={CSS_V}"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">'
-            f'<link rel="apple-touch-icon" href="apple-touch-icon.png"><script>document.documentElement.classList.add('+"'js'"+f');{THEME_JS};{STRIP}</script>{CF_BEACON}')
+            f'{FONT_PRELOAD}<link rel="stylesheet" href="styles.css?v={CSS_V}"><link rel="icon" href="favicon.ico?v={ICON_V}" sizes="48x48"><link rel="icon" href="favicon-192.png?v={ICON_V}" type="image/png" sizes="192x192">'
+            f'<link rel="apple-touch-icon" href="apple-touch-icon.png?v={ICON_V}"><script>document.documentElement.classList.add('+"'js'"+f');{THEME_JS};{STRIP}</script>{CF_BEACON}')
 BOOK_CTA='Book a free 30-minute call'
 CONTACT=url('contact.html'); BOOK=CONTACT+'#book'; PACKAGES=url('marketing-packages.html')
 # The logo path is drawn once per page and reused, so it takes the theme's colour.
@@ -110,8 +110,8 @@ SITE_URL='https://madebyamar.co/'
 SITE_NAME='MadeByAmar | Brand Designer & Marketing Strategist, Alberta'
 BRAND='MadeByAmar'   # the site name (WebSite JSON-LD on home + og:site_name); keep the two the same
 # Keep descriptions under ~155 characters so Google doesn't cut them off mid-sentence.
-HOME_DESC=('Brand designer and marketing strategist in Alberta. Campaigns, branding and monthly '
-           'packages for nonprofits, arts organizations and local small businesses.')
+HOME_DESC=('Clear strategy and sharp craft for lean teams. Brand design and marketing for '
+           'nonprofits, arts organizations and small businesses in Alberta.')
 OG_ALT='Amar Elkaz, brand designer and marketing strategist'
 # Stable ids that tie the structured data on every page to one business and one person.
 BIZ_ID=SITE_URL+'#business'; PERSON_ID=SITE_URL+'#amar'
@@ -192,7 +192,7 @@ for p in P:
         a,b=nxt['fan']
         nextup=(f'<section class="upnext"><h2 class="h2">Up next</h2>{fan([(a[0],nxt["title"],a[1],-5,8,0,True),(b[0],"",b[1],3,-8,0,True)])}'
                 f'<a href="{url(nxt["file"])}" class="btn">See {esc(nxt["title"])}</a><p class="upnext__alt">Have a project like this? <a href="{BOOK}">Book a free call</a></p></section>')
-    html=f'''{head('violet')}{meta(ttl, p["blurb"], url(p["file"]), p["card"], og_alt)}{ld(case_ld)}{ld(crumbs(("Home",SITE_URL),(p["title"],SITE_URL+url(p["file"]))))}</head><body><div class="site site--sheet">
+    html=f'''{head('violet')}{meta(ttl, p["desc"], url(p["file"]), p["card"], og_alt)}{ld(case_ld)}{ld(crumbs(("Home",SITE_URL),(p["title"],SITE_URL+url(p["file"]))))}</head><body><div class="site site--sheet">
 {SPRITE}<a class="skip" href="#main">Skip to content</a>
 <main id="main" class="sheet">
 <div class="sheet__bar"><a href="./#work" class="btn round sheet__x" aria-label="Close and go back home">{X_ICON}</a></div>
@@ -314,7 +314,7 @@ form_attrs=(f'action="{FORMSPREE}" method="post" data-thanks="{url("thanks.html"
 NEEDS=("Campaign strategy","Brand / design system","Social content","Website / landing page","Print","Motion","Monthly marketing support","Job or hiring inquiry")
 needs=''.join(f'<label><input type="checkbox" name="needs" value="{n}"><span>{n}</span></label>' for n in NEEDS)
 def opts(first,*o): return f'<option value="">{first}</option>'+''.join(f'<option>{x}</option>' for x in o)
-contact=f'''{head()}{meta('MadeByAmar | Contact', "Start a project with Amar Elkaz, a freelance brand designer and marketing strategist in Alberta, or book a free 30-minute call.", CONTACT)}{ld(faq_ld(FAQ))}</head><body class="page-contact"><div class="site">
+contact=f'''{head()}{meta('MadeByAmar | Contact', "Book a free 30-minute call with Amar Elkaz, brand designer and marketing strategist in Red Deer, Alberta, or send a message about your project.", CONTACT)}{ld(faq_ld(FAQ))}</head><body class="page-contact"><div class="site">
 {nav()}
 <main id="main">
 <section class="intro"><h1 class="h1 h1--narrow">Book a free <span class="nowrap">30-minute</span> call</h1>
@@ -365,8 +365,8 @@ pk_service_ld={"@context":"https://schema.org","@type":"Service","name":"Monthly
      "priceSpecification":{"@type":"UnitPriceSpecification","price":str(t["price"]),"priceCurrency":"CAD","unitCode":"MON","unitText":"month","valueAddedTaxIncluded":False}}
     for t in PK['tiers']]}}
 pk_crumbs=crumbs(("Home",SITE_URL),("Marketing packages",f"{SITE_URL}{PACKAGES}"))
-PK_DESC=('Monthly marketing from $750 CAD for Alberta nonprofits, arts organizations and local small businesses. '
-         'Strategy, creative and social media.')
+PK_DESC=('One fixed price a month, from $750 CAD. Strategy, content, social media and reporting '
+         'for Alberta nonprofits, arts organizations and small businesses.')
 packages=f'''{head()}{meta('MadeByAmar | Marketing packages in Alberta', PK_DESC, PACKAGES)}{ld(pk_service_ld)}{ld(faq_ld(PK['faq']))}{ld(pk_crumbs)}</head><body class="page-packages"><div class="site">
 {nav()}
 <main id="main">

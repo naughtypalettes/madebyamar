@@ -2,6 +2,7 @@
 """Make responsive AVIF + WebP variants of every image in source/images/.
 
 Input:  source/images/<name>.png   (lossless masters, exported from Figma at 1x)
+        source/images/<name>.jpg   (art-* tiles that only exist as JPEG)
 Output: site/img/<name>-<width>.avif and .webp, plus data/images.json
         (original size + generated widths, read by scripts/build.py)
 
@@ -22,6 +23,7 @@ def widths(name, w):
     elif name == "about-portrait": ws = [360, 720, 1080]
     elif name in ("home-hero", "texture"): ws = [720, 1080, 1440]
     elif name.startswith("og-"): ws = [1200]   # social share cards (1200x630)
+    elif name.startswith("art-"): ws = sorted({min(x, w) for x in (480, 960, 1440)})   # home and case-study tiles
     else: ws = [480, 960, 1440]          # case-study slices and posters
     return [x for x in ws if x <= w] or [w]
 
@@ -43,7 +45,7 @@ def job(path):
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     prefixes = sys.argv[1:]
-    files = sorted(p for p in SRC.glob("*.png") if not prefixes or p.stem.startswith(tuple(prefixes)))
+    files = sorted(p for p in (*SRC.glob("*.png"), *SRC.glob("*.jpg")) if not prefixes or p.stem.startswith(tuple(prefixes)))
     db = json.loads(DB.read_text()) if DB.exists() else {}
     with Pool(os.cpu_count()) as pool:
         db.update(dict(pool.map(job, files)))

@@ -1,5 +1,5 @@
 {
-  "_comment": "One entry per case study, in display order. 'slug' is the image prefix in source/images (e.g. nswp-01.png); 'sections' has one alt-text label per image slice, in order; 'card' is the home-page card image name. 'alts' (optional) has one descriptive alt sentence per slice, in the same order; when present it's used instead of the 'sections' label.",
+  "_comment": "One entry per case study, in display order. 'slug' is the image prefix in source/images (e.g. nswp-01.png); 'sections' has one alt-text label per image slice, in order; 'card' is the home-page card image name. 'alts' (optional) has one descriptive alt sentence per slice, in the same order; when present it's used instead of the 'sections' label. 'intro' is the line under the title. 'art' + 'art_pos' (CSS object-position) is the cover image, 'features' are the image + text pairs, and 'fan' is the pair of tiles shown when another case study links here. All of these name images in data/images.json. The full set of slices sits behind 'See every board'.",
   "projects": [
     {
       "slug": "nswp",
@@ -54,6 +54,50 @@
         "Bilingual and partners: 'In English, en français, and through partners.' A French story, a bilingual feed post and dark and light partner newsletter tiles.",
         "Landing page: 'A home that does one thing well.' A full desktop wireframe with the hero, what NSWP is, how it works, the survey, an FAQ and a crisis-line notice.",
         "Closing: 'In distress right now? Call or text 9-8-8.' Every asset carries the Suicide Crisis Helpline, then a thank-you slide crediting Homegrown Arts & Media Collective and Amar Elkaz."
+      ],
+      "intro": "A social worker embedded in Alberta’s arts communities, with no referral and no waitlist. I built the launch campaign for its first phase: listening.",
+      "art": "art-nomad",
+      "art_pos": "0% 40%",
+      "art_alt": "Nomad Social Work Project campaign art",
+      "fan": [
+        [
+          "art-nomad",
+          "0% 40%"
+        ],
+        [
+          "nswp-09",
+          "50% 20%"
+        ]
+      ],
+      "features": [
+        {
+          "img": "nswp-05",
+          "pos": "0% 0%",
+          "alt": "Strategy board with the three campaign principles",
+          "title": "Listen before building",
+          "text": "Every asset is low-barrier, trauma-informed and decolonized: plain language, a 10-minute survey and a calm palette."
+        },
+        {
+          "img": "nswp-09",
+          "pos": "50% 20%",
+          "alt": "Six social posts from the campaign feed",
+          "title": "Answer each doubt with its own post",
+          "text": "The feed makes the survey ask four ways, and every objection gets a direct reply."
+        },
+        {
+          "img": "art-nomad-bilingual",
+          "pos": "50% 40%",
+          "alt": "Bilingual story and partner newsletter assets",
+          "title": "In English, en français",
+          "text": "Feed and story assets came in both languages, plus versions partners could share in their own newsletters."
+        },
+        {
+          "img": "art-nomad-landing",
+          "pos": "50% 23%",
+          "alt": "Landing page design for the project",
+          "title": "One page, one job",
+          "text": "What the project is, two ways to take part, fair questions, then the crisis line."
+        }
       ]
     },
     {
@@ -99,6 +143,50 @@
         "Formats: 'Feed to story, no rebuild.' Feed layouts recomposed as 9:16 stories in three colourways.",
         "Strategy: 'A campaign, not a post.' A phased plan from September foundation to 2027 cohorts, with a week-by-week content plan and a set of typographic posts.",
         "Closing: 'You don't need permission.' Credits for strategy, art direction and design by Amar Elkaz, for Homegrown Arts & Media Collective."
+      ],
+      "intro": "One campaign for two audiences: emerging storytellers, and the working mentors they need.",
+      "art": "art-sparks",
+      "art_pos": "0% 50%",
+      "art_alt": "SPARKS is back campaign art",
+      "fan": [
+        [
+          "sparks-04",
+          "0% 0%"
+        ],
+        [
+          "art-sparks",
+          "0% 50%"
+        ]
+      ],
+      "features": [
+        {
+          "img": "sparks-03",
+          "pos": "0% 0%",
+          "alt": "Seven identity directions for SPARKS side by side",
+          "title": "Seven directions, one message",
+          "text": "I tested the same message in seven identities, from a gold block to a paper zine, before choosing halftone dark."
+        },
+        {
+          "img": "sparks-05",
+          "pos": "50% 60%",
+          "alt": "Six collage slides from the launch carousel",
+          "title": "A launch carousel in collage",
+          "text": "Halftone hands, a megaphone and an old TV carry six slides from the comeback to the open call."
+        },
+        {
+          "img": "sparks-06",
+          "pos": "50% 0%",
+          "alt": "How-it-works carousel and FAQ posts",
+          "title": "Answer the doubt before it lands",
+          "text": "A how-it-works carousel and an FAQ series take on questions like “Am I good enough?” and “Who can apply?”"
+        },
+        {
+          "img": "sparks-07",
+          "pos": "0% 50%",
+          "alt": "Feed layouts recomposed as stories in three colourways",
+          "title": "Feed to story, no rebuild",
+          "text": "Every feed layout was recomposed for stories, in three colourways."
+        }
       ]
     },
     {
@@ -160,6 +248,50 @@
         "Built for trust: 'The fine print is part of the design.' Clear consent, data that leaves after the drive, no false promises and accessible motion.",
         "Goals: 'A drive worth doing again.' A $2,500 minimum goal, $5,000 to $6,000 to make it annual, 25 households on regular pickup and 10 local bars and cafés donating empties.",
         "Closing: a pixel-art thank-you slide with a tree, a gift and a snowman, crediting Homegrown Arts & Media Collective and Amar Elkaz."
+      ],
+      "intro": "Campaign, pixel design system and a pickup booking app, planned and designed in one prep week.",
+      "art": "art-bottle-drive",
+      "art_pos": "6% 50%",
+      "art_alt": "Holiday Bottle Drive campaign art in pixel type",
+      "fan": [
+        [
+          "art-bottle-drive",
+          "6% 50%"
+        ],
+        [
+          "bd-07",
+          "20% 100%"
+        ]
+      ],
+      "features": [
+        {
+          "img": "bd-07",
+          "pos": "0% 100%",
+          "alt": "Pixel-art photographer, Christmas tree, snowman and gift",
+          "title": "A pixel world, a little nostalgic",
+          "text": "A small pixel-art cast carries the campaign across the reel, the page, the pamphlet and the stickers."
+        },
+        {
+          "img": "bd-10",
+          "pos": "50% 12%",
+          "alt": "Bottle drive landing page",
+          "title": "Every channel points to one page",
+          "text": "It explains the pickup in four steps and shows where the money goes."
+        },
+        {
+          "img": "bd-12",
+          "pos": "50% 100%",
+          "alt": "Three phone screens of the booking flow",
+          "title": "Booked from the couch",
+          "text": "Donors sign up once on their phone, and Homegrown comes by every Thursday."
+        },
+        {
+          "img": "bd-14",
+          "pos": "0% 100%",
+          "alt": "Thank-you, QR code and picked-up stickers",
+          "title": "Every pickup leaves a thank-you",
+          "text": "A tri-fold pamphlet and three stickers stay behind after each pickup."
+        }
       ]
     },
     {
@@ -197,6 +329,17 @@
         "Poster: a glitched city of tower blocks and code under a burst of colour, with 'Connection lost' and a browser search window.",
         "Poster: 'Error 404' over a green and black collage of system-failure windows, warning icons and an anime eye.",
         "Poster: blue and orange paint-like strokes on grey with the lines 'The heart wavers, light rages war' and 'will it ever be the same?'"
+      ],
+      "intro": "Poster experiments in collage, glitch and type. Where new ideas get tested before they reach client work.",
+      "fan": [
+        [
+          "exp-02",
+          "50% 30%"
+        ],
+        [
+          "exp-05",
+          "50% 50%"
+        ]
       ]
     }
   ]

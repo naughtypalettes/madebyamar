@@ -1,12 +1,37 @@
 {
-  "_note": "Content for marketing-packages.html (/marketing-packages). Prices, inclusions, add-on prices and contract terms come from Amar's brief (2026-12-06). Copy is in the first person and Canadian English. 'key' is used in contact links (contact?package=<key>) to preselect the package on the form. 'href' opens the contact page with the package preselected on the form, scrolled to the booking calendar (#book). 'next' is the 'what happens after you book' list in the closing section. 'facts' is the short comparison readout on each card; 'includes' is the full list. FAQ answers may use <a>/<strong>/<em>; build.py strips tags for the FAQPage JSON-LD.",
+  "_note": "Content for marketing-packages.html (/marketing-packages). Prices, inclusions, add-on prices and contract terms come from Amar's brief (2026-12-06). Copy is in the first person and Canadian English. 'key' is used in contact links (contact?package=<key>) to preselect the package on the form. 'short' is the column name in the comparison table, 'pitch' and 'highlights' are the short copy on each card, 'facts' fills the table, and 'includes' is the full list behind 'Everything included'. FAQ answers may use <a>/<strong>/<em>; build.py strips tags for the FAQPage JSON-LD.",
   "tiers": [
     {
       "key": "essentials",
       "name": "Marketing Essentials",
       "price": 750,
       "for": "For nonprofits, arts organizations and local small businesses that need a consistent and professional digital presence.",
-      "facts": [["Posts / month", "6"], ["Short videos", "&#8212;"], ["Social platforms", "2"], ["Flexible deliverables", "&#8212;"], ["Paid ad channels", "&#8212;"], ["Strategy time", "30 min / month"]],
+      "facts": [
+        [
+          "Posts a month",
+          "6"
+        ],
+        [
+          "Short videos",
+          "None"
+        ],
+        [
+          "Social platforms",
+          "2"
+        ],
+        [
+          "Flexible deliverables",
+          "None"
+        ],
+        [
+          "Paid ad channels",
+          "None"
+        ],
+        [
+          "Strategy time",
+          "30 min a month"
+        ]
+      ],
       "includes": [
         "Monthly content calendar",
         "Six branded social media posts",
@@ -15,8 +40,17 @@
         "Monthly performance summary",
         "30-minute consultation"
       ],
-      "cta": "Book a free 30-minute call",
-      "href": "contact?package=essentials#book"
+      "cta": "Book a free call",
+      "href": "contact?package=essentials#book",
+      "short": "Essentials",
+      "pitch": "For a consistent, professional presence.",
+      "highlights": [
+        "Monthly content calendar",
+        "Six branded social posts",
+        "Instagram and Facebook management",
+        "Copywriting and scheduling",
+        "Monthly performance summary"
+      ]
     },
     {
       "key": "partner",
@@ -24,7 +58,32 @@
       "price": 1500,
       "featured": true,
       "for": "For nonprofits, arts organizations and local small businesses that need ongoing marketing expertise without hiring a full-time employee.",
-      "facts": [["Posts / month", "8"], ["Short videos", "2"], ["Social platforms", "2"], ["Flexible deliverables", "1"], ["Paid ad channels", "&#8212;"], ["Strategy time", "60 min / month"]],
+      "facts": [
+        [
+          "Posts a month",
+          "8"
+        ],
+        [
+          "Short videos",
+          "2"
+        ],
+        [
+          "Social platforms",
+          "2"
+        ],
+        [
+          "Flexible deliverables",
+          "1"
+        ],
+        [
+          "Paid ad channels",
+          "None"
+        ],
+        [
+          "Strategy time",
+          "60 min a month"
+        ]
+      ],
       "includes": [
         "Monthly marketing strategy",
         "Eight static or carousel posts",
@@ -38,15 +97,49 @@
         "60-minute strategy meeting",
         "Ongoing email support"
       ],
-      "cta": "Book a free 30-minute call",
-      "href": "contact?package=partner#book"
+      "cta": "Book a free call",
+      "href": "contact?package=partner#book",
+      "short": "Partner",
+      "pitch": "For ongoing strategy and creative without a full-time hire.",
+      "highlights": [
+        "Monthly marketing strategy",
+        "Eight static or carousel posts",
+        "Two short videos from your footage",
+        "One flexible deliverable",
+        "Analytics and recommendations"
+      ]
     },
     {
       "key": "growth",
       "name": "Marketing & Growth Partner",
       "price": 2500,
       "for": "For established businesses that want to strengthen their marketing and actively generate demand.",
-      "facts": [["Posts / month", "12"], ["Short videos", "4"], ["Social platforms", "Up to 3"], ["Flexible deliverables", "2"], ["Paid ad channels", "1"], ["Strategy time", "Every 2 weeks"]],
+      "facts": [
+        [
+          "Posts a month",
+          "12"
+        ],
+        [
+          "Short videos",
+          "4"
+        ],
+        [
+          "Social platforms",
+          "Up to 3"
+        ],
+        [
+          "Flexible deliverables",
+          "2"
+        ],
+        [
+          "Paid ad channels",
+          "1"
+        ],
+        [
+          "Strategy time",
+          "Every 2 weeks"
+        ]
+      ],
       "includes": [
         "Monthly strategy and campaign development",
         "Twelve static or carousel posts",
@@ -59,47 +152,64 @@
         "Biweekly strategy meetings",
         "Priority communication"
       ],
-      "cta": "Book a free 30-minute call",
-      "href": "contact?package=growth#book"
+      "cta": "Book a free call",
+      "href": "contact?package=growth#book",
+      "short": "Growth Partner",
+      "pitch": "For established businesses ready to generate demand.",
+      "highlights": [
+        "Strategy and campaign development",
+        "Twelve static or carousel posts",
+        "Four short videos from your footage",
+        "One paid ad channel, managed",
+        "Detailed performance reporting"
+      ]
     }
   ],
-  "value": [
-    ["One fixed monthly price", "You know what you pay and what you get, with no hourly surprises."],
-    ["Less on your plate", "I plan and make the work, and you approve it. You get your time back for running your business."],
-    ["You work with me", "No account manager in between. I learn your business and stay with it month after month."]
-  ],
-  "flex": [
-    "Email newsletters",
-    "Minor website updates",
-    "Promotional graphic design",
-    "Google Business Profile updates",
-    "Short blog articles",
-    "Promotional campaign assets",
-    "Digital advertising creative"
-  ],
-  "work": [
-    {"slug": "nswp", "shows": ["Marketing strategy", "Campaign development", "Digital content"]},
-    {"slug": "sparks", "shows": ["Campaign development", "Creative direction", "Digital content"]},
-    {"slug": "bd", "shows": ["Campaign development", "Brand identity", "Digital content"]}
-  ],
-  "next": [
-    ["1. A free 30-minute call", "We talk about your business, your goals and what your marketing needs right now."],
-    ["2. My recommendation", "I suggest the package that fits and what your first month would cover. No pressure to sign."],
-    ["3. Onboarding", "A one-time $500 fee. I review your current marketing, get access to your accounts and learn your brand."],
-    ["4. Your first month", "I build your plan and the work starts. The first term is three months, then month to month."]
-  ],
   "addons": [
-    ["Additional social media post", "$100"],
-    ["Additional reel editing", "$175&#8211;$250"],
-    ["Email newsletter", "$200&#8211;$300"],
-    ["Paid advertising management", "$400&#8211;$600/month"],
-    ["Additional social platform", "$250/month"],
-    ["Community management", "$300&#8211;$500/month"],
-    ["Photography", "From $400"],
-    ["Landing page development", "From $750"],
-    ["Brand identity development", "From $1,500"],
-    ["Marketing audit", "From $500"],
-    ["Consulting", "$100/hour"]
+    [
+      "Additional social media post",
+      "$100"
+    ],
+    [
+      "Additional reel editing",
+      "$175&#8211;$250"
+    ],
+    [
+      "Email newsletter",
+      "$200&#8211;$300"
+    ],
+    [
+      "Paid advertising management",
+      "$400&#8211;$600/month"
+    ],
+    [
+      "Additional social platform",
+      "$250/month"
+    ],
+    [
+      "Community management",
+      "$300&#8211;$500/month"
+    ],
+    [
+      "Photography",
+      "From $400"
+    ],
+    [
+      "Landing page development",
+      "From $750"
+    ],
+    [
+      "Brand identity development",
+      "From $1,500"
+    ],
+    [
+      "Marketing audit",
+      "From $500"
+    ],
+    [
+      "Consulting",
+      "$100/hour"
+    ]
   ],
   "faq": [
     {
@@ -136,6 +246,20 @@
         "Each deliverable includes one consolidated round of revisions",
         "Unused deliverables don&#8217;t roll over to the next month",
         "If your needs don&#8217;t fit a package, <a href=\"contact.html\">tell me</a> and I&#8217;ll suggest a custom scope"
+      ]
+    },
+    {
+      "q": "What can a flexible deliverable be?",
+      "a": "Marketing Partner includes one a month, and Marketing &amp; Growth Partner includes two. You choose what each one goes to:",
+      "points": [
+        "Email newsletters",
+        "Minor website updates",
+        "Promotional graphic design",
+        "Google Business Profile updates",
+        "Short blog articles",
+        "Promotional campaign assets",
+        "Digital advertising creative",
+        "Each one covers about two hours of production. I quote larger projects separately"
       ]
     },
     {

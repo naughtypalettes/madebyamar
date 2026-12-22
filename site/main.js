@@ -1,75 +1,80 @@
+// Colours and menu. The theme is applied before first paint by the inline script in <head>
+// (build.py, THEME_JS); this only handles the picker. Themes are defined in styles.css.
 (function(){
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Mobile menu: About and FAQ stay reachable under 980px. Tap targets stay at least 44px.
-  var nav = document.querySelector('.nav');
-  var toggle = nav && nav.querySelector('.nav__toggle');
-  var menu = document.getElementById('nav-menu');
-  function setMenu(open){
-    if (!nav || !toggle) return;
-    nav.classList.toggle('is-open', open);
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    toggle.textContent = open ? 'Close' : 'Menu';
+  var root = document.documentElement;
+  var menu = document.querySelector('.menu');
+  if (!menu) return;
+  var btn = menu.querySelector('.menu__btn'), panel = document.getElementById('menu-panel');
+  var swatches = menu.querySelectorAll('[data-set-theme]');
+  function mark(){
+    swatches.forEach(function(s){ s.setAttribute('aria-pressed', s.getAttribute('data-set-theme') === root.getAttribute('data-theme') ? 'true' : 'false'); });
   }
-  if (toggle && menu){
-    toggle.addEventListener('click', function(){ setMenu(!nav.classList.contains('is-open')); });
-    menu.addEventListener('click', function(ev){ if (ev.target.closest('a')) setMenu(false); });
-    document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') setMenu(false); });
-    document.addEventListener('click', function(ev){
-      if (nav.classList.contains('is-open') && !nav.contains(ev.target)) setMenu(false);
+  function open(on){ panel.hidden = !on; btn.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+  btn.addEventListener('click', function(){ open(panel.hidden); });
+  swatches.forEach(function(s){
+    s.addEventListener('click', function(){
+      var t = s.getAttribute('data-set-theme');
+      root.setAttribute('data-theme', t);
+      try { localStorage.setItem('mba-theme', t); } catch (e) {}
+      mark();
     });
-  }
-  // stagger index for split words
-  document.querySelectorAll('.hero__name, .titlecard__title, .pkhero__title').forEach(function(h){
-    h.querySelectorAll('.w > span').forEach(function(s,i){ s.style.setProperty('--i', i); });
   });
-  // scroll reveal
-  var items = document.querySelectorAll('.reveal');
-  if (!reduce && 'IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, {rootMargin: '0px 0px -8% 0px', threshold: 0.01});
-    items.forEach(function(el){ io.observe(el); });
-  } else {
-    items.forEach(function(el){ el.classList.add('in'); });
-  }
-  // smooth scroll for the scroll cue
-  var cue = document.querySelector('.scrollcue');
-  if (cue) cue.addEventListener('click', function(ev){
-    var t = document.getElementById('work'); if (!t) return;
-    ev.preventDefault(); t.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
-  });
-  // in-page anchors on the home page scroll; other internal page links fade out first
-  document.addEventListener('click', function(ev){
-    var a = ev.target.closest('a[href]');
-    if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey || a.target) return;
-    var href = a.getAttribute('href');
-    // internal page links: "./" (home), "./#work", "contact", "nswp" (or "nswp.html" in the preview).
-    // Skip external/mailto links, same-page "#..." anchors and files such as .pdf or .webp.
-    if (/^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(href)) return;
-    if (/\.(?!html$)[a-z0-9]+$/i.test(href.split(/[?#]/)[0])) return;
-    var onHome = document.body.classList.contains('page-home');
-    if (onHome && /^(\.\/|index(\.html)?)#/.test(href)){
-      var t = document.getElementById(href.split('#')[1]);
-      if (t){ ev.preventDefault(); t.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); }
-      return;
-    }
-    if (reduce) return;
-    ev.preventDefault();
-    document.body.classList.add('leaving');
-    setTimeout(function(){ location.href = a.href; }, 260);
-  });
-  // returning via back/forward cache: clear the fade-out state
-  window.addEventListener('pageshow', function(){ document.body.classList.remove('leaving'); });
-  // Hash jumps such as contact#book can land short if layout above the target is still settling.
-  if (location.hash){
-    var hashed = document.getElementById(location.hash.slice(1));
-    if (hashed){
-      var jump = function(){ hashed.scrollIntoView({behavior: 'auto', block: 'start'}); };
-      window.addEventListener('load', jump);
-      setTimeout(jump, 350);
-    }
-  }
+  panel.addEventListener('click', function(ev){ if (ev.target.closest('a')) open(false); });
+  document.addEventListener('click', function(ev){ if (!menu.contains(ev.target)) open(false); });
+  document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape' && !panel.hidden){ open(false); btn.focus(); } });
+  mark();
 })();
+
+// Project carousel on home: arrows, side tiles and swipes. Positions live in data-pos (styles.css).
+(function(){
+  var car = document.querySelector('.car');
+  if (!car) return;
+  var tiles = [].slice.call(car.querySelectorAll('.tile')), caps = document.querySelectorAll('.cap');
+  var n = tiles.length, at = 0;
+  function show(i){
+    at = (i + n) % n;
+    tiles.forEach(function(t, k){ t.setAttribute('data-pos', (k - at + n + 1) % n - 1); });
+    caps.forEach(function(c, k){ c.classList.toggle('on', k === at); });
+  }
+  var x0 = null, swiped = false;
+  tiles.forEach(function(t, k){
+    t.addEventListener('click', function(){
+      if (swiped){ swiped = false; return; }
+      if (k !== at){ show(k); return; }
+      var a = caps[k].querySelector('a'); if (a) a.click();   // the front tile opens its case study
+    });
+  });
+  document.querySelectorAll('[data-step]').forEach(function(b){
+    b.addEventListener('click', function(){ show(at + Number(b.getAttribute('data-step'))); });
+  });
+  car.addEventListener('touchstart', function(ev){ x0 = ev.touches[0].clientX; swiped = false; }, {passive: true});
+  car.addEventListener('touchend', function(ev){
+    if (x0 === null) return;
+    var dx = ev.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40){ swiped = true; show(at + (dx < 0 ? 1 : -1)); setTimeout(function(){ swiped = false; }, 400); }
+  });
+  show(0);
+})();
+
+// "What I do": one service open at a time.
+(function(){
+  var items = document.querySelectorAll('.svc');
+  items.forEach(function(it){
+    it.querySelector('.svc__btn').addEventListener('click', function(){
+      items.forEach(function(o){
+        o.classList.toggle('on', o === it);
+        o.querySelector('.svc__btn').setAttribute('aria-expanded', o === it ? 'true' : 'false');
+      });
+    });
+  });
+})();
+
+// The FAQ moved from home to /contact, so old /#faq links go there.
+if (location.hash === '#faq' && document.body.classList.contains('page-home')){
+  var faqLink = document.querySelector('.foot a[href$="#faq"]');
+  if (faqLink) location.replace(faqLink.href);
+}
+
 // contact form: posts to Formspree when the form has data-thanks (FORMSPREE_ID set in build.py),
 // otherwise builds a mailto: link. Either way the visible email address stays as a fallback.
 (function(){
@@ -88,6 +93,7 @@
       sel.value = opt.value;
       var box = form.querySelector('input[name="needs"][value="Monthly marketing support"]');
       if (box) box.checked = true;
+      var extra = document.getElementById('form-more'); if (extra) extra.open = true;
     }
   }
   var banner = document.getElementById('pkg-banner');
@@ -163,9 +169,6 @@
     f.onload = function(){
       box.classList.add('loaded');
       box.classList.remove('loading');
-      // Calendly Basic ignores embed colour params, so the iframe stays light.
-      // Invert it; hue-rotate keeps hues, and CSS lighten lifts the black onto #232323.
-      box.classList.add('book__frame--invert');
     };
     box.appendChild(f);
   }
@@ -181,21 +184,4 @@
     }, {rootMargin: '600px 0px'});
     io.observe(box);
   } else load();
-})();
-
-// Sticky "Book a call" pill on home, packages and case studies (CSS shows it on narrow screens only).
-// Hidden while a section that already has a booking button is on screen.
-(function(){
-  var pill = document.querySelector('.stickycta');
-  if (!pill || !('IntersectionObserver' in window)) return;
-  var vis = {};
-  var watch = ['.titlecard', '.hero', '.pitch', '.endcta', '.footer'].map(function(s){ return document.querySelector(s); }).filter(Boolean);
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){ vis[e.target.className.split(' ')[0]] = e.isIntersecting; });
-    var on = !Object.keys(vis).some(function(k){ return vis[k]; });
-    pill.classList.toggle('show', on);
-    pill.setAttribute('aria-hidden', on ? 'false' : 'true');
-    pill.tabIndex = on ? 0 : -1;
-  });
-  watch.forEach(function(el){ io.observe(el); });
 })();

@@ -9,7 +9,7 @@
    and no Adobe kit in the repo.
    "Jost Fallback" is local Arial resized to Jost so text doesn't jump while the webfont loads.
    100–500 matches Jost Regular; 600–900 matches Jost ExtraBold against Arial Bold, because
-   title cards are uppercase extra bold and a regular fallback made them wrap.
+   title cards are extra bold and a regular fallback made them wrap.
    Size display headings in em, not ch: ch follows the loaded font's "0". */
 @font-face{font-family:Jost;src:url(fonts/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Jost Fallback";src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Arimo");font-weight:100 500;size-adjust:95.2%;ascent-override:112.39%;descent-override:39.39%;line-gap-override:0%}
@@ -78,7 +78,7 @@ a{color:inherit}
 }
 /* The photo fades to #080808. Solid --ground (#232323) covers that black by ~81% of the hero so the seam doesn't show. */
 .hero__text{position:absolute;left:0;right:0;top:67.5%;bottom:0;text-align:center;background:linear-gradient(180deg,transparent 0%,var(--ground) 42%)}
-.hero__name{display:flex;justify-content:center;gap:.22em;font:800 min(154px,10.7vw,var(--hero-h) * .147)/1.15 var(--font-display);letter-spacing:-.045em;text-transform:uppercase;white-space:nowrap}
+.hero__name{display:flex;justify-content:center;gap:.22em;font:800 min(154px,10.7vw,var(--hero-h) * .147)/1.15 var(--font-display);letter-spacing:-.045em;white-space:nowrap}
 .hero__role{display:block;width:max-content;max-width:calc(100% - 32px);margin:-.1em auto 0;font:500 clamp(12px,2.6vw,18px)/1.35 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);white-space:nowrap}
 .hero__role b{font-weight:500;color:var(--signal-text)}
 
@@ -123,7 +123,7 @@ a{color:inherit}
 .titlecard__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45;z-index:-2;filter:grayscale(1)}
 .titlecard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(35,35,35,.25) 0%,rgba(35,35,35,.72) 55%,var(--ground) 100%)}
 .titlecard__inner{width:min(1440px,100%);margin:0 auto;padding:var(--space-9) clamp(16px,6vw,96px) 120px}
-.titlecard__title{font:800 clamp(48px,8.4vw,128px)/1.16 var(--font-display);letter-spacing:-.035em;text-transform:uppercase;display:flex;flex-wrap:wrap;gap:0 .18em;max-width:9.2em}
+.titlecard__title{font:800 clamp(48px,8.4vw,128px)/1.16 var(--font-display);letter-spacing:-.035em;display:flex;flex-wrap:wrap;gap:0 .18em;max-width:9.2em}
 .titlecard__title .w:last-child>span{color:var(--signal-text)}
 .titlecard__blurb{margin-top:var(--space-4);max-width:52ch;font:400 clamp(17px,1.5vw,20px)/1.5 var(--font-sans);color:var(--ink)}
 .titlecard .tags{margin-top:var(--space-5)}
@@ -334,7 +334,7 @@ html{scroll-behavior:smooth}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .pkhero{min-height:min(100svh,920px)}
 .pkhero .titlecard__inner{padding-top:clamp(128px,14vw,180px);padding-bottom:clamp(72px,8vw,112px)}
-.pkhero__title{font:800 clamp(40px,6.4vw,104px)/1.14 var(--font-display);letter-spacing:-.035em;text-transform:uppercase;max-width:none;text-wrap:balance}
+.pkhero__title{font:800 clamp(40px,6.4vw,104px)/1.14 var(--font-display);letter-spacing:-.035em;max-width:none;text-wrap:balance}
 .pkhero__em{display:inline;color:var(--signal-text)}
 .pkhero .titlecard__blurb{max-width:66ch;font-size:clamp(17px,1.55vw,22px)}
 @media (min-width:860px){.pkhero__em{display:block}}
@@ -445,7 +445,7 @@ html{scroll-behavior:smooth}
 .req{color:var(--signal-text);font-weight:600}
 .form__note{font:400 14px/1.4 var(--font-sans);color:var(--ink-muted);margin:0}
 /* Mobile hero: keep "See the work" in the first 390x844 screen.
-   ExtraBold Futura/Jost caps are wide, so the name is sized to stay inside 390px. */
+   ExtraBold Futura/Jost is wide, so the name is sized to stay inside 390px. */
 @media (max-width:699px){
   .hero{--hero-h:min(58svh,72.7vw + 80px)}
   .hero__text{top:58%}

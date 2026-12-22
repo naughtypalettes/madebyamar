@@ -253,7 +253,7 @@ home=f'''{HEAD}{meta(SITE_NAME, HOME_DESC)}<script type="application/ld+json">{f
 <header id="main" class="hero">
   {pic("home-hero","Portrait of Amar Elkaz",FULL,"hero__bg",lazy=False,prio=True)}
   <div class="hero__text">
-    <h1 class="hero__name">{words("AMAR ELKAZ")}</h1>
+    <h1 class="hero__name">{words("Amar Elkaz")}</h1>
     <p class="hero__role anim" style="--d:.6s">Brand Designer <b>&amp;</b> Marketing Strategist</p>
   </div>
 </header>

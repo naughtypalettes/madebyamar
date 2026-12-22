@@ -164,7 +164,7 @@
       box.classList.add('loaded');
       box.classList.remove('loading');
       // Calendly Basic ignores embed colour params, so the iframe stays light.
-      // Invert it onto the #0b0a0b surface; hue-rotate keeps the brand colours close.
+      // Invert it; hue-rotate keeps hues, and CSS lighten lifts the black onto #232323.
       box.classList.add('book__frame--invert');
     };
     box.appendChild(f);

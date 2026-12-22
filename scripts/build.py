@@ -54,9 +54,11 @@ CSS_V, JS_V = ver('styles.css'), ver('main.js')
 # Trailing slashes (/contact/) are redirected on the 404 page and by scripts/serve.py locally.
 STRIP=("(function(){var p=location.pathname,c=p.replace(/\\/index\\.html$/,'/')"+(".replace(/\\.html$/,'')" if CLEAN else "")+
        ";if(c!==p)history.replaceState(null,'',c+location.search+location.hash)})()")
-# Self-hosted fonts (site/fonts/, @font-face in styles.css). Preload the two seen in the first screen
-# (Outfit headings, Inter text) so they usually arrive before first paint; mono labels load on demand.
-FONT_PRELOAD=''.join(f'<link rel="preload" href="fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for f in ('outfit','inter'))
+# Self-hosted Jost (site/fonts/, @font-face in styles.css), the Google Fonts geometric stand-in
+# for Futura PT. The stack in styles.css prefers 'Futura PT' when a visitor has it. There is no
+# Futura PT file and no Adobe Fonts kit in the repo; to serve the licensed webfont, add the kit
+# <link> immediately before FONT_PRELOAD (the family name must be "Futura PT").
+FONT_PRELOAD='<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>'
 YEAR=datetime.date.today().year   # footer copyright; the Pages workflow rebuilds on every deploy and each 1 January
 CALENDLY='https://calendly.com/madebyamarco/30min'
 LINKEDIN='https://linkedin.com/in/amar-elkaz'
@@ -65,7 +67,7 @@ LINKEDIN='https://linkedin.com/in/amar-elkaz'
 FORMSPREE_ID='xeakjrql'
 # Cloudflare Web Analytics: production build only (the artifact preview can't load it).
 CF_BEACON='<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "aae81e53485e4f93b0b35543e644a32a"}\'></script>' if CLEAN else ''
-HEAD=f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{FONT_PRELOAD}<link rel="stylesheet" href="styles.css?v={CSS_V}"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0b0a0b"><script>document.documentElement.classList.add('js');{STRIP}</script>{CF_BEACON}'''
+HEAD=f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{FONT_PRELOAD}<link rel="stylesheet" href="styles.css?v={CSS_V}"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#232323"><script>document.documentElement.classList.add('js');{STRIP}</script>{CF_BEACON}'''
 BOOK_CTA='Book a free 30-minute call'
 # Wordmark (source/brand/logo.png, copied to site/logo.png): white on transparency,
 # so it only sits on the dark nav. The square favicon stays the "M" mark.
@@ -407,7 +409,7 @@ contact=f'''{HEAD}{meta('MadeByAmar | Contact', "Start a project with Amar Elkaz
       <p class="book__blurb">Free, no obligation. Calls run Monday to Friday: pick a time that works for you and we&#8217;ll talk through your project, goals and timeline.</p>
       <p class="book__pkg" id="pkg-banner" hidden></p>
     </div>
-    <div class="book__frame" data-booked="{url('booked.html')}" data-calendly="{CALENDLY}?hide_gdpr_banner=1&amp;hide_event_type_details=1&amp;background_color=0b0a0b&amp;text_color=efeae2&amp;primary_color=cd1426">
+    <div class="book__frame" data-booked="{url('booked.html')}" data-calendly="{CALENDLY}?hide_gdpr_banner=1&amp;hide_event_type_details=1&amp;background_color=232323&amp;text_color=ffffff&amp;primary_color=5700ff">
       <p class="book__fallback"><span class="book__spinner" aria-hidden="true"></span>Loading the booking calendar. If it doesn&#8217;t appear, <a href="{CALENDLY}" target="_blank" rel="noopener">open it on Calendly &rarr;</a></p>
     </div>
   </section>

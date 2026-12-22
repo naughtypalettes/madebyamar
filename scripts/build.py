@@ -67,10 +67,11 @@ FORMSPREE_ID='xeakjrql'
 CF_BEACON='<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "aae81e53485e4f93b0b35543e644a32a"}\'></script>' if CLEAN else ''
 HEAD=f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{FONT_PRELOAD}<link rel="stylesheet" href="styles.css?v={CSS_V}"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0b0a0b"><script>document.documentElement.classList.add('js');{STRIP}</script>{CF_BEACON}'''
 BOOK_CTA='Book a free 30-minute call'
-# Wordmark (source/brand/logo.png, copied to site/logo.png): white on transparency,
-# so it only sits on the dark nav. The square favicon stays the "M" mark.
+# Wordmark (source/brand/logo.png, copied to site/logo.png): droplet-free "made by amar",
+# white glyphs with a true alpha-0 background (1437×661). The nav link has no plate.
+# The square favicon stays the "M" mark.
 NAV=(f'<a class="skip" href="#main">Skip to content</a><nav class="nav" aria-label="Main">'
-     f'<a class="nav__brand" href="./"><img class="nav__logo" src="logo.png" alt="MadeByAmar" width="996" height="512"></a>'
+     f'<a class="nav__brand" href="./"><img class="nav__logo" src="logo.png" alt="MadeByAmar" width="1437" height="661"></a>'
      f'<button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>'
      f'<ul id="nav-menu"><li><a href="./#work">Work</a></li><li><a href="{url("marketing-packages.html")}">Packages</a></li>'
      f'<li><a href="./#about">About</a></li><li><a href="./#faq">FAQ</a></li>'

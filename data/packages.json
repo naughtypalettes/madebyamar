@@ -1,5 +1,5 @@
 {
-  "_note": "Content for marketing-packages.html (/marketing-packages). Prices, inclusions, add-on prices and contract terms come from Amar's brief (2026-12-06). Photography and video have no flat rate: a collaborator does them and the rate depends on the project (Amar, 2026-12-23). Copy is in the first person and Canadian English. 'key' is used in contact links (contact?package=<key>) to preselect the package on the form. 'short' is the column name in the comparison table, 'pitch' and 'highlights' are the short copy on each card, 'facts' fills the table, and 'includes' is the full list behind 'Everything included'. FAQ answers may use <a>/<strong>/<em>; build.py strips tags for the FAQPage JSON-LD.",
+  "_note": "Content for marketing-packages.html (/marketing-packages). Prices, inclusions, add-on prices and contract terms come from Amar's brief (2026-12-06). Photography and video are done by a collaborator: a range that starts at $400 and depends on the project, never a flat rate (Amar, 2026-12-23). Copy is in the first person and Canadian English. 'key' is used in contact links (contact?package=<key>) to preselect the package on the form. 'short' is the column name in the comparison table, 'pitch' and 'highlights' are the short copy on each card, 'facts' fills the table, and 'includes' is the full list behind 'Everything included'. FAQ answers may use <a>/<strong>/<em>; build.py strips tags for the FAQPage JSON-LD.",
   "tiers": [
     {
       "key": "essentials",
@@ -192,7 +192,7 @@
     ],
     [
       "Photography and video",
-      "Quoted per project"
+      "From $400, by project"
     ],
     [
       "Landing page development",
@@ -284,7 +284,7 @@
       "a": "For the monthly packages, you supply the footage and I turn it into finished short-form videos. If you need a professional shoot, I bring in a photo and video collaborator.",
       "points": [
         "Phone footage is fine. I&#8217;ll tell you what to film and how",
-        "Photo and video rates depend on the project, so you get a quote before any work starts"
+        "Photo and video rates start at $400 and depend on the project. You get a quote before any work starts"
       ]
     },
     {

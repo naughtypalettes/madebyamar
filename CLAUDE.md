@@ -77,6 +77,7 @@ Conventions:
 ## Analytics, quotes, CTAs
 
 - Cloudflare Web Analytics: `CF_BEACON` in `build.py`, added to every page's `<head>` in the production build only (not `make preview`). Page views only, no custom events.
+- Google Tag Manager: `GTM_ID` in `build.py` (container `GTM-PDZJ8VXR`), added high in every page's `<head>` in the production build only. Tags such as GA4 are added and published in the container at tagmanager.google.com, not in this repo. Don't also paste a GA4 snippet here, or page views count twice.
 - Client quotes: `data/testimonials.json` (verbatim; don't reword). `pull` is a sentence from `quote` shown large; the rest sits behind "Read the full quote". The first shows on home and the Nomad case study, the second on packages.
 - LinkedIn: `LINKEDIN` in `build.py`, linked in the footer.
 - Every page starts with a "Skip to content" link (`.skip`, shown on keyboard focus) to the element with `id="main"`, the first thing after the nav.

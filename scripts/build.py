@@ -69,11 +69,16 @@ LINKEDIN='https://linkedin.com/in/amar-elkaz'
 FORMSPREE_ID='xeakjrql'
 # Cloudflare Web Analytics: production build only (the artifact preview can't load it).
 CF_BEACON='<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "aae81e53485e4f93b0b35543e644a32a"}\'></script>' if CLEAN else ''
+# Google Tag Manager: Google's install snippet, high in every <head>. Production build only.
+# What it tracks is set up in the GTM container at tagmanager.google.com, not here.
+GTM_ID='GTM-PDZJ8VXR'
+GTM=(f'<script async src="https://www.googletagmanager.com/gtm.js?id={GTM_ID}"></script>'
+     "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>") if CLEAN else ''
 # The saved colour theme is applied before the first paint. Themes live in styles.css.
 THEME_JS="try{var t=localStorage.getItem('mba-theme');if(/^(bone|violet|volt|void)$/.test(t))document.documentElement.setAttribute('data-theme',t)}catch(e){}"
 def head(theme='bone', extra=''):
     """Everything up to <title>. theme is the page's own default; a visitor's pick overrides it."""
-    return (f'<!doctype html><html lang="en-CA" data-theme="{theme}"><head><meta charset="utf-8">{extra}<meta name="viewport" content="width=device-width,initial-scale=1">'
+    return (f'<!doctype html><html lang="en-CA" data-theme="{theme}"><head><meta charset="utf-8">{extra}{GTM}<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'{FONT_PRELOAD}<link rel="stylesheet" href="styles.css?v={CSS_V}"><link rel="icon" href="favicon.ico?v={ICON_V}" sizes="48x48"><link rel="icon" href="favicon-192.png?v={ICON_V}" type="image/png" sizes="192x192">'
             f'<link rel="apple-touch-icon" href="apple-touch-icon.png?v={ICON_V}"><script>document.documentElement.classList.add('+"'js'"+f');{THEME_JS};{STRIP}</script>{CF_BEACON}')
 BOOK_CTA='Book a free 30-minute call'

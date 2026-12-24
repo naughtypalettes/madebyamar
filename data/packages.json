@@ -43,7 +43,7 @@
       "cta": "Book a free call",
       "href": "contact?package=essentials#book",
       "short": "Essentials",
-      "pitch": "For a consistent, professional presence.",
+      "pitch": "For a steady presence, so people who look you up find an active business.",
       "highlights": [
         "Monthly content calendar",
         "Six branded social posts",
@@ -155,7 +155,7 @@
       "cta": "Book a free call",
       "href": "contact?package=growth#book",
       "short": "Growth Partner",
-      "pitch": "For established businesses ready to generate demand.",
+      "pitch": "For established businesses ready to reach new customers with campaigns and ads.",
       "highlights": [
         "Strategy and campaign development",
         "Twelve static or carousel posts",
@@ -271,8 +271,8 @@
       ]
     },
     {
-      "q": "Do you offer a non-profit rate?",
-      "a": "Yes. For non-profits and arts organizations, I build a custom monthly retainer at a non-profit rate of about <strong>$75 an hour</strong>.",
+      "q": "Do you offer a nonprofit rate?",
+      "a": "Yes. For nonprofits and arts organizations, I build a custom monthly retainer at a nonprofit rate of about <strong>$75 an hour</strong>.",
       "points": [
         "Each option has a set number of hours a month and the work that fits in them, such as social posts, emails, campaigns and Meta Ads",
         "Unused hours move to the next month only",
@@ -301,6 +301,16 @@
         "Reports use the data your platforms provide, such as reach, engagement, clicks and conversions where tracking is set up",
         "Each report comes with recommendations for the next month",
         "I don&#8217;t promise specific numbers. I promise consistent work and honest reporting"
+      ]
+    },
+    {
+      "q": "Who owns the accounts and the work?",
+      "a": "You do.",
+      "points": [
+        "Accounts stay in your name. You give me access, and you can remove it whenever you like",
+        "Ad data stays in your own ad account",
+        "Finished files are yours once that month is paid",
+        "Licensed fonts and stock images keep their own licenses, and I&#8217;ll flag any you need"
       ]
     },
     {

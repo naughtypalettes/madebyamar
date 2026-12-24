@@ -101,7 +101,7 @@ def nav(home=False):
     return (f'{SPRITE}<a class="skip" href="#main">Skip to content</a><header class="top">{brand}<nav class="top__nav" aria-label="Main">'
             f'<a href="./#work" class="btn btn--sm wide">Work</a><a href="{PACKAGES}" class="btn btn--sm wide">Packages</a>'
             f'<a href="{BOOK}" class="btn btn--sm"><span>Book a <span class="wide">free </span>call</span></a>{MENU}</nav></header>')
-FLINKS=(('./#work','Work'),(PACKAGES,'Packages'),('./#about','About'),(CONTACT+'#faq','FAQ'),('https://madebyamarco.myshopify.com/','Shop prints'))
+FLINKS=(('./#work','Work'),(PACKAGES,'Packages'),('./#about','About'),(CONTACT+'#faq','FAQ'),('https://madebyamarco.myshopify.com/','Shop prints'),(url('privacy.html'),'Privacy'))
 SOCIAL=(('mailto:hello@madebyamar.co','hello@madebyamar.co'),('https://instagram.com/madebyamar.co','Instagram'),(LINKEDIN,'LinkedIn'),('https://x.com/madebyamar','X'))
 def linkrow(ls): return '<ul class="foot__links">'+''.join(f'<li><a href="{h}"{" rel=noopener" if h.startswith("http") else ""}>{t}</a></li>' for h,t in ls)+'</ul>'
 def foot(cta=True):
@@ -184,10 +184,10 @@ for p in P:
     if personal:
         facts=fact('Type','Personal work')+fact('Made with',', '.join(p['tags']))+fact('Year',p['year'])
         middle=f'<div class="posters">{"".join(f"<div>{b}</div>" for b in boards)}</div>'
-        nextup=f'''<section class="upnext"><h2 class="h2">See the client work</h2>{fan([(*CLIENT_P[0]["fan"][0][:1],CLIENT_P[0]["title"],CLIENT_P[0]["fan"][0][1],-5,8,0,True),(CLIENT_P[1]["fan"][1][0],CLIENT_P[1]["title"],CLIENT_P[1]["fan"][1][1],3,-8,0,True)])}<a href="./#work" class="btn">Back to the work</a></section>'''
+        nextup=f'''<section class="upnext"><h2 class="h2">See the client work</h2>{fan([(*CLIENT_P[0]["fan"][0][:1],CLIENT_P[0]["title"],CLIENT_P[0]["fan"][0][1],-5,8,0,True),(CLIENT_P[1]["fan"][1][0],CLIENT_P[1]["title"],CLIENT_P[1]["fan"][1][1],3,-8,0,True)])}<a href="./#work" class="btn">Back to the work</a><p class="upnext__alt">Have a project in mind? <a href="{BOOK}">Book a free call</a></p></section>'''
     else:
         s=p['summary']
-        facts=fact('Client',p['client'])+fact('My role',s['role'].rstrip('.'))+fact('Year',p['year'])
+        facts=fact('Made for',p['client'])+fact('My role',s['role'].rstrip('.'))+fact('Year',p['year'])
         feats=''.join(f'''<div class="feat"><div class="feat__img">{tile(f["img"],attr(f["alt"]),f["pos"],"min(540px, 100vw - 40px)")}</div><h2 class="h3">{esc(f["title"])}</h2><p>{esc(f["text"])}</p></div>''' for f in p['features'])
         middle=(f'<div class="cover">{tile(p["art"],attr(p["art_alt"]),p["art_pos"],"min(1100px, 100vw - 40px)",1.6,lazy=False,prio=True)}</div>'
                 f'<dl class="brief"><div><dt>The brief</dt><dd>{esc(s["problem"])}</dd></div><div><dt>What I delivered</dt><dd>{esc(s["deliverables"])}</dd></div><div><dt>Where it stands</dt><dd>{esc(s["status"])}</dd></div></dl>'
@@ -261,27 +261,35 @@ STAT='''<div class="stat"><strong>23,932</strong><b>Instagram views in four week
 SVC_W='min(380px, 100vw - 40px)'
 SERVICES=[("Brand and identity",tile("sparks-04","SPARKS visual system","0% 0%",SVC_W,1.61),-3,"Positioning, logo, colour, type and a guide your team can follow without me."),
           ("Campaigns",tile("art-showcase","The Showcase for Underdogs key art","20% 50%",SVC_W,1.61),3,"One brief covers audience, message, channels and timing. Then I make every piece that ships."),
-          ("Social and web pages",tile("art-nomad-bilingual","Nomad posts in English and French","50% 40%",SVC_W,1.61),-2,"Content calendars, posts, stories, short videos from your footage, and pages with one clear job."),
+          ("Social, email and web",tile("art-nomad-bilingual","Nomad posts in English and French","50% 40%",SVC_W,1.61),-2,"Content calendars, posts, newsletters, short videos from your footage, and pages with one clear job."),
           ("Ads and analytics",STAT,3,"Google, Meta and LinkedIn ads, tracking, and a monthly report that ends in a clear next step.")]
 svc=''.join(f'''<li class="svc{" on" if i==0 else ""}"><h3><button type="button" class="svc__btn" aria-expanded="{"true" if i==0 else "false"}" aria-controls="svc-{i}">{n}</button></h3><div class="svc__body" id="svc-{i}"><div class="tile svc__tile" style="--r:{r}deg">{t}</div><p>{l}</p></div></li>''' for i,(n,t,r,l) in enumerate(SERVICES))
 def steps(items): return '<ol class="steps">'+''.join(f'<li><h3 class="h3">{h}</h3><p>{b}</p></li>' for h,b in items)+'</ol>'
+# The four worries small teams raise most (audit of 2026-12-24), each with a plain answer.
+WORRIES=(("There’s no time","I plan it, make it and schedule it. You approve the work and get back to running things."),
+         ("Money gets wasted","Prices are fixed and public. Every month you see what I did, what it did and what comes next."),
+         ("Nobody knows what works",f'Start with a <a href="{PACKAGES}#audit">marketing audit</a>, from $500. You get a short list of what to keep, fix and stop.'),
+         ("The last agency was hard to leave",f'Your accounts, ad data and files are yours. After three months it’s <a href="{PACKAGES}#terms">month to month</a>.'))
 home=f'''{head()}{meta(SITE_NAME, HOME_DESC)}<script type="application/ld+json">{biz_ld}</script></head><body class="page-home"><div class="site">
 {nav(home=True)}
 <main id="main">
 <section class="hero">
 <p class="hero__where"><strong>Red Deer, Alberta</strong><br><a href="mailto:hello@madebyamar.co">hello@madebyamar.co</a></p>
 <div class="hero__logo">{logo()}</div>
-{fan(HERO)}
 <h1 class="h1">Clear strategy and sharp craft for lean teams</h1>
+<p class="hero__what"><strong>Your marketing gets done every month, without you having to do it.</strong><br>I plan, design and measure it for nonprofits, arts organizations and small businesses.</p>
 <a href="{BOOK}" class="btn">{BOOK_CTA}</a>
-<p class="hero__what"><strong>I plan, design and measure marketing</strong><br>for nonprofits, arts organizations and small businesses</p>
+{fan(HERO)}
 </section>
 <section id="work" class="work" aria-labelledby="work-title">
-<div class="pad"><h2 id="work-title" class="h2">Work that had a job to do</h2><p class="lead">Four campaigns for Homegrown Arts &amp; Media Collective, 2026</p></div>
+<div class="pad"><h2 id="work-title" class="h2">Work that had a job to do</h2><p class="lead">Four 2026 campaigns for Homegrown Arts &amp; Media Collective, where I’m the digital marketing coordinator</p></div>
 <div class="car">{car}</div>
 <div class="caps pad" aria-live="polite">{caps}</div>
 <div class="car__nav"><button type="button" class="btn round" data-step="-1" aria-label="Previous project"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3"></path></svg></button><button type="button" class="btn round" data-step="1" aria-label="Next project"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"></path></svg></button></div>
 </section>
+<section class="sec"><div class="in in--wide">
+<h2 class="h2">What usually gets in the way</h2>{steps(WORRIES)}
+</div></section>
 <section class="sec"><div class="in">
 <h2 class="h2">Pieces and posters</h2><p class="lead">From client campaigns, and from after hours</p>
 <ul class="grid">{''.join(piece(*x) for x in PIECES)}</ul>
@@ -296,7 +304,7 @@ home=f'''{head()}{meta(SITE_NAME, HOME_DESC)}<script type="application/ld+json">
 <h2 class="h2">One project, or every month</h2>
 <div class="offers">
 <div class="card tilt offer" style="--r:-1.6deg"><h3 class="h3">Project work</h3><p class="offer__price">$750 to $5,000</p><p>For a launch, a rebrand or a landing page. You get a written proposal with a fixed price, what is included and what is not.</p><a href="{CONTACT}" class="btn">Start a project</a></div>
-<div class="card hi tilt offer" style="--r:1.6deg"><h3 class="h3">Monthly marketing</h3><p class="offer__price">From $750</p><p>For steady marketing without a full-time hire. Strategy, content and reporting for one fixed price a month.</p><a href="{PACKAGES}" class="btn">Compare packages</a></div>
+<div class="card hi tilt offer" style="--r:1.6deg"><h3 class="h3">Monthly marketing</h3><p class="offer__price">From $750</p><p>For steady marketing without a full-time hire. Planning, content and reporting for one fixed price, and month to month after the first three.</p><a href="{PACKAGES}" class="btn">Compare packages</a></div>
 </div>
 <p class="note">Prices in Canadian dollars, before tax.</p>
 </div></section>
@@ -316,7 +324,7 @@ home=f'''{head()}{meta(SITE_NAME, HOME_DESC)}<script type="application/ld+json">
 FORMSPREE=f'https://formspree.io/f/{FORMSPREE_ID}' if FORMSPREE_ID else ''
 form_attrs=(f'action="{FORMSPREE}" method="post" data-thanks="{url("thanks.html")}"' if FORMSPREE
             else 'action="mailto:hello@madebyamar.co" method="post" enctype="text/plain"')
-NEEDS=("Campaign strategy","Brand / design system","Social content","Website / landing page","Print","Motion","Monthly marketing support","Job or hiring inquiry")
+NEEDS=("Campaign strategy","Brand / design system","Social content","Email newsletters","Ads and tracking","Marketing audit","Website / landing page","Print","Motion","Monthly marketing support","Job or hiring inquiry")
 needs=''.join(f'<label><input type="checkbox" name="needs" value="{n}"><span>{n}</span></label>' for n in NEEDS)
 def opts(first,*o): return f'<option value="">{first}</option>'+''.join(f'<option>{x}</option>' for x in o)
 contact=f'''{head()}{meta('MadeByAmar | Contact', "Book a free 30-minute call with Amar Elkaz, brand designer and marketing strategist in Red Deer, Alberta, or send a message about your project.", CONTACT)}{ld(faq_ld(FAQ))}</head><body class="page-contact"><div class="site">
@@ -338,9 +346,10 @@ contact=f'''{head()}{meta('MadeByAmar | Contact', "Book a free 30-minute call wi
 <fieldset class="field"><legend>What do you need?</legend><div class="chips">{needs}</div></fieldset>
 <div class="field"><label for="f-budget">Budget (CAD)</label><select id="f-budget" name="budget">{opts("Choose a range","Under $1,500","$1,500&#8211;$3,000","$3,000&#8211;$5,000","$5,000+","Not sure yet")}</select></div>
 <div class="field"><label for="f-when">Timeline</label><select id="f-when" name="timeline">{opts("Choose one","As soon as possible","In 1&#8211;3 months","In 3+ months","Just exploring")}</select></div>
-<div class="field"><label for="f-package">Monthly package</label><select id="f-package" name="package"><option value="">Not a monthly package</option>{''.join(f'<option value="{esc(t["name"])}" data-key="{t["key"]}">{esc(t["name"])} (${t["price"]:,}/month)</option>' for t in PK["tiers"])}<option value="Not sure which package" data-key="unsure">Not sure which package yet</option></select></div>
+<div class="field"><label for="f-package">Monthly package</label><select id="f-package" name="package"><option value="">Not a monthly package</option>{''.join(f'<option value="{esc(t["name"])}" data-key="{t["key"]}">{esc(t["name"])} (${t["price"]:,}/month)</option>' for t in PK["tiers"])}<option value="Nonprofit retainer" data-key="nonprofit">Nonprofit retainer (about $75/hour)</option><option value="Not sure which package" data-key="unsure">Not sure which package yet</option></select></div>
 </details>
 <button class="btn" type="submit">Send message</button>
+<p class="form__privacy">I use your details to reply to you. <a href="{url("privacy.html")}">Privacy</a></p>
 <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
 </form></div>
 </div></section>
@@ -372,21 +381,51 @@ pk_service_ld={"@context":"https://schema.org","@type":"Service","name":"Monthly
 pk_crumbs=crumbs(("Home",SITE_URL),("Marketing packages",f"{SITE_URL}{PACKAGES}"))
 PK_DESC=('One fixed price a month, from $750 CAD. Strategy, content, social media and reporting '
          'for Alberta nonprofits, arts organizations and small businesses.')
+TERMS=(("You own everything","Your accounts, ad data and files are yours, and they stay yours if we stop working together."),
+       ("Month to month","The first term is three months. After that, you can leave with 30 days’ notice."),
+       ("You deal with me","I plan the work, make it and report on it. If a photo or video shoot needs a collaborator, I tell you first."),
+       ("No surprise bills","The price is the same every month. Extra work gets a quote before it starts."))
+# Sample monthly report. The café and every number are invented and labelled so on the page;
+# keep that label, and keep the totals consistent if you change a figure.
+REPORT_STATS=(("4,180","people reached","up from 3,730"),("96","website clicks","up from 79"),("14","messages and calls","up from 9"))
+REPORT=f'''<div class="card report"><p class="report__tag">Sample report. The café and its numbers are invented.</p><h3 class="h3 h3--lg">Corner Café, October</h3><p class="report__sum">More people clicked through to the menu this month, mostly from one post about the new weekend hours.</p><dl class="report__stats">{"".join(f"<div><dt>{l}</dt><dd class='n'>{n}</dd><dd>{c}</dd></div>" for n,l,c in REPORT_STATS)}</dl><div class="report__cols"><div><h4>What I did</h4><ul><li>Planned the month and published six posts</li><li>Updated the menu link on Instagram and Facebook</li></ul></div><div><h4>What worked, and what didn’t</h4><ul><li>The weekend hours post brought 31 of the 96 clicks</li><li>Two product photos got likes but no clicks</li></ul></div><div><h4>What comes next</h4><ul><li>Post about hours and the menu every week</li><li>Replace product photos with short clips</li></ul></div></div></div>'''
+NP_HREF=url('contact.html')+'?package=nonprofit#message'
 packages=f'''{head()}{meta('MadeByAmar | Marketing packages in Alberta', PK_DESC, PACKAGES)}{ld(pk_service_ld)}{ld(faq_ld(PK['faq']))}{ld(pk_crumbs)}</head><body class="page-packages"><div class="site">
 {nav()}
 <main id="main">
 <section class="intro"><h1 class="h1">One fixed price a month</h1><p class="lead">I plan the marketing, make it and tell you how it did. You approve the work and get back to running things.</p>
 <div class="tiers" id="packages">{tiers}</div>
-<p class="note note--wide">Canadian dollars, before tax. Ad spend is separate. There is a one-time $500 onboarding fee and a three-month first term, then it runs month to month.</p></section>
+<p class="note note--wide">Canadian dollars, before tax. Ad spend is separate. There is a one-time $500 onboarding fee and a three-month first term, then it runs month to month. With onboarding, Essentials comes to $9,500 in its first year.</p></section>
+<section class="sec" id="terms"><div class="in in--wide"><h2 class="h2">Easy to start, easy to leave</h2>{steps(TERMS)}</div></section>
 <section class="sec"><div class="in in--mid"><h2 class="h2" id="compare">Side by side</h2><div class="card tablewrap" tabindex="0" role="region" aria-labelledby="compare"><table><thead><tr><th scope="col">What you get</th>{''.join(f'<th scope="col">{t["short"]}</th>' for t in PK['tiers'])}</tr></thead><tbody>{rows}</tbody></table></div></div></section>
+<section class="sec" id="report"><div class="in in--mid"><h2 class="h2">See what your money did</h2><p class="lead">Every package ends the month with a report you can read in five minutes.</p>{REPORT}</div></section>
+<section class="sec" id="nonprofits"><div class="in in--mid"><div class="card hi np"><h2 class="h2">For nonprofits and arts organizations</h2><p class="lead">A monthly retainer at about $75 an hour, built around the hours you can fund.</p>
+<div class="np__eg"><h3 class="h3">For example: 10 hours a month, about $750</h3><ul><li>A plan for each quarter, agreed with your team</li><li>One impact story a month that shows donors where their money goes</li><li>Social posts and an email made from that story</li></ul></div>
+<a href="{NP_HREF}" class="btn">Ask for a nonprofit proposal</a><p>See how the <a href="{url('bottle-drive.html')}">Holiday Bottle Drive</a> page shows donors where the money goes.</p></div>
+{quote(QUOTES[0],full=False)}</div></section>
+<section class="sec" id="audit"><div class="in in--text"><h2 class="h2">Not sure what’s working?</h2><p class="lead">Start with a marketing audit, from $500. I review your channels, your brand and your numbers. You get a short list of what to keep, fix and stop, whether or not we keep working together.</p><a href="{BOOK}" class="btn">Book a call about an audit</a></div></section>
 <section class="sec" id="addons"><div class="in in--mid"><h2 class="h2">Add what you need</h2><p class="lead">To any package, or on its own</p><ul class="pills">{addons}</ul></div></section>
-<section class="sec"><div class="in in--text"><h2 class="h2">Nonprofit or arts organization?</h2><p class="lead">I build custom monthly retainers at a nonprofit rate, around the hours and work you need.</p><a href="{CONTACT}#message" class="btn">Ask about the nonprofit rate</a></div></section>
 <section class="sec"><div class="in in--mid">{quote(QUOTES[1])}</div></section>
 <section id="faq" class="sec"><div class="in in--faq"><h2 class="h2">About the packages</h2><div class="faq">{faq_html(PK['faq'])}</div></div></section>
 </main>
 {foot()}
 </div>{TAIL}'''
 (SITE / 'marketing-packages.html').write_text(packages)
+
+# ---------------------------------------------------------------- privacy (draft by Claude; Amar to review)
+PRIVACY=(("What you send me","If you use the contact form, I get your name, email, message and anything else you fill in. If you book a call, I get what you enter in the booking calendar. I use it to reply, prepare for our call and do the work you ask for. I don’t sell it or add you to a mailing list."),
+  ("What the site measures","Google Analytics, loaded through Google Tag Manager, and Cloudflare Web Analytics tell me which pages people visit and roughly where visitors come from. Google Analytics uses cookies. You can block them in your browser and the site still works."),
+  ("What stays on your device","If you pick a colour theme, your browser remembers it. That choice isn’t sent to me."),
+  ("Who handles it","Formspree delivers the contact form, Calendly runs the bookings, and Google and Cloudflare run the analytics. These companies may store information outside Canada, under their own privacy policies."),
+  ("How long I keep it","I keep messages for as long as I need them to reply, do the work and keep business records."),
+  ("Your choices",'You can ask to see, correct or delete what I have about you. Write to <a href="mailto:hello@madebyamar.co">hello@madebyamar.co</a>.'))
+privacy=f'''{head()}{meta('MadeByAmar | Privacy', 'What madebyamar.co collects when you visit, send a message or book a call, and how to have it corrected or deleted.', url('privacy.html'))}</head><body><div class="site">
+{nav()}
+<main id="main"><section class="intro"><h1 class="h1">Privacy</h1><p class="lead">I’m Amar Elkaz, and I run MadeByAmar in Red Deer, Alberta. This is what the site collects and why.</p>
+<div class="card prose">{"".join(f'<h2 class="h3">{h}</h2><p>{b}</p>' for h,b in PRIVACY)}<p>Last updated December 24, 2026</p></div></section></main>
+{foot(cta=False)}
+</div>{TAIL}'''
+(SITE / 'privacy.html').write_text(privacy)
 
 # ---------------------------------------------------------------- short pages
 def simple(title, desc, file, h1, paras, links, extra='', social=True):
@@ -424,4 +463,4 @@ locs.sort(key=lambda u:(u!=SITE_URL, u))   # home first
 (SITE/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   +''.join(f'  <url><loc>{u}</loc></url>\n' for u in locs)+'</urlset>\n')
 (SITE/'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n')
-print(f"Built {len(P)+6} pages into site/ ({'AVIF + WebP' if AVIF else 'WebP only'})")
+print(f"Built {len(P)+7} pages into site/ ({'AVIF + WebP' if AVIF else 'WebP only'})")

@@ -83,6 +83,7 @@ def head(theme='bone', extra=''):
             f'<link rel="apple-touch-icon" href="apple-touch-icon.png?v={ICON_V}"><script>document.documentElement.classList.add('+"'js'"+f');{THEME_JS};{STRIP}</script>{CF_BEACON}')
 BOOK_CTA='Book a free 30-minute call'
 CONTACT=url('contact.html'); BOOK=CONTACT+'#book'; PACKAGES=url('marketing-packages.html')
+PILOT=CONTACT+'?package=pilot#book'
 # The logo path is drawn once per page and reused, so it takes the theme's colour.
 LOGO_D=re.search(r' d="([^"]+)"', (ROOT/'source/brand/logo.svg').read_text()).group(1)
 SPRITE=f'<svg width="0" height="0" aria-hidden="true" class="sprite"><defs><path id="mba" fill="currentColor" fill-rule="evenodd" d="{LOGO_D}"></path></defs></svg>'
@@ -115,8 +116,8 @@ SITE_URL='https://madebyamar.co/'
 SITE_NAME='MadeByAmar | Brand Designer & Marketing Strategist, Alberta'
 BRAND='MadeByAmar'   # the site name (WebSite JSON-LD on home + og:site_name); keep the two the same
 # Keep descriptions under ~155 characters so Google doesn't cut them off mid-sentence.
-HOME_DESC=('Clear strategy and sharp craft for lean teams. Brand design and marketing for '
-           'nonprofits, arts organizations and small businesses in Alberta.')
+HOME_DESC=('Brand design and marketing for Alberta nonprofits and small teams. '
+           'I plan, design and measure the work.')
 OG_ALT='Amar Elkaz, brand designer and marketing strategist'
 # Stable ids that tie the structured data on every page to one business and one person.
 BIZ_ID=SITE_URL+'#business'; PERSON_ID=SITE_URL+'#amar'
@@ -184,7 +185,7 @@ for p in P:
     if personal:
         facts=fact('Type','Personal work')+fact('Made with',', '.join(p['tags']))+fact('Year',p['year'])
         middle=f'<div class="posters">{"".join(f"<div>{b}</div>" for b in boards)}</div>'
-        nextup=f'''<section class="upnext"><h2 class="h2">See the client work</h2>{fan([(*CLIENT_P[0]["fan"][0][:1],CLIENT_P[0]["title"],CLIENT_P[0]["fan"][0][1],-5,8,0,True),(CLIENT_P[1]["fan"][1][0],CLIENT_P[1]["title"],CLIENT_P[1]["fan"][1][1],3,-8,0,True)])}<a href="./#work" class="btn">Back to the work</a><p class="upnext__alt">Have a project in mind? <a href="{BOOK}">Book a free call</a></p></section>'''
+        nextup=f'''<section class="upnext"><h2 class="h2">See the client work</h2>{fan([(*CLIENT_P[0]["fan"][0][:1],CLIENT_P[0]["title"],CLIENT_P[0]["fan"][0][1],-5,8,0,True),(CLIENT_P[1]["fan"][1][0],CLIENT_P[1]["title"],CLIENT_P[1]["fan"][1][1],3,-8,0,True)])}<a href="./#work" class="btn">Back to the work</a></section>'''
     else:
         s=p['summary']
         facts=fact('Made for',p['client'])+fact('My role',s['role'].rstrip('.'))+fact('Year',p['year'])
@@ -196,9 +197,12 @@ for p in P:
         if p['slug']=='nswp': middle+=quote(QUOTES[0], full=False)
         a,b=nxt['fan']
         nextup=(f'<section class="upnext"><h2 class="h2">Up next</h2>{fan([(a[0],nxt["title"],a[1],-5,8,0,True),(b[0],"",b[1],3,-8,0,True)])}'
-                f'<a href="{url(nxt["file"])}" class="btn">See {esc(nxt["title"])}</a><p class="upnext__alt">Have a project like this? <a href="{BOOK}">Book a free call</a></p></section>')
+                f'<a href="{url(nxt["file"])}" class="btn">See {esc(nxt["title"])}</a></section>')
+    ask=(f'<section class="card hi ask" id="ask"><p class="lead">Like what you see? Tell me about your project. I’ll reply within two business days.</p>'
+         f'<a href="{BOOK}" class="btn">Book a free call</a>'
+         f'<p class="ask__links"><a href="{PACKAGES}">See packages</a> <a href="mailto:hello@madebyamar.co">hello@madebyamar.co</a></p></section>')
     html=f'''{head('violet')}{meta(ttl, p["desc"], url(p["file"]), p["card"], og_alt)}{ld(case_ld)}{ld(crumbs(("Home",SITE_URL),(p["title"],SITE_URL+url(p["file"]))))}</head><body><div class="site site--sheet">
-{SPRITE}<a class="skip" href="#main">Skip to content</a>
+{nav()}
 <main id="main" class="sheet">
 <div class="sheet__bar"><a href="./#work" class="btn round sheet__x" aria-label="Close and go back home">{X_ICON}</a></div>
 <div class="sheet__in">
@@ -207,7 +211,10 @@ for p in P:
 <dl class="facts">{facts}</dl>
 {middle}
 {nextup}
-</div></main></div>
+{ask}
+</div></main>
+{foot(cta=False)}
+</div>
 {TAIL}'''
     (SITE / p['file']).write_text(html)
 
@@ -233,11 +240,10 @@ biz_ld=json.dumps({"@context":"https://schema.org","@graph":[
   {**PERSON_REF,"jobTitle":"Brand Designer and Marketing Strategist","image":f"{SITE_URL}img/about-portrait-1080.webp",
    "worksFor":{"@id":BIZ_ID},"homeLocation":{"@type":"City","name":"Red Deer","containedInPlace":AB},"sameAs":[LINKEDIN]}]},ensure_ascii=False).replace('</','<\\/')
 HERO=[("art-nomad","Nomad Social Work Project campaign art","0% 40%",-3,14,120,False),("art-repetition","Violet halftone poster of a knight and a wizard","50% 20%",4,-12,40,False),
-      ("art-showcase-tv","A television reading Closed until next year","50% 50%",-5,10,-40,False),("art-sparks","SPARKS is back campaign art","0% 50%",3,-6,-120,False)]
-# The project carousel: image, position, title, line, case-study file ('' = no case study yet).
+      ("art-bottle-drive","Holiday Bottle Drive campaign art","6% 50%",-5,10,-40,False),("art-sparks","SPARKS is back campaign art","0% 50%",3,-6,-120,False)]
+# The project carousel: image, position, title, line, case-study file.
 SLIDES=[("art-nomad","0% 40%","The Nomad Social Work Project","A bilingual launch campaign for a social worker embedded in Alberta’s arts communities.","nswp.html"),
         ("art-sparks","0% 50%","SPARKS 2027","One campaign for two audiences: emerging storytellers, and the working mentors they need.","sparks.html"),
-        ("art-showcase-tv","50% 50%","The Showcase for Underdogs","A film showcase in Calgary, carried by a single 1970s TV set across feed, stories and print.",""),
         ("art-bottle-drive","6% 50%","Holiday Bottle Drive","Campaign, pixel design system and a pickup booking app, planned and designed in one prep week.","bottle-drive.html")]
 CAR_W='clamp(290px, 33vw, 476px)'
 def slide_pos(i): return ((i+1)%len(SLIDES))-1   # 0 = front, 1 = right, -1 = left, anything else = hidden
@@ -247,7 +253,6 @@ caps=''.join(f'''<div class="cap{" on" if i==0 else ""}" data-i="{i}"><h3 class=
 PIECES=[(("art-repetition","50% 15%"),None,0,"Marketing is about repetition","Poster","experimental.html"),
         (("nswp-09","50% 20%"),("nswp-05","50% 50%"),-4,"Nomad feed","Six-post social system","nswp.html"),
         (("sparks-04","0% 100%"),("art-sparks","50% 50%"),3,"SPARKS system","Three colourways","sparks.html"),
-        (("art-showcase-tv","100% 50%"),("art-showcase","50% 50%"),-3,"Showcase screens","Feed and story art",""),
         (("art-acid","50% 40%"),("exp-05","50% 50%"),4,"Abstract in acid green","Poster","experimental.html"),
         (("art-nomad-landing","50% 23%"),None,0,"Nomad landing page","Web design","nswp.html")]
 PW='(max-width: 860px) 45vw, 300px'
@@ -260,7 +265,7 @@ def piece(front,back,r,name,kind,link):
 STAT='''<div class="stat"><strong>23,932</strong><b>Instagram views in four weeks</b><span>968 interactions and 55 new follows<br>Homegrown Arts &amp; Media Collective<br>Nov 5 to Dec 2, 2026</span></div>'''
 SVC_W='min(380px, 100vw - 40px)'
 SERVICES=[("Brand and identity",tile("sparks-04","SPARKS visual system","0% 0%",SVC_W,1.61),-3,"Positioning, logo, colour, type and a guide your team can follow without me."),
-          ("Campaigns",tile("art-showcase","The Showcase for Underdogs key art","20% 50%",SVC_W,1.61),3,"One brief covers audience, message, channels and timing. Then I make every piece that ships."),
+          ("Campaigns",tile("art-bottle-drive","Holiday Bottle Drive campaign art","6% 50%",SVC_W,1.61),3,"One brief covers audience, message, channels and timing. Then I make every piece that ships."),
           ("Social, email and web",tile("art-nomad-bilingual","Nomad posts in English and French","50% 40%",SVC_W,1.61),-2,"Content calendars, posts, newsletters, short videos from your footage, and pages with one clear job."),
           ("Ads and analytics",STAT,3,"Google, Meta and LinkedIn ads, tracking, and a monthly report that ends in a clear next step.")]
 svc=''.join(f'''<li class="svc{" on" if i==0 else ""}"><h3><button type="button" class="svc__btn" aria-expanded="{"true" if i==0 else "false"}" aria-controls="svc-{i}">{n}</button></h3><div class="svc__body" id="svc-{i}"><div class="tile svc__tile" style="--r:{r}deg">{t}</div><p>{l}</p></div></li>''' for i,(n,t,r,l) in enumerate(SERVICES))
@@ -276,13 +281,13 @@ home=f'''{head()}{meta(SITE_NAME, HOME_DESC)}<script type="application/ld+json">
 <section class="hero">
 <p class="hero__where"><strong>Red Deer, Alberta</strong><br><a href="mailto:hello@madebyamar.co">hello@madebyamar.co</a></p>
 <div class="hero__logo">{logo()}</div>
-<h1 class="h1">Clear strategy and sharp craft for lean teams</h1>
-<p class="hero__what"><strong>Your marketing gets done every month, without you having to do it.</strong><br>I plan, design and measure it for nonprofits, arts organizations and small businesses.</p>
+<h1 class="h1">Brand design and marketing for Alberta nonprofits and small teams</h1>
+<p class="hero__what"><strong>Your marketing gets done every month, without you having to do it.</strong><br>I plan, design and measure it.</p>
 <a href="{BOOK}" class="btn">{BOOK_CTA}</a>
 {fan(HERO)}
 </section>
 <section id="work" class="work" aria-labelledby="work-title">
-<div class="pad"><h2 id="work-title" class="h2">Work that had a job to do</h2><p class="lead">Four 2026 campaigns for Homegrown Arts &amp; Media Collective, where I’m the digital marketing coordinator</p></div>
+<div class="pad"><h2 id="work-title" class="h2">Work that had a job to do</h2><p class="lead">Three 2026 campaigns for Homegrown Arts &amp; Media Collective, where I’m the digital marketing coordinator</p></div>
 <div class="car">{car}</div>
 <div class="caps pad" aria-live="polite">{caps}</div>
 <div class="car__nav"><button type="button" class="btn round" data-step="-1" aria-label="Previous project"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3"></path></svg></button><button type="button" class="btn round" data-step="1" aria-label="Next project"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"></path></svg></button></div>
@@ -306,6 +311,7 @@ home=f'''{head()}{meta(SITE_NAME, HOME_DESC)}<script type="application/ld+json">
 <div class="card tilt offer" style="--r:-1.6deg"><h3 class="h3">Project work</h3><p class="offer__price">$750 to $5,000</p><p>For a launch, a rebrand or a landing page. You get a written proposal with a fixed price, what is included and what is not.</p><a href="{CONTACT}" class="btn">Start a project</a></div>
 <div class="card hi tilt offer" style="--r:1.6deg"><h3 class="h3">Monthly marketing</h3><p class="offer__price">From $750</p><p>For steady marketing without a full-time hire. Planning, content and reporting for one fixed price, and month to month after the first three.</p><a href="{PACKAGES}" class="btn">Compare packages</a></div>
 </div>
+<p class="note">Not ready for a monthly plan? Start with one small project. You get a fixed scope, a fixed price and a clear delivery date. <a href="{PILOT}">Ask about a pilot</a></p>
 <p class="note">Prices in Canadian dollars, before tax.</p>
 </div></section>
 <section class="sec"><div class="in in--mid">{quote(QUOTES[0])}</div></section>
@@ -346,7 +352,7 @@ contact=f'''{head()}{meta('MadeByAmar | Contact', "Book a free 30-minute call wi
 <fieldset class="field"><legend>What do you need?</legend><div class="chips">{needs}</div></fieldset>
 <div class="field"><label for="f-budget">Budget (CAD)</label><select id="f-budget" name="budget">{opts("Choose a range","Under $1,500","$1,500&#8211;$3,000","$3,000&#8211;$5,000","$5,000+","Not sure yet")}</select></div>
 <div class="field"><label for="f-when">Timeline</label><select id="f-when" name="timeline">{opts("Choose one","As soon as possible","In 1&#8211;3 months","In 3+ months","Just exploring")}</select></div>
-<div class="field"><label for="f-package">Monthly package</label><select id="f-package" name="package"><option value="">Not a monthly package</option>{''.join(f'<option value="{esc(t["name"])}" data-key="{t["key"]}">{esc(t["name"])} (${t["price"]:,}/month)</option>' for t in PK["tiers"])}<option value="Nonprofit retainer" data-key="nonprofit">Nonprofit retainer (about $75/hour)</option><option value="Not sure which package" data-key="unsure">Not sure which package yet</option></select></div>
+<div class="field"><label for="f-package">Package</label><select id="f-package" name="package"><option value="">Not a monthly package</option>{''.join(f'<option value="{esc(t["name"])}" data-key="{t["key"]}">{esc(t["name"])} (${t["price"]:,}/month)</option>' for t in PK["tiers"])}<option value="Pilot project" data-key="pilot">Pilot project</option><option value="Nonprofit retainer" data-key="nonprofit">Nonprofit retainer (about $75/hour)</option><option value="Not sure which package" data-key="unsure">Not sure which package yet</option></select></div>
 </details>
 <button class="btn" type="submit">Send message</button>
 <p class="form__privacy">I use your details to reply to you. <a href="{url("privacy.html")}">Privacy</a></p>
@@ -396,6 +402,7 @@ packages=f'''{head()}{meta('MadeByAmar | Marketing packages in Alberta', PK_DESC
 <section class="intro"><h1 class="h1">One fixed price a month</h1><p class="lead">I plan the marketing, make it and tell you how it did. You approve the work and get back to running things.</p>
 <div class="tiers" id="packages">{tiers}</div>
 <p class="note note--wide">Canadian dollars, before tax. Ad spend is separate. There is a one-time $500 onboarding fee and a three-month first term, then it runs month to month. With onboarding, Essentials comes to $9,500 in its first year.</p></section>
+<section class="sec" id="pilot"><div class="in in--text"><h2 class="h2">Not ready for a monthly plan? Start with one small project.</h2><p class="lead">You get a fixed scope, a fixed price and a clear delivery date. If it works, we can talk about ongoing help.</p><a href="{PILOT}" class="btn">Ask about a pilot</a></div></section>
 <section class="sec" id="terms"><div class="in in--wide"><h2 class="h2">Easy to start, easy to leave</h2>{steps(TERMS)}</div></section>
 <section class="sec"><div class="in in--mid"><h2 class="h2" id="compare">Side by side</h2><div class="card tablewrap" tabindex="0" role="region" aria-labelledby="compare"><table><thead><tr><th scope="col">What you get</th>{''.join(f'<th scope="col">{t["short"]}</th>' for t in PK['tiers'])}</tr></thead><tbody>{rows}</tbody></table></div></div></section>
 <section class="sec" id="report"><div class="in in--mid"><h2 class="h2">See what your money did</h2><p class="lead">Every package ends the month with a report you can read in five minutes.</p>{REPORT}</div></section>

@@ -84,15 +84,19 @@ if (location.hash === '#faq' && document.body.classList.contains('page-home')){
   var btn = form.querySelector('button[type="submit"]');
   var TO = 'hello@madebyamar.co';
   var thanks = form.getAttribute('data-thanks');
-  // Links from /marketing-packages carry ?package=<key>: preselect that package and tick "Monthly marketing support".
+  // Links from /marketing-packages carry ?package=<key>: preselect that package.
+  // Monthly tiers also tick "Monthly marketing support"; a pilot does not.
   var pkg = (location.search.match(/[?&]package=([\w-]+)/) || [])[1];
   var sel = document.getElementById('f-package');
+  var monthly = {essentials:1, partner:1, growth:1, nonprofit:1, unsure:1};
   if (pkg && sel){
     var opt = sel.querySelector('option[data-key="' + pkg + '"]');
     if (opt){
       sel.value = opt.value;
-      var box = form.querySelector('input[name="needs"][value="Monthly marketing support"]');
-      if (box) box.checked = true;
+      if (monthly[pkg]){
+        var box = form.querySelector('input[name="needs"][value="Monthly marketing support"]');
+        if (box) box.checked = true;
+      }
       var extra = document.getElementById('form-more'); if (extra) extra.open = true;
     }
   }

@@ -401,7 +401,7 @@ packages=f'''{head()}{meta('MadeByAmar | Marketing packages in Alberta', PK_DESC
 <main id="main">
 <section class="intro"><h1 class="h1">One fixed price a month</h1><p class="lead">I plan the marketing, make it and tell you how it did. You approve the work and get back to running things.</p>
 <div class="tiers" id="packages">{tiers}</div>
-<p class="note note--wide">Canadian dollars, before tax. Ad spend is separate. There is a one-time $500 onboarding fee and a three-month first term, then it runs month to month. With onboarding, Essentials comes to $9,500 in its first year.</p></section>
+<p class="note note--wide">Canadian dollars, before tax. Ad spend is separate. There is a three-month first term, then it runs month to month. Essentials comes to $9,000 in its first year.</p></section>
 <section class="sec" id="pilot"><div class="in in--text"><h2 class="h2">Not ready for a monthly plan? Start with one small project.</h2><p class="lead">You get a fixed scope, a fixed price and a clear delivery date. If it works, we can talk about ongoing help.</p><a href="{PILOT}" class="btn">Ask about a pilot</a></div></section>
 <section class="sec" id="terms"><div class="in in--wide"><h2 class="h2">Easy to start, easy to leave</h2>{steps(TERMS)}</div></section>
 <section class="sec"><div class="in in--mid"><h2 class="h2" id="compare">Side by side</h2><div class="card tablewrap" tabindex="0" role="region" aria-labelledby="compare"><table><thead><tr><th scope="col">What you get</th>{''.join(f'<th scope="col">{t["short"]}</th>' for t in PK['tiers'])}</tr></thead><tbody>{rows}</tbody></table></div></div></section>

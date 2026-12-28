@@ -274,7 +274,7 @@ def steps(items): return '<ol class="steps">'+''.join(f'<li><h3 class="h3">{h}</
 WORRIES=(("There’s no time","I plan it, make it and schedule it. You approve the work and get back to running things."),
          ("Money gets wasted","Prices are fixed and public. Every month you see what I did, what it did and what comes next."),
          ("Nobody knows what works",f'Start with a <a href="{PACKAGES}#audit">marketing audit</a>, from $500. You get a short list of what to keep, fix and stop.'),
-         ("The last agency was hard to leave",f'Your accounts, ad data and files are yours. After three months it’s <a href="{PACKAGES}#terms">month to month</a>.'))
+         ("The last agency was hard to leave",f'Your accounts, ad data and files are yours. Monthly plans run <a href="{PACKAGES}#terms">month to month</a> from the start.'))
 home=f'''{head()}{meta(SITE_NAME, HOME_DESC)}<script type="application/ld+json">{biz_ld}</script></head><body class="page-home"><div class="site">
 {nav(home=True)}
 <main id="main">
@@ -309,7 +309,7 @@ home=f'''{head()}{meta(SITE_NAME, HOME_DESC)}<script type="application/ld+json">
 <h2 class="h2">One project, or every month</h2>
 <div class="offers">
 <div class="card tilt offer" style="--r:-1.6deg"><h3 class="h3">Project work</h3><p class="offer__price">$750 to $5,000</p><p>For a launch, a rebrand or a landing page. You get a written proposal with a fixed price, what is included and what is not.</p><a href="{CONTACT}" class="btn">Start a project</a></div>
-<div class="card hi tilt offer" style="--r:1.6deg"><h3 class="h3">Monthly marketing</h3><p class="offer__price">From $750</p><p>For steady marketing without a full-time hire. Planning, content and reporting for one fixed price, and month to month after the first three.</p><a href="{PACKAGES}" class="btn">Compare packages</a></div>
+<div class="card hi tilt offer" style="--r:1.6deg"><h3 class="h3">Monthly marketing</h3><p class="offer__price">From $750</p><p>For steady marketing without a full-time hire. Planning, content and reporting for one fixed price, month to month.</p><a href="{PACKAGES}" class="btn">Compare packages</a></div>
 </div>
 <p class="note">Not ready for a monthly plan? Start with one small project. You get a fixed scope, a fixed price and a clear delivery date. <a href="{PILOT}">Ask about a pilot</a></p>
 <p class="note">Prices in Canadian dollars, before tax.</p>
@@ -388,7 +388,7 @@ pk_crumbs=crumbs(("Home",SITE_URL),("Marketing packages",f"{SITE_URL}{PACKAGES}"
 PK_DESC=('One fixed price a month, from $750 CAD. Strategy, content, social media and reporting '
          'for Alberta nonprofits, arts organizations and small businesses.')
 TERMS=(("You own everything","Your accounts, ad data and files are yours, and they stay yours if we stop working together."),
-       ("Month to month","The first term is three months. After that, you can leave with 30 days’ notice."),
+       ("Month to month","There’s no minimum term. You can leave any time with 30 days’ notice."),
        ("You deal with me","I plan the work, make it and report on it. If a photo or video shoot needs a collaborator, I tell you first."),
        ("No surprise bills","The price is the same every month. Extra work gets a quote before it starts."))
 # Sample monthly report. The café and every number are invented and labelled so on the page;
@@ -401,7 +401,7 @@ packages=f'''{head()}{meta('MadeByAmar | Marketing packages in Alberta', PK_DESC
 <main id="main">
 <section class="intro"><h1 class="h1">One fixed price a month</h1><p class="lead">I plan the marketing, make it and tell you how it did. You approve the work and get back to running things.</p>
 <div class="tiers" id="packages">{tiers}</div>
-<p class="note note--wide">Canadian dollars, before tax. Ad spend is separate. There is a three-month first term, then it runs month to month. Essentials comes to $9,000 in its first year.</p></section>
+<p class="note note--wide">Canadian dollars, before tax. Ad spend is separate. Every package runs month to month, with no minimum term.</p></section>
 <section class="sec" id="pilot"><div class="in in--text"><h2 class="h2">Not ready for a monthly plan? Start with one small project.</h2><p class="lead">You get a fixed scope, a fixed price and a clear delivery date. If it works, we can talk about ongoing help.</p><a href="{PILOT}" class="btn">Ask about a pilot</a></div></section>
 <section class="sec" id="terms"><div class="in in--wide"><h2 class="h2">Easy to start, easy to leave</h2>{steps(TERMS)}</div></section>
 <section class="sec"><div class="in in--mid"><h2 class="h2" id="compare">Side by side</h2><div class="card tablewrap" tabindex="0" role="region" aria-labelledby="compare"><table><thead><tr><th scope="col">What you get</th>{''.join(f'<th scope="col">{t["short"]}</th>' for t in PK['tiers'])}</tr></thead><tbody>{rows}</tbody></table></div></div></section>

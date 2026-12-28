@@ -233,9 +233,9 @@
     },
     {
       "q": "Is there a minimum commitment?",
-      "a": "Yes. The first term is <strong>three months</strong>, because marketing needs time to show results.",
+      "a": "No. Every package runs <strong>month to month</strong> from the start.",
       "points": [
-        "After three months, the retainer continues month to month",
+        "You can cancel any time with 30 days&#8217; notice",
         "Payment is monthly, in advance"
       ]
     },
@@ -315,7 +315,7 @@
     },
     {
       "q": "Can I cancel my retainer?",
-      "a": "Yes. After the first three months, you can cancel with <strong>30 days&#8217; notice</strong>."
+      "a": "Yes. You can cancel any time with <strong>30 days&#8217; notice</strong>."
     }
   ]
 }

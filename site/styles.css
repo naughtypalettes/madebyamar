@@ -96,6 +96,7 @@ h2.big,.sec .h2,.work .h2,.intro .h1{color:var(--ink)}
 .site .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 28px;border:0;border-radius:99px;background:var(--btn);color:var(--btnfg);font:600 19px/1.2 Outfit,Figtree,system-ui,sans-serif;text-decoration:none;text-align:center;cursor:pointer;transition:transform .2s}
 .site .btn:hover{transform:scale(1.05) rotate(-1.5deg)}
 .site .btn[disabled]{opacity:.6;cursor:wait}
+.site .btn--line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px currentColor}
 .site .btn--sm{min-height:48px;padding:10px 20px;font-size:18px;white-space:nowrap}
 .site .round{width:48px;min-height:48px;height:48px;padding:0;border-radius:50%;overflow:hidden;flex:none}
 .round:not(:focus-visible){box-shadow:0 0 0 1.5px var(--ring)}
@@ -136,6 +137,7 @@ h2.big,.sec .h2,.work .h2,.intro .h1{color:var(--ink)}
 .hero strong{font-weight:700;color:var(--ink)}
 .hero__logo{color:var(--ink);width:clamp(210px,18cqw,280px)}
 .hero .h1{max-width:14em;font-size:clamp(40px,5.8cqw,84px)}
+.hero__btns{margin-top:0}
 .hero .fan{margin-top:clamp(20px,2.4cqw,36px)}
 .work{padding:clamp(84px,9cqw,130px) 0 0;text-align:center;overflow-x:clip}
 .car{--step:41cqw;--drop:7cqw;--w:clamp(290px,33cqw,476px);position:relative;height:calc(var(--w) + 7cqw);margin-top:clamp(32px,3.6cqw,52px);touch-action:pan-y}
@@ -175,7 +177,9 @@ html:not(.js) .car__nav,html:not(.js) .menu{display:none}
 .offers{display:flex;flex-wrap:wrap;gap:24px;margin-top:clamp(36px,4cqw,58px)}
 .offer{flex:1 1 min(300px,100%);min-width:0;padding:clamp(32px,3.6cqw,50px) clamp(22px,2.6cqw,40px);display:flex;flex-direction:column;align-items:center;gap:18px}
 .offer__price{font-weight:800;font-size:clamp(36px,3.3cqw,44px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
-.offer p:not(.offer__price){max-width:24em;text-wrap:balance}
+.offer__facts{line-height:1.35}
+.offer__facts li{padding:5px 0}
+.offer__tag{margin-bottom:-6px;padding:6px 16px;border-radius:99px;background:var(--cb);color:var(--cbfg);font-weight:600;font-size:16px;line-height:1.2}
 .offer .btn{margin-top:auto}
 .quote figcaption{margin-top:26px}
 .quote__more{margin:22px auto 0;max-width:36em;text-align:left}

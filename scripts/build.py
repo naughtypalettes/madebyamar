@@ -271,9 +271,10 @@ def days(items, label=''):
     """Numbered timeline: (number, short name). label is read out before each number."""
     pre=f'<span class="days__d">{label} </span>' if label else ''
     return f'<ol class="days" style="--n:{len(items)}">'+''.join(f'<li><span class="days__n">{pre}{n}</span>{t}</li>' for n,t in items)+'</ol>'
-def offer(name, price, line, href, cta, r, cls='', id=''):
-    return (f'<div class="card{" "+cls if cls else ""} tilt offer"{f' id="{id}"' if id else ""} style="--r:{r}deg"><h3 class="h3">{name}</h3><p class="offer__price">{price}</p>'
-            f'<p>{line}</p><a href="{href}" class="btn">{cta}</a></div>')
+def offer(name, price, facts, href, cta, r, cls='', id='', tag=''):
+    """Price card in the order marketplaces use: name, price, what you get, when, terms, button."""
+    return (f'<div class="card{" "+cls if cls else ""} tilt offer"{f' id="{id}"' if id else ""} style="--r:{r}deg">{f'<p class="offer__tag">{tag}</p>' if tag else ''}<h3 class="h3">{name}</h3><p class="offer__price">{price}</p>'
+            f'<ul class="offer__facts">{"".join(f"<li>{x}</li>" for x in facts)}</ul><a href="{href}" class="btn">{cta}</a></div>')
 def steps(items): return '<ol class="steps">'+''.join(f'<li><h3 class="h3">{h}</h3><p>{b}</p></li>' for h,b in items)+'</ol>'
 # The four worries small teams raise most (audit of 2026-12-24), each with a plain answer.
 WORRIES=(("No time?","I plan it and make it. You approve it."),
@@ -288,7 +289,7 @@ home=f'''{head()}{meta(SITE_NAME, HOME_DESC)}<script type="application/ld+json">
 <div class="hero__logo">{logo()}</div>
 <h1 class="h1">Brand design and marketing for Alberta nonprofits and small teams</h1>
 <p class="hero__what"><strong>Your marketing, done every month.</strong><br>I make it. You approve it.</p>
-<a href="{BOOK}" class="btn">{BOOK_CTA}</a>
+<div class="btns hero__btns"><a href="{BOOK}" class="btn">{BOOK_CTA}</a><a href="#pricing" class="btn btn--line">See prices, from $750</a></div>
 {fan(HERO)}
 </section>
 <section id="work" class="work" aria-labelledby="work-title">
@@ -297,12 +298,7 @@ home=f'''{head()}{meta(SITE_NAME, HOME_DESC)}<script type="application/ld+json">
 <div class="caps pad" aria-live="polite">{caps}</div>
 <div class="car__nav"><button type="button" class="btn round" data-step="-1" aria-label="Previous project"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3"></path></svg></button><button type="button" class="btn round" data-step="1" aria-label="Next project"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"></path></svg></button></div>
 </section>
-<section class="sec"><div class="in in--wide">
-<h2 class="h2">What usually gets in the way</h2>{steps(WORRIES)}
-</div></section>
-<section class="sec bleed"><h2 class="h2" id="pieces">Pieces and posters</h2>
-<ul class="snap" tabindex="0" aria-labelledby="pieces">{''.join(piece(*x) for x in PIECES)}</ul>
-<div class="car__nav">{ARROW(-1,"Previous piece")}{ARROW(1,"Next piece")}</div></section>
+<section class="sec"><div class="in in--mid">{quote(QUOTES[0])}</div></section>
 <section id="services" class="sec"><div class="in in--wide">
 <h2 class="kicker">What I do</h2><ul class="svcs">{svc}</ul>
 </div></section>
@@ -311,10 +307,15 @@ home=f'''{head()}{meta(SITE_NAME, HOME_DESC)}<script type="application/ld+json">
 </div></section>
 <section id="pricing" class="sec"><div class="in in--wide">
 <h2 class="h2">Three ways to start</h2>
-<div class="offers">{offer("First Campaign","$750","Six pieces in 10 business days.",CAMPAIGN,"See what you get",-1.6)}{offer("Monthly marketing","From $750","Planning, content and a report, every month.",PACKAGES,"Compare packages",0,"hi")}{offer("Project work","$750&#8211;$5,000","A brand, a launch or a landing page.",CONTACT,"Start a project",1.6)}</div>
+<div class="offers">{offer("First Campaign","$750",("6 designed pieces","10 business days","1 round of changes"),CAMPAIGN,"See what you get",-1.6,tag="Start here")}{offer("Monthly marketing","From $750",("6 to 12 posts a month","A monthly report","Month to month"),PACKAGES,"Compare packages",0,"hi")}{offer("Project work","$750&#8211;$5,000",("Brand, launch or landing page","A date for each step","Fixed price in writing"),CONTACT,"Start a project",1.6)}</div>
 <p class="note">Canadian dollars, before tax.</p>
 </div></section>
-<section class="sec"><div class="in in--mid">{quote(QUOTES[0])}</div></section>
+<section class="sec"><div class="in in--wide">
+<h2 class="h2">What usually gets in the way</h2>{steps(WORRIES)}
+</div></section>
+<section class="sec bleed"><h2 class="h2" id="pieces">Pieces and posters</h2>
+<ul class="snap" tabindex="0" aria-labelledby="pieces">{''.join(piece(*x) for x in PIECES)}</ul>
+<div class="car__nav">{ARROW(-1,"Previous piece")}{ARROW(1,"Next piece")}</div></section>
 <section id="about" class="sec about"><div class="in in--text">
 <div class="tile tilt about__pic" style="--r:-4deg">{pic("about-portrait","Black and white profile portrait of Amar in a cap","220px","pic",pos="48% 30%")}</div>
 <h2 class="big">I’m Amar Elkaz, a brand designer and marketing strategist in Red Deer, Alberta.</h2>
@@ -400,9 +401,9 @@ packages=f'''{head()}{meta('MadeByAmar | Marketing packages in Alberta', PK_DESC
 <main id="main">
 <section class="intro"><h1 class="h1">One fixed price a month</h1><p class="lead">I plan it, make it and report on it. You approve it.</p>
 <div class="tiers" id="packages">{tiers}</div>
-<p class="note note--wide">Canadian dollars, before tax. Ad spend is separate.</p></section>
+<p class="note note--wide">Month to month. Cancel with 30 days’ notice. Canadian dollars, before tax. Ad spend is separate.</p></section>
 <section class="sec"><div class="in in--wide"><h2 class="h2">Other ways to start</h2>
-<div class="offers">{offer("First Campaign","$750","Six pieces, ready in 10 business days.",CAMPAIGN,"See what you get",-1.6,id="pilot")}{offer("Nonprofits and arts","About $75/hour","Pick the hours you can fund. 10 hours a month is about $750.",NP_HREF,"Ask for a proposal",0,"hi","nonprofits")}{offer("Marketing audit","From $500","What to keep, fix and stop.",BOOK,"Book a call",1.6,id="audit")}</div></div></section>
+<div class="offers">{offer("First Campaign","$750",("6 designed pieces","10 business days","1 round of changes"),CAMPAIGN,"See what you get",-1.6,id="pilot",tag="Start here")}{offer("Nonprofits and arts","About $75/hour",("Hours you can fund","10 hours is about $750","A monthly retainer"),NP_HREF,"Ask for a proposal",0,"hi","nonprofits")}{offer("Marketing audit","From $500",("Channels, brand and numbers","What to keep, fix and stop","Yours to use without me"),BOOK,"Book a call",1.6,id="audit")}</div></div></section>
 <section class="sec" id="terms"><div class="in in--wide"><h2 class="h2">Easy to start, easy to leave</h2>{steps(TERMS)}</div></section>
 <section class="sec" id="report"><div class="in in--mid"><h2 class="h2">See what your money did</h2><p class="lead">A five-minute report, every month</p>{REPORT}</div></section>
 <section class="sec"><div class="in in--mid">{quote(QUOTES[1])}</div></section>

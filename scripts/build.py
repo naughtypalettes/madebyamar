@@ -83,7 +83,8 @@ def head(theme='bone', extra=''):
             f'<link rel="apple-touch-icon" href="apple-touch-icon.png?v={ICON_V}"><script>document.documentElement.classList.add('+"'js'"+f');{THEME_JS};{STRIP}</script>{CF_BEACON}')
 BOOK_CTA='Book a free 30-minute call'
 CONTACT=url('contact.html'); BOOK=CONTACT; PACKAGES=url('marketing-packages.html')
-PILOT=CONTACT+'?package=pilot'
+PILOT=CONTACT+'?package=pilot'   # preselects "First Campaign" on the contact form
+CAMPAIGN=url('first-campaign.html')
 # The logo path is drawn once per page and reused, so it takes the theme's colour.
 LOGO_D=re.search(r' d="([^"]+)"', (ROOT/'source/brand/logo.svg').read_text()).group(1)
 SPRITE=f'<svg width="0" height="0" aria-hidden="true" class="sprite"><defs><path id="mba" fill="currentColor" fill-rule="evenodd" d="{LOGO_D}"></path></defs></svg>'
@@ -102,7 +103,7 @@ def nav(home=False):
     return (f'{SPRITE}<a class="skip" href="#main">Skip to content</a><header class="top">{brand}<nav class="top__nav" aria-label="Main">'
             f'<a href="./#work" class="btn btn--sm wide">Work</a><a href="{PACKAGES}" class="btn btn--sm wide">Packages</a>'
             f'<a href="{BOOK}" class="btn btn--sm"><span>Book a <span class="wide">free </span>call</span></a>{MENU}</nav></header>')
-FLINKS=(('./#work','Work'),(PACKAGES,'Packages'),('./#about','About'),(CONTACT+'#faq','FAQ'),('https://madebyamarco.myshopify.com/','Shop prints'),(url('privacy.html'),'Privacy'))
+FLINKS=(('./#work','Work'),(PACKAGES,'Packages'),(CAMPAIGN,'First Campaign'),('./#about','About'),(CONTACT+'#faq','FAQ'),('https://madebyamarco.myshopify.com/','Shop prints'),(url('privacy.html'),'Privacy'))
 SOCIAL=(('mailto:hello@madebyamar.co','hello@madebyamar.co'),('https://instagram.com/madebyamar.co','Instagram'),(LINKEDIN,'LinkedIn'),('https://x.com/madebyamar','X'))
 def linkrow(ls): return '<ul class="foot__links">'+''.join(f'<li><a href="{h}"{" rel=noopener" if h.startswith("http") else ""}>{t}</a></li>' for h,t in ls)+'</ul>'
 def foot(cta=True):
@@ -311,7 +312,7 @@ home=f'''{head()}{meta(SITE_NAME, HOME_DESC)}<script type="application/ld+json">
 <div class="card tilt offer" style="--r:-1.6deg"><h3 class="h3">Project work</h3><p class="offer__price">$750 to $5,000</p><p>For a launch, a rebrand or a landing page. You get a written proposal with a fixed price, what is included and what is not.</p><a href="{CONTACT}" class="btn">Start a project</a></div>
 <div class="card hi tilt offer" style="--r:1.6deg"><h3 class="h3">Monthly marketing</h3><p class="offer__price">From $750</p><p>For steady marketing without a full-time hire. Planning, content and reporting for one fixed price, month to month.</p><a href="{PACKAGES}" class="btn">Compare packages</a></div>
 </div>
-<p class="note">Not ready for a monthly plan? Start with one small project. You get a fixed scope, a fixed price and a clear delivery date. <a href="{PILOT}">Ask about a pilot</a></p>
+<p class="note">Not ready for a monthly plan? Start with a <a href="{CAMPAIGN}">First Campaign</a>: $750, fixed, ready to post in 10 business days.</p>
 <p class="note">Prices in Canadian dollars, before tax.</p>
 </div></section>
 <section class="sec"><div class="in in--mid">{quote(QUOTES[0])}</div></section>
@@ -352,7 +353,7 @@ contact=f'''{head()}{meta('MadeByAmar | Contact', "Book a free 30-minute call wi
 <fieldset class="field"><legend>What do you need?</legend><div class="chips">{needs}</div></fieldset>
 <div class="field"><label for="f-budget">Budget (CAD)</label><select id="f-budget" name="budget">{opts("Choose a range","Under $1,500","$1,500&#8211;$3,000","$3,000&#8211;$5,000","$5,000+","Not sure yet")}</select></div>
 <div class="field"><label for="f-when">Timeline</label><select id="f-when" name="timeline">{opts("Choose one","As soon as possible","In 1&#8211;3 months","In 3+ months","Just exploring")}</select></div>
-<div class="field"><label for="f-package">Package</label><select id="f-package" name="package"><option value="">Not a monthly package</option>{''.join(f'<option value="{esc(t["name"])}" data-key="{t["key"]}">{esc(t["name"])} (${t["price"]:,}/month)</option>' for t in PK["tiers"])}<option value="Pilot project" data-key="pilot">Pilot project</option><option value="Nonprofit retainer" data-key="nonprofit">Nonprofit retainer (about $75/hour)</option><option value="Not sure which package" data-key="unsure">Not sure which package yet</option></select></div>
+<div class="field"><label for="f-package">Package</label><select id="f-package" name="package"><option value="">Not a monthly package</option>{''.join(f'<option value="{esc(t["name"])}" data-key="{t["key"]}">{esc(t["name"])} (${t["price"]:,}/month)</option>' for t in PK["tiers"])}<option value="First Campaign" data-key="pilot">First Campaign ($750, one project)</option><option value="Nonprofit retainer" data-key="nonprofit">Nonprofit retainer (about $75/hour)</option><option value="Not sure which package" data-key="unsure">Not sure which package yet</option></select></div>
 </details>
 <button class="btn" type="submit">Send message</button>
 <p class="form__privacy">I use your details to reply to you. <a href="{url("privacy.html")}">Privacy</a></p>
@@ -402,7 +403,7 @@ packages=f'''{head()}{meta('MadeByAmar | Marketing packages in Alberta', PK_DESC
 <section class="intro"><h1 class="h1">One fixed price a month</h1><p class="lead">I plan the marketing, make it and tell you how it did. You approve the work and get back to running things.</p>
 <div class="tiers" id="packages">{tiers}</div>
 <p class="note note--wide">Canadian dollars, before tax. Ad spend is separate. Every package runs month to month, with no minimum term.</p></section>
-<section class="sec" id="pilot"><div class="in in--text"><h2 class="h2">Not ready for a monthly plan? Start with one small project.</h2><p class="lead">You get a fixed scope, a fixed price and a clear delivery date. If it works, we can talk about ongoing help.</p><a href="{PILOT}" class="btn">Ask about a pilot</a></div></section>
+<section class="sec" id="pilot"><div class="in in--text"><h2 class="h2">Not ready for a monthly plan? Start with one campaign.</h2><p class="lead">Six designed pieces with captions, ready to post in 10 business days. $750, fixed. If it works, we can talk about ongoing help.</p><a href="{CAMPAIGN}" class="btn">See the First Campaign</a></div></section>
 <section class="sec" id="terms"><div class="in in--wide"><h2 class="h2">Easy to start, easy to leave</h2>{steps(TERMS)}</div></section>
 <section class="sec"><div class="in in--mid"><h2 class="h2" id="compare">Side by side</h2><div class="card tablewrap" tabindex="0" role="region" aria-labelledby="compare"><table><thead><tr><th scope="col">What you get</th>{''.join(f'<th scope="col">{t["short"]}</th>' for t in PK['tiers'])}</tr></thead><tbody>{rows}</tbody></table></div></div></section>
 <section class="sec" id="report"><div class="in in--mid"><h2 class="h2">See what your money did</h2><p class="lead">Every package ends the month with a report you can read in five minutes.</p>{REPORT}</div></section>
@@ -418,6 +419,48 @@ packages=f'''{head()}{meta('MadeByAmar | Marketing packages in Alberta', PK_DESC
 {foot()}
 </div>{TAIL}'''
 (SITE / 'marketing-packages.html').write_text(packages)
+
+# ---------------------------------------------------------------- First Campaign, the $750 starter offer
+# Price and payment terms are Amar's (2026-12-29): $375 deposit to start, $375 on final
+# files. The deposit is refundable until the client approves the brief. Don't promise results.
+FC_DESC='One campaign, planned, designed and written in 10 business days. $750 fixed, for Alberta nonprofits, arts groups and small teams.'
+# What you get: one picture and a short name per slide. The drawn ones are plain CSS (.fc__doc, .fc__cap, .fc__cal).
+FC_W='(max-width: 860px) 78vw, 400px'
+FC_CAL=''.join(f'<i class="{"on" if d in (2,5,9,12,16,19,23,26) else ""}"></i>' for d in range(28))
+FC_GET=(("A one-page brief",'<div class="fc__doc" aria-hidden="true"><b>Who</b><i></i><i></i><b>Say</b><i></i><i></i><b>Do</b><i></i></div>'),
+        ("Six designed pieces",pic("nswp-09","Six social posts in one design system","(max-width: 860px) 130vw, 660px","pic",pos="50% 90%")),
+        ("Six captions",f'<div class="fc__cap" aria-hidden="true">{pic("post-6","","200px","pic",pos="50% 40%")}<i></i><i></i><i></i></div>'),
+        ("Editable templates",pic("post-templates","The same layouts in two colours",FC_W,"pic")),
+        ("A plan for next month",f'<div class="fc__cal" aria-hidden="true">{FC_CAL}</div>'))
+FC_DAYS=(("1","You send"),("3","Brief"),("7","Designs"),("8","Your edits"),("10","Done"))
+FC_POSTS=(("post-4",-8,22),("post-2",5,0),("post-1",-3,-14),("post-6",4,2),("post-3",9,24))
+ARROW=lambda d,label: f'<button type="button" class="btn round" data-snap="{d}" aria-label="{label}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="{"M15 4 7 12l8 8" if d<0 else "M9 4l8 8-8 8"}" fill="none" stroke="currentColor" stroke-width="3"></path></svg></button>'
+FC_FAQ=[{"q":"How does payment work?","a":"It’s $375 to start and $375 when you get the final files.","points":["The first $375 is a deposit. It books your spot, and it’s refundable until you approve the brief","The price, the pieces and the dates are in writing before you pay","No GST is charged"]},
+        {"q":"What isn’t included?","a":"Paid ads, printing, photo shoots and posting. If you need more, you get a price first."},
+        {"q":"What do you need from me?","a":"Your details, your logo and photos, and one person who can say yes.","points":["You approve the brief, then send one set of changes to the designs","The dates hold when your materials and feedback arrive on time"]},
+        {"q":"Do you guarantee results?","a":"No. I don’t promise likes or sales. I promise a clear plan, good work and a date."},
+        {"q":"Who owns the work?","a":"You do, once the final invoice is paid. Fonts and stock images keep their own licences."},
+        {"q":"Do I have to sign up for a monthly plan?","a":'No. If you’d like ongoing help, <a href="marketing-packages.html">monthly plans</a> start at $750 a month, with no minimum term.'}]
+fc_ld={"@context":"https://schema.org","@type":"Service","name":"First Campaign","serviceType":"Marketing campaign design","url":f"{SITE_URL}{CAMPAIGN}","provider":provider,
+  "description":FC_DESC,"areaServed":AREA,"offers":{"@type":"Offer","price":"750","priceCurrency":"CAD","url":f"{SITE_URL}{CAMPAIGN}"}}
+campaign=f'''{head()}{meta('MadeByAmar | First Campaign, $750', FC_DESC, CAMPAIGN)}{ld(fc_ld)}{ld(faq_ld(FC_FAQ))}{ld(crumbs(("Home",SITE_URL),("First Campaign",f"{SITE_URL}{CAMPAIGN}")))}</head><body class="page-campaign"><div class="site">
+{nav()}
+<main id="main">
+<section class="intro"><h1 class="h1">Your next campaign, done in 10 business days</h1>
+<p class="fc__price"><strong>$750</strong> fixed</p>
+<a href="{PILOT}" class="btn">{BOOK_CTA}</a>
+<div class="fan fc__fan">{''.join(f'<div class="tile" style="--r:{r}deg;--y:{y}px">{pic(n,"","(max-width: 860px) 150px, 252px","pic",lazy=False)}</div>' for n,r,y in FC_POSTS)}</div>
+<p class="fc__credit">Posts I designed for Homegrown Arts &amp; Media Collective, where I’m the digital marketing coordinator. <a href="{url("nswp.html")}">See the project</a></p></section>
+<section class="sec fc__get" id="included" aria-labelledby="get-title"><h2 class="h2" id="get-title">What you get</h2>
+<ul class="snap" tabindex="0" aria-labelledby="get-title">{''.join(f'<li class="snap__item"><div class="tile snap__pic">{v}</div><h3 class="h3">{t}</h3></li>' for t,v in FC_GET)}</ul>
+<div class="car__nav">{ARROW(-1,"Previous")}{ARROW(1,"Next")}</div></section>
+<section class="sec" id="timeline"><div class="in"><h2 class="h2">10 business days</h2><ol class="days">{''.join(f'<li><span class="days__n"><span class="days__d">Day </span>{n}</span>{t}</li>' for n,t in FC_DAYS)}</ol></div></section>
+<section class="sec"><div class="in in--mid"><div class="card hi np"><h2 class="h2">Like the brief, or get your deposit back</h2><p class="lead">Your $375 is refundable until you approve it.</p></div>{quote(QUOTES[0],full=False)}</div></section>
+<section class="sec" id="faq"><div class="in in--faq"><h2 class="h2">Before you ask</h2><div class="faq">{faq_html(FC_FAQ,open_first=False)}</div></div></section>
+</main>
+{foot().replace(f'href="{BOOK}" class="btn foot__btn"',f'href="{PILOT}" class="btn foot__btn"')}
+</div>{TAIL}'''
+(SITE / 'first-campaign.html').write_text(campaign)
 
 # ---------------------------------------------------------------- privacy (draft by Claude; Amar to review)
 PRIVACY=(("What you send me","If you use the contact form, I get your name, email, message and anything else you fill in. If you book a call, I get what you enter in the booking calendar. I use it to reply, prepare for our call and do the work you ask for. I don’t sell it or add you to a mailing list."),

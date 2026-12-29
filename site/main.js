@@ -56,6 +56,28 @@
   show(0);
 })();
 
+// Swipe carousel (.snap): the browser does the swiping, this adds the arrows.
+(function(){
+  var row = document.querySelector('.snap');
+  if (!row) return;
+  var btns = document.querySelectorAll('[data-snap]');
+  function mark(){
+    btns.forEach(function(b){
+      b.disabled = Number(b.getAttribute('data-snap')) < 0 ? row.scrollLeft < 4 : row.scrollLeft > row.scrollWidth - row.clientWidth - 4;
+    });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var step = row.children[1].offsetLeft - row.children[0].offsetLeft;
+      var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      row.scrollBy({left: step * Number(b.getAttribute('data-snap')), behavior: calm ? 'auto' : 'smooth'});
+    });
+  });
+  row.addEventListener('scroll', mark, {passive: true});
+  window.addEventListener('resize', mark);
+  mark();
+})();
+
 // "What I do": one service open at a time.
 (function(){
   var items = document.querySelectorAll('.svc');
@@ -85,7 +107,7 @@ if (location.hash === '#faq' && document.body.classList.contains('page-home')){
   var TO = 'hello@madebyamar.co';
   var thanks = form.getAttribute('data-thanks');
   // Links from /marketing-packages carry ?package=<key>: preselect that package.
-  // Monthly tiers also tick "Monthly marketing support"; a pilot does not.
+  // Monthly tiers also tick "Monthly marketing support"; the First Campaign ("pilot") does not.
   var pkg = (location.search.match(/[?&]package=([\w-]+)/) || [])[1];
   var sel = document.getElementById('f-package');
   var monthly = {essentials:1, partner:1, growth:1, nonprofit:1, unsure:1};

@@ -242,6 +242,41 @@ details[open]>summary>.plus{transform:rotate(45deg)}
 .faq__a ul{margin-top:8px;padding-left:1.1em;list-style:disc}
 .faq__a li{margin-top:4px}
 
+/* ---------- First Campaign ---------- */
+.fc__price{margin:24px 0;font-weight:700;font-size:clamp(24px,2cqw,29px)}
+.fc__price strong{font-weight:800;font-size:clamp(60px,5.6cqw,80px);line-height:1;letter-spacing:-.035em;color:var(--ink);margin-right:.08em}
+.fc__fan{margin-top:clamp(48px,5cqw,72px)}
+.fan.fc__fan .tile{aspect-ratio:4/5}
+.fc__credit{max-width:34em;margin:clamp(52px,5cqw,72px) auto 0;font-size:17px;text-wrap:pretty}
+/* Swipe carousel: native scroll snapping, so it works without JS. main.js adds the arrows. */
+.fc__get{padding-inline:0}
+.snap{--w:min(78cqw,400px);display:flex;gap:clamp(16px,2cqw,28px);margin-top:clamp(20px,2.4cqw,36px);padding:16px clamp(20px,4.5cqw,64px) 48px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(20px,4.5cqw,64px);scrollbar-width:none}
+.snap::-webkit-scrollbar{display:none}
+.snap__item{flex:none;width:var(--w);scroll-snap-align:start}
+.snap__pic{aspect-ratio:1;background:var(--card);color:var(--cardfg)}
+.snap .h3{margin-top:28px}
+.fc__get .car__nav{margin-top:0}
+.car__nav .btn[disabled]{opacity:.35;cursor:default}
+.fc__doc,.fc__cap,.fc__cal{width:100%;height:100%;padding:12%}
+.fc__doc i,.fc__cap i{display:block;height:12px;border-radius:9px;background:color-mix(in srgb,currentColor 18%,transparent)}
+.fc__doc{display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:left}
+.fc__doc b{font-weight:800;font-size:clamp(28px,7cqw,36px);line-height:1;letter-spacing:-.03em;color:var(--cb)}
+.fc__doc b:not(:first-child){margin-top:14px}
+.fc__doc i+i{width:68%}
+.fc__cap{display:flex;flex-direction:column;justify-content:center;gap:14px}
+.fc__cap .pic{height:58%;border-radius:16px;margin-bottom:6px}
+.fc__cap i:last-child{width:42%;background:var(--cb)}
+.fc__cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-content:center}
+.fc__cal i{aspect-ratio:1;border-radius:26%;background:color-mix(in srgb,currentColor 12%,transparent)}
+.fc__cal .on{background:var(--cb)}
+.days{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:clamp(36px,3.6cqw,52px);font-weight:700;font-size:clamp(17px,2cqw,24px);line-height:1.2}
+.days::before{content:"";position:absolute;left:10%;right:10%;top:calc(var(--c)/2 - 3px);height:6px;background:var(--ink)}
+.days,.days__n{--c:clamp(56px,9cqw,112px)}
+.days__n{position:relative;display:flex;align-items:center;justify-content:center;width:var(--c);height:var(--c);margin:0 auto 16px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;font-size:clamp(28px,4.4cqw,56px);letter-spacing:-.03em}
+.days li:last-child .days__n{background:var(--hibtn);color:var(--hibtnfg)}
+html[data-theme=volt] .days li:last-child .days__n{background:var(--card);color:var(--cardfg)}
+.days__d{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
 /* ---------- Contact ---------- */
 .h1--narrow{max-width:9em;margin-inline:auto}
 .duo{max-width:1120px;margin:clamp(44px,5cqw,70px) auto 0;display:flex;flex-wrap:wrap;align-items:stretch;gap:24px}

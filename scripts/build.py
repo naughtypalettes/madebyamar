@@ -102,13 +102,17 @@ def nav():
     return (f'{SPRITE}<a class="skip" href="#main">Skip to content</a><header class="top">{brand}<nav class="top__nav" aria-label="Main">'
             f'<a href="./#work" class="top__link wide">Work</a><a href="{PACKAGES}" class="top__link wide">Packages</a>'
             f'<a href="{BOOK}" class="btn btn--sm"><span>Book a <span class="wide">free </span>call</span></a>{MENU}</nav></header>')
-FLINKS=(('./#work','Work'),(PACKAGES,'Packages'),(CAMPAIGN,'First Campaign'),('./#about','About'),(CONTACT+'#faq','FAQ'),('https://madebyamarco.myshopify.com/','Shop prints'),(url('privacy.html'),'Privacy'))
-SOCIAL=(('mailto:hello@madebyamar.co','hello@madebyamar.co'),('https://instagram.com/madebyamar.co','Instagram'),(LINKEDIN,'LinkedIn'),('https://x.com/madebyamar','X'))
-def linkrow(ls): return '<ul class="foot__links">'+''.join(f'<li><a href="{h}"{" rel=noopener" if h.startswith("http") else ""}>{t}</a></li>' for h,t in ls)+'</ul>'
+# Footer: links in four named groups. The email, Instagram, LinkedIn and X addresses live here.
+FOOT=(('Explore',(('./#work','Work'),('./#about','About'),('https://madebyamarco.myshopify.com/','Shop prints'))),
+      ('Services',((PACKAGES,'Packages'),(CAMPAIGN,'First Campaign'),(CONTACT+'#faq','FAQ'))),
+      ('Contact',(('mailto:hello@madebyamar.co','hello@madebyamar.co'),(BOOK,'Book a free call'))),
+      ('Follow',(('https://instagram.com/madebyamar.co','Instagram'),(LINKEDIN,'LinkedIn'),('https://x.com/madebyamar','X'))))
+def linkgroup(name, ls): return f'<div><p class="foot__name">{name}</p><ul>'+''.join(f'<li><a href="{h}"{" rel=noopener" if h.startswith("http") else ""}>{t}</a></li>' for h,t in ls)+'</ul></div>'
 def foot(cta=True):
-    ask=(f'<h2 class="h2">Tell me what you<br>are working on.</h2><a href="{BOOK}" class="btn foot__btn">{BOOK_CTA}</a>' if cta else '')
-    return (f'<footer class="foot">{ask}<div class="foot__logo">{logo("MadeByAmar logo")}</div>{linkrow(SOCIAL)}{linkrow(FLINKS)}'
-            f'<p class="foot__small">Red Deer, Alberta. &copy; {YEAR} Amar Elkaz</p></footer>')
+    ask=(f'<div class="foot__ask"><h2 class="h2">Tell me what you are working on.</h2><a href="{BOOK}" class="btn foot__btn">{BOOK_CTA}</a></div>' if cta else '')
+    return (f'<footer class="foot">{ask}<div class="foot__main"><div class="foot__logo">{logo("MadeByAmar logo")}</div>'
+            f'<nav class="foot__links" aria-label="Footer">{"".join(linkgroup(*g) for g in FOOT)}</nav></div>'
+            f'<p class="foot__small"><span>&copy; {YEAR} Amar Elkaz. Red Deer, Alberta</span><a href="{url("privacy.html")}">Privacy</a></p></footer>')
 TAIL=f'<script src="main.js?v={JS_V}" defer></script></body></html>\n'
 # <title>, description and social (Open Graph / Twitter) tags for one page.
 # Home is the full site name; every other page is "Page | Amar Elkaz".

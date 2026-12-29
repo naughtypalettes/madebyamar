@@ -56,6 +56,28 @@
   show(0);
 })();
 
+// Swipe carousel (.snap): the browser does the swiping, this adds the arrows.
+(function(){
+  var row = document.querySelector('.snap');
+  if (!row) return;
+  var btns = document.querySelectorAll('[data-snap]');
+  function mark(){
+    btns.forEach(function(b){
+      b.disabled = Number(b.getAttribute('data-snap')) < 0 ? row.scrollLeft < 4 : row.scrollLeft > row.scrollWidth - row.clientWidth - 4;
+    });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var step = row.children[1].offsetLeft - row.children[0].offsetLeft;
+      var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      row.scrollBy({left: step * Number(b.getAttribute('data-snap')), behavior: calm ? 'auto' : 'smooth'});
+    });
+  });
+  row.addEventListener('scroll', mark, {passive: true});
+  window.addEventListener('resize', mark);
+  mark();
+})();
+
 // "What I do": one service open at a time.
 (function(){
   var items = document.querySelectorAll('.svc');

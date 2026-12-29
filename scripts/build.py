@@ -424,19 +424,21 @@ packages=f'''{head()}{meta('MadeByAmar | Marketing packages in Alberta', PK_DESC
 # Price and payment terms are Amar's (2026-12-29): $375 deposit to start, $375 on final
 # files. The deposit is refundable until the client approves the brief. Don't promise results.
 FC_DESC='One campaign, planned, designed and written in 10 business days. $750 fixed, for Alberta nonprofits, arts groups and small teams.'
-FC_GET=(("A one-page brief","Who it’s for, what to say and what you want them to do."),
-        ("Six designed pieces","Sized for the places you post."),
-        ("A caption for each one","Written, checked and ready to paste."),
-        ("Editable templates","So your team can make more."),
-        ("A plan for next month","One page on what to post after this campaign."))
-FC_DAYS=(("Day 1","You send your details, logo and photos."),
-         ("Day 3","You get the brief. We both sign off on it."),
-         ("Day 7","You see the first designs."),
-         ("Day 8","You send one set of changes."),
-         ("Day 10","You get the final files, ready to post."))
+# What you get: one picture and a short name per slide. The drawn ones are plain CSS (.fc__doc, .fc__cap, .fc__cal).
+FC_W='(max-width: 860px) 78vw, 400px'
+FC_CAL=''.join(f'<i class="{"on" if d in (2,5,9,12,16,19,23,26) else ""}"></i>' for d in range(28))
+FC_GET=(("A one-page brief",'<div class="fc__doc" aria-hidden="true"><b>Who</b><i></i><i></i><b>Say</b><i></i><i></i><b>Do</b><i></i></div>'),
+        ("Six designed pieces",pic("nswp-09","Six social posts in one design system","(max-width: 860px) 130vw, 660px","pic",pos="50% 90%")),
+        ("Six captions",f'<div class="fc__cap" aria-hidden="true">{pic("post-6","","200px","pic",pos="50% 40%")}<i></i><i></i><i></i></div>'),
+        ("Editable templates",pic("post-templates","The same layouts in two colours",FC_W,"pic")),
+        ("A plan for next month",f'<div class="fc__cal" aria-hidden="true">{FC_CAL}</div>'))
+FC_DAYS=(("1","You send"),("3","Brief"),("7","Designs"),("8","Your edits"),("10","Done"))
+FC_POSTS=(("post-4",-8,22),("post-2",5,0),("post-1",-3,-14),("post-6",4,2),("post-3",9,24))
+ARROW=lambda d,label: f'<button type="button" class="btn round" data-snap="{d}" aria-label="{label}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="{"M15 4 7 12l8 8" if d<0 else "M9 4l8 8-8 8"}" fill="none" stroke="currentColor" stroke-width="3"></path></svg></button>'
 FC_FAQ=[{"q":"How does payment work?","a":"It’s $375 to start and $375 when you get the final files.","points":["The first $375 is a deposit. It books your spot, and it’s refundable until you approve the brief","The price, the pieces and the dates are in writing before you pay","No GST is charged"]},
         {"q":"What isn’t included?","a":"Paid ads, printing, photo shoots and posting. If you need more, you get a price first."},
-        {"q":"What do you need from me?","a":"Your details, your logo and photos, and one person who can say yes."},
+        {"q":"What do you need from me?","a":"Your details, your logo and photos, and one person who can say yes.","points":["You approve the brief, then send one set of changes to the designs","The dates hold when your materials and feedback arrive on time"]},
+        {"q":"Do you guarantee results?","a":"No. I don’t promise likes or sales. I promise a clear plan, good work and a date."},
         {"q":"Who owns the work?","a":"You do, once the final invoice is paid. Fonts and stock images keep their own licences."},
         {"q":"Do I have to sign up for a monthly plan?","a":'No. If you’d like ongoing help, <a href="marketing-packages.html">monthly plans</a> start at $750 a month, with no minimum term.'}]
 fc_ld={"@context":"https://schema.org","@type":"Service","name":"First Campaign","serviceType":"Marketing campaign design","url":f"{SITE_URL}{CAMPAIGN}","provider":provider,
@@ -444,19 +446,19 @@ fc_ld={"@context":"https://schema.org","@type":"Service","name":"First Campaign"
 campaign=f'''{head()}{meta('MadeByAmar | First Campaign, $750', FC_DESC, CAMPAIGN)}{ld(fc_ld)}{ld(faq_ld(FC_FAQ))}{ld(crumbs(("Home",SITE_URL),("First Campaign",f"{SITE_URL}{CAMPAIGN}")))}</head><body class="page-campaign"><div class="site">
 {nav()}
 <main id="main">
-<section class="intro"><h1 class="h1">Your next campaign, ready to post in 10 business days</h1><p class="lead">I plan it, design it and write it. You approve it.</p>
-<p class="fc__price"><strong>$750</strong> fixed, in Canadian dollars</p>
+<section class="intro"><h1 class="h1">Your next campaign, done in 10 business days</h1>
+<p class="fc__price"><strong>$750</strong> fixed</p>
 <a href="{PILOT}" class="btn">{BOOK_CTA}</a>
-<p class="fc__for">$375 deposit, refundable until you approve the brief.<br>For Alberta nonprofits, arts groups and small teams.</p>
-<figure class="fc__fig"><div class="tile fc__feed">{pic("nswp-09","Six social posts in one design system for the Nomad Social Work Project, alternating dark and light layouts","(max-width: 1040px) calc(100vw - 40px), 960px","pic",lazy=False,prio=True,pos="50% 86%")}</div><figcaption>What six pieces can look like. I designed this set for Homegrown Arts &amp; Media Collective, where I’m the digital marketing coordinator. <a href="{url("nswp.html")}">See the Nomad case study</a></figcaption></figure></section>
-<section class="sec"><div class="in in--text"><h2 class="h2">You’ve got something worth sharing, and no time to make it</h2><p class="lead">The event is booked. The program is open. The posts still aren’t done, because you’re also running everything else.</p></div></section>
-<section class="sec" id="included"><div class="in in--wide"><h2 class="h2">One campaign, finished</h2><div class="fc__steps">{steps(FC_GET)}</div></div></section>
-<section class="sec" id="timeline"><div class="in in--wide"><h2 class="h2">How the 10 days work</h2><div class="fc__steps">{steps(FC_DAYS)}</div><p class="note">Business days. The dates hold when your materials and feedback arrive on time.</p></div></section>
-<section class="sec"><div class="in in--mid"><div class="card hi np"><h2 class="h2">Like the brief, or get your deposit back</h2><p class="lead">You see the plan before I design anything. If it isn’t right for you, tell me before you approve it. I’ll refund your $375 and we’ll stop there.</p><p class="lead">I don’t promise likes or sales. I promise a clear plan, good work and a date.</p><a href="{PILOT}" class="btn">{BOOK_CTA}</a></div>{quote(QUOTES[0])}</div></section>
-<section class="sec" id="faq"><div class="in in--faq"><h2 class="h2">Before you ask</h2><div class="faq">{faq_html(FC_FAQ)}</div></div></section>
-<section class="sec"><div class="in in--text"><h2 class="h2">Tell me what’s coming up</h2><p class="lead">We’ll talk for 30 minutes. If a First Campaign fits, I’ll send you the scope in writing. If it doesn’t, I’ll say so.</p><a href="{PILOT}" class="btn">{BOOK_CTA}</a></div></section>
+<div class="fan fc__fan">{''.join(f'<div class="tile" style="--r:{r}deg;--y:{y}px">{pic(n,"","(max-width: 860px) 150px, 252px","pic",lazy=False)}</div>' for n,r,y in FC_POSTS)}</div>
+<p class="fc__credit">Posts I designed for Homegrown Arts &amp; Media Collective, where I’m the digital marketing coordinator. <a href="{url("nswp.html")}">See the project</a></p></section>
+<section class="sec fc__get" id="included" aria-labelledby="get-title"><h2 class="h2" id="get-title">What you get</h2>
+<ul class="snap" tabindex="0" aria-labelledby="get-title">{''.join(f'<li class="snap__item"><div class="tile snap__pic">{v}</div><h3 class="h3">{t}</h3></li>' for t,v in FC_GET)}</ul>
+<div class="car__nav">{ARROW(-1,"Previous")}{ARROW(1,"Next")}</div></section>
+<section class="sec" id="timeline"><div class="in"><h2 class="h2">10 business days</h2><ol class="days">{''.join(f'<li><span class="days__n"><span class="days__d">Day </span>{n}</span>{t}</li>' for n,t in FC_DAYS)}</ol></div></section>
+<section class="sec"><div class="in in--mid"><div class="card hi np"><h2 class="h2">Like the brief, or get your deposit back</h2><p class="lead">Your $375 is refundable until you approve it.</p></div>{quote(QUOTES[0],full=False)}</div></section>
+<section class="sec" id="faq"><div class="in in--faq"><h2 class="h2">Before you ask</h2><div class="faq">{faq_html(FC_FAQ,open_first=False)}</div></div></section>
 </main>
-{foot(cta=False)}
+{foot().replace(f'href="{BOOK}" class="btn foot__btn"',f'href="{PILOT}" class="btn foot__btn"')}
 </div>{TAIL}'''
 (SITE / 'first-campaign.html').write_text(campaign)
 

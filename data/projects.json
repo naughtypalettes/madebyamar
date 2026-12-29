@@ -19,10 +19,10 @@
       "accent": "#fbdd49",
       "card": "card-nswp",
       "summary": {
-        "problem": "Artists and arts workers often have no manager, HR or safety net. Homegrown Arts & Media Collective is putting a social worker inside Alberta's arts communities, and wanted to hear from the sector before the program was built.",
-        "role": "Digital Marketing Coordinator: campaign strategy, art direction, social design and landing page UX.",
-        "deliverables": "Feed and story system, FAQ series, partner newsletter assets and landing page wireframes, in English and French.",
-        "status": "Results pending. This case study covers the 2026 listening-phase campaign and visual system."
+        "problem": "Artists often have no HR or safety net. Homegrown wanted to hear from them before building the program.",
+        "role": "Digital Marketing Coordinator: strategy, art direction, design",
+        "deliverables": "Feed and stories, FAQ series, newsletter assets and landing page wireframes, in two languages.",
+        "status": "Listening phase, 2026. Results pending."
       },
       "sections": [
         "Hero",
@@ -56,7 +56,7 @@
         "Landing page: 'A home that does one thing well.' A full desktop wireframe with the hero, what NSWP is, how it works, the survey, an FAQ and a crisis-line notice.",
         "Closing: 'In distress right now? Call or text 9-8-8.' Every asset carries the Suicide Crisis Helpline, then a thank-you slide crediting Homegrown Arts & Media Collective and Amar Elkaz."
       ],
-      "intro": "A social worker embedded in Alberta’s arts communities, with no referral and no waitlist. I built the launch campaign for its first phase: listening.",
+      "intro": "A launch campaign for a social worker embedded in Alberta’s arts communities.",
       "art": "art-nomad",
       "art_pos": "0% 40%",
       "art_alt": "Nomad Social Work Project campaign art",
@@ -76,28 +76,28 @@
           "pos": "0% 0%",
           "alt": "Strategy board with the three campaign principles",
           "title": "Listen before building",
-          "text": "Every asset is low-barrier, trauma-informed and decolonized: plain language, a 10-minute survey and a calm palette."
+          "text": "Plain language, a 10-minute survey and a calm palette."
         },
         {
           "img": "nswp-09",
           "pos": "50% 20%",
           "alt": "Six social posts from the campaign feed",
-          "title": "Answer each doubt with its own post",
-          "text": "The feed makes the survey ask four ways, and every objection gets a direct reply."
+          "title": "Answer every doubt",
+          "text": "Every objection gets a direct reply."
         },
         {
           "img": "art-nomad-bilingual",
           "pos": "50% 40%",
           "alt": "Bilingual story and partner newsletter assets",
           "title": "In English, en français",
-          "text": "Feed and story assets came in both languages, plus versions partners could share in their own newsletters."
+          "text": "Posts, stories and partner newsletters in both languages."
         },
         {
           "img": "art-nomad-landing",
           "pos": "50% 23%",
           "alt": "Landing page design for the project",
           "title": "One page, one job",
-          "text": "What the project is, two ways to take part, fair questions, then the crisis line."
+          "text": "What it is, how to take part, and the crisis line."
         }
       ]
     },
@@ -119,10 +119,10 @@
       "accent": "#e8705f",
       "card": "card-sparks",
       "summary": {
-        "problem": "SPARKS returned for 2027 as a project-based mentorship program. The campaign had to reach emerging storytellers who doubted they were ready, and working creatives who needed a clear reason to mentor.",
-        "role": "Digital Marketing Coordinator: campaign strategy, art direction, design and content planning.",
-        "deliverables": "Visual direction, launch carousel, feed and story templates, explainer and FAQ series, and weekly content plans.",
-        "status": "Campaign in progress. Results pending. Campaign goals: 30 qualified mentee applications, 9 storytellers across 3 cohorts, and 10 to 15 working mentors."
+        "problem": "Storytellers doubted they were ready. Mentors needed a clear reason to join.",
+        "role": "Digital Marketing Coordinator: strategy, art direction, design",
+        "deliverables": "Visual direction, launch carousel, templates, FAQ series and weekly content plans.",
+        "status": "In progress, results pending. Goals: 30 qualified applications, 9 storytellers and 10 to 15 mentors."
       },
       "sections": [
         "Hero",
@@ -146,7 +146,7 @@
         "Strategy: 'A campaign, not a post.' A phased plan from September foundation to 2027 cohorts, with a week-by-week content plan and a set of typographic posts.",
         "Closing: 'You don't need permission.' Credits for strategy, art direction and design by Amar Elkaz, for Homegrown Arts & Media Collective."
       ],
-      "intro": "One campaign for two audiences: emerging storytellers, and the working mentors they need.",
+      "intro": "One campaign for new storytellers and the mentors they need.",
       "art": "art-sparks",
       "art_pos": "0% 50%",
       "art_alt": "SPARKS is back campaign art",
@@ -166,28 +166,28 @@
           "pos": "0% 0%",
           "alt": "Seven identity directions for SPARKS side by side",
           "title": "Seven directions, one message",
-          "text": "I tested the same message in seven identities, from a gold block to a paper zine, before choosing halftone dark."
+          "text": "I tested one message in seven looks, then chose halftone dark."
         },
         {
           "img": "sparks-05",
           "pos": "50% 60%",
           "alt": "Six collage slides from the launch carousel",
           "title": "A launch carousel in collage",
-          "text": "Halftone hands, a megaphone and an old TV carry six slides from the comeback to the open call."
+          "text": "Six slides, from the comeback to the open call."
         },
         {
           "img": "sparks-06",
           "pos": "50% 0%",
           "alt": "How-it-works carousel and FAQ posts",
           "title": "Answer the doubt before it lands",
-          "text": "A how-it-works carousel and an FAQ series take on questions like “Am I good enough?” and “Who can apply?”"
+          "text": "Posts that answer “Am I good enough?” and “Who can apply?”"
         },
         {
           "img": "sparks-07",
           "pos": "0% 50%",
           "alt": "Feed layouts recomposed as stories in three colourways",
           "title": "Feed to story, no rebuild",
-          "text": "Every feed layout was recomposed for stories, in three colourways."
+          "text": "Every layout also works as a story, in three colourways."
         }
       ]
     },
@@ -209,10 +209,10 @@
       "accent": "#f0c060",
       "card": "card-bottle-drive",
       "summary": {
-        "problem": "Homegrown wanted to fund mental health supports for independent artists. The holiday bottle drive had to work with no tax receipts, no company car, crowded December feeds, and seven days from plan to launch.",
-        "role": "Digital Marketing Coordinator: campaign plan, art direction, UX, web app prototype, print and social.",
-        "deliverables": "Landing page and booking app, 30-second launch reel, thank-you pamphlet, three stickers and a social kit.",
-        "status": "Campaign in progress. Results pending. Goals: $2,500 minimum for December and January, $5,000 to $6,000 to make it an annual drive, 25 households on regular pickup, and 10 local bars, cafés and breweries donating empties."
+        "problem": "Fund mental health supports for artists, with no tax receipts, no company car and seven days to launch.",
+        "role": "Digital Marketing Coordinator: strategy, art direction, UX, design",
+        "deliverables": "Landing page, booking app prototype, 30-second reel, pamphlet, stickers and social kit.",
+        "status": "In progress, results pending. Goals: at least $2,500 raised, 25 households on regular pickup and 10 local businesses donating."
       },
       "sections": [
         "Cover",
@@ -252,7 +252,7 @@
         "Goals: 'A drive worth doing again.' A $2,500 minimum goal, $5,000 to $6,000 to make it annual, 25 households on regular pickup and 10 local bars and cafés donating empties.",
         "Closing: a pixel-art thank-you slide with a tree, a gift and a snowman, crediting Homegrown Arts & Media Collective and Amar Elkaz."
       ],
-      "intro": "Campaign, pixel design system and a pickup booking app, planned and designed in one prep week.",
+      "intro": "A campaign and pickup booking app, planned and designed in one week.",
       "art": "art-bottle-drive",
       "art_pos": "6% 50%",
       "art_alt": "Holiday Bottle Drive campaign art in pixel type",
@@ -272,28 +272,28 @@
           "pos": "0% 100%",
           "alt": "Pixel-art photographer, Christmas tree, snowman and gift",
           "title": "A pixel world, a little nostalgic",
-          "text": "A small pixel-art cast carries the campaign across the reel, the page, the pamphlet and the stickers."
+          "text": "One pixel-art cast across the reel, page and print."
         },
         {
           "img": "bd-10",
           "pos": "50% 12%",
           "alt": "Bottle drive landing page",
           "title": "Every channel points to one page",
-          "text": "It explains the pickup in four steps and shows where the money goes."
+          "text": "Four steps, and where the money goes."
         },
         {
           "img": "bd-12",
           "pos": "50% 100%",
           "alt": "Three phone screens of the booking flow",
           "title": "Booked from the couch",
-          "text": "Donors sign up once on their phone, and Homegrown comes by every Thursday."
+          "text": "Sign up once. Homegrown comes by every Thursday."
         },
         {
           "img": "bd-14",
           "pos": "0% 100%",
           "alt": "Thank-you, QR code and picked-up stickers",
           "title": "Every pickup leaves a thank-you",
-          "text": "A tri-fold pamphlet and three stickers stay behind after each pickup."
+          "text": "A pamphlet and three stickers stay behind."
         }
       ]
     },
@@ -334,7 +334,7 @@
         "Poster: 'Error 404' over a green and black collage of system-failure windows, warning icons and an anime eye.",
         "Poster: blue and orange paint-like strokes on grey with the lines 'The heart wavers, light rages war' and 'will it ever be the same?'"
       ],
-      "intro": "Poster experiments in collage, glitch and type. Where new ideas get tested before they reach client work.",
+      "intro": "Collage, glitch and type. Ideas I test before client work.",
       "fan": [
         [
           "exp-02",

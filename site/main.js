@@ -97,6 +97,16 @@ if (location.hash === '#faq' && document.body.classList.contains('page-home')){
   if (faqLink) location.replace(faqLink.href);
 }
 
+// Links such as #addons and #compare point at a closed <details>: open it.
+(function(){
+  function show(){
+    var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (el && el.tagName === 'DETAILS'){ el.open = true; el.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', show);
+  show();
+})();
+
 // contact form: posts to Formspree when the form has data-thanks (FORMSPREE_ID set in build.py),
 // otherwise builds a mailto: link. Either way the visible email address stays as a fallback.
 (function(){

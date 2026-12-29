@@ -191,33 +191,45 @@ if (location.hash === '#faq' && document.body.classList.contains('page-home')){
     y = scrollY; t = now;
   }, {passive: true});
 
-  // Headings, cards and pictures rise in, one after the other within a group.
+  // Cards and pictures rise in, one after the other within a group. Headings and text never wait.
   var show = new IntersectionObserver(function(list){
-    list.forEach(function(e){ 
+    list.forEach(function(e){
       if (!e.isIntersecting) return;
-      show.unobserve(e.target);
-      if (fast) e.target.classList.remove('rv'); else e.target.classList.add('rv--in');
+      var el = e.target;
+      show.unobserve(el);
+      if (fast) el.classList.remove('rv');
+      else { el.classList.add('rv--in'); setTimeout(function(){ el.classList.remove('rv', 'rv--in'); }, 1500); }
     });
   }, {rootMargin: '0px 0px 4% 0px'});
-  document.querySelectorAll('main .sec > .h2, main .sec > .lead, main .in > .h2, main .in > .lead, .svcs li, .steps li, .offer, .tier, .snap__item, .quote, .report, .np, .faq__item, .about__pic, .duo > *, .feat, .brief > div, .upnext .fan, .ask, .foot__ask').forEach(function(el){
-    if (!below(el) || el.parentNode.closest('.rv')) return;
-    if (el.getBoundingClientRect().left > innerWidth) return;   // carousel items off to the side
-    var i = Array.prototype.indexOf.call(el.parentNode.children, el);
-    if (el.matches('.svcs li, .steps li, .offer, .tier, .snap__item, .brief > div')) el.style.setProperty('--rv', Math.min(i, 4) * .09 + 's');
+  document.querySelectorAll('.svc__tile, .snap__pic, .feat .tile, .about__pic, .offer, .tier, .report, .np, .upnext .fan').forEach(function(el){
+    var box = el.getBoundingClientRect();
+    if (box.top <= fold || box.left > innerWidth) return;   // on screen already, or off to the side in a carousel
+    var item = el.closest('li, .feat') || el;
+    el.style.setProperty('--rv', Math.min(Array.prototype.indexOf.call(item.parentNode.children, item), 3) * .08 + 's');
     el.classList.add('rv');
-    el.addEventListener('animationend', function(ev){ if (ev.target === el) el.classList.remove('rv', 'rv--in'); });
     show.observe(el);
   });
 
-  // Timelines play each time they come back into view.
+  // Timelines play once, when they are fully in view.
   var flow = new IntersectionObserver(function(list){
     list.forEach(function(e){
-      var c = e.target.classList;
-      if (e.intersectionRatio >= .9){ if (c.contains('wait')){ c.remove('wait'); c.add('run'); } }
-      else if (!e.isIntersecting){ c.remove('run'); c.add('wait'); }
+      if (e.intersectionRatio < .9) return;
+      flow.unobserve(e.target);
+      e.target.classList.remove('wait'); e.target.classList.add('run');
     });
-  }, {threshold: [0, .9]});
+  }, {threshold: .9});
   document.querySelectorAll('.days').forEach(function(el){ el.classList.add('wait'); flow.observe(el); });
+
+  // The About line lights up word by word as it scrolls up the screen (styles.css, .say).
+  document.querySelectorAll('.say').forEach(function(el){
+    var words = el.textContent.split(' ');
+    el.textContent = '';
+    words.forEach(function(w, i){
+      var s = document.createElement('span');
+      s.textContent = w; s.style.setProperty('--w', i / words.length);
+      el.append(i ? ' ' : '', s);
+    });
+  });
 
   // Big numbers count up once.
   var count = new IntersectionObserver(function(list){

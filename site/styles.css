@@ -370,16 +370,28 @@ html[data-theme=volt] .days li:last-child .days__n{background:var(--card);color:
 
 /* ---------- Motion: only when the visitor hasn't asked for less ---------- */
 /* ---------- Motion ----------
-   main.js adds .rv to things below the screen and .rv--in when they scroll into view; .days gets
+   main.js adds .rv to cards and pictures below the screen and .rv--in when they scroll into view; .days gets
    .wait before its turn and .run while it plays. Without JS, or with reduced motion, all is just shown. */
 @media (prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
+  /* A project picture on home grows into the cover of its case study (matching names in build.py). */
+  .top{view-transition-name:top}
+  ::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+  ::view-transition-old(*),::view-transition-new(*){height:100%;object-fit:cover}
   .hero :is(.h1,.lead,.btns),.intro>:is(.h1,.lead){animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards}
   .hero .lead,.intro>.lead{animation-delay:.1s}
   .hero .btns{animation-delay:.2s}
   .hero .fan .tile{animation:deal .7s cubic-bezier(.2,1.2,.4,1) backwards;animation-delay:var(--d)}
-  .rv{opacity:0}
-  .rv--in{animation:rise .55s cubic-bezier(.2,.8,.2,1) var(--rv,0s) both}
+  /* Tied to the scroll position where the browser can do it: the fan drifts at two speeds, and the About line lights up. */
+  @supports (animation-timeline:scroll()){
+    .hero .fan .tile{animation:deal .7s cubic-bezier(.2,1.2,.4,1) var(--d) backwards,drift linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 700px;--drift:22px}
+    .hero .fan .tile:nth-child(even){--drift:-28px}
+    .say{view-timeline:--say}
+    .say span{animation:lit linear both;animation-timeline:--say;animation-range:cover calc(12% + var(--w)*30%) cover calc(20% + var(--w)*30%)}
+  }
+  .rv:not(.rv--in){opacity:0}
+  .rv--in{animation:rise .5s cubic-bezier(.2,.8,.2,1) var(--rv,0s) both}
+  .rv--in>.pic{animation:zoom 1s cubic-bezier(.2,.8,.2,1) var(--rv,0s) both}
   .offer,.tier{transition:translate .3s}
   .offer:hover,.tier:hover{translate:0 -8px}
   .svc__tile .pic{transition:scale .6s}
@@ -398,10 +410,13 @@ html[data-theme=volt] .days li:last-child .days__n{background:var(--card);color:
 }
 @keyframes rise{from{opacity:0;translate:0 28px}}
 @keyframes deal{from{transform:translateX(var(--x)) rotate(0)}}
+@keyframes zoom{from{scale:1.18}}
+@keyframes drift{to{translate:0 var(--drift)}}
+@keyframes lit{from{opacity:.22}}
 @keyframes flow{from{width:0}}
 @keyframes travel{from{left:calc(var(--c)/2 - 9px);opacity:1}to{opacity:1}}
 @keyframes fill{0%{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 3px var(--track);scale:1}45%{scale:1.2}100%{scale:1}}
 @keyframes ripple{from{opacity:.8;scale:1}to{opacity:0;scale:1.7}}
 @keyframes label{from{opacity:.35;translate:0 6px}}
-@media print{.rv{opacity:1!important}}
+@media print{.rv,.say span{opacity:1!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

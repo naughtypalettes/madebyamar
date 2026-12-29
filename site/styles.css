@@ -242,6 +242,16 @@ details[open]>summary>.plus{transform:rotate(45deg)}
 .faq__a ul{margin-top:8px;padding-left:1.1em;list-style:disc}
 .faq__a li{margin-top:4px}
 
+/* ---------- First Campaign ---------- */
+.fc__price{margin:28px 0 24px;font-weight:600}
+.fc__price strong{display:block;font-weight:800;font-size:clamp(60px,5.6cqw,80px);line-height:1;letter-spacing:-.035em;color:var(--ink)}
+.fc__for{margin-top:18px}
+.fc__fig{max-width:960px;margin:clamp(40px,4.6cqw,66px) auto 0}
+.fc__feed{aspect-ratio:1440/1060}
+.fc__fig figcaption{max-width:36em;margin:26px auto 0;text-wrap:pretty}
+.fc__fig a{font-weight:600}
+@container site (min-width:1100px){.fc__steps .steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}}
+
 /* ---------- Contact ---------- */
 .h1--narrow{max-width:9em;margin-inline:auto}
 .duo{max-width:1120px;margin:clamp(44px,5cqw,70px) auto 0;display:flex;flex-wrap:wrap;align-items:stretch;gap:24px}

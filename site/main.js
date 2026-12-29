@@ -85,7 +85,7 @@ if (location.hash === '#faq' && document.body.classList.contains('page-home')){
   var TO = 'hello@madebyamar.co';
   var thanks = form.getAttribute('data-thanks');
   // Links from /marketing-packages carry ?package=<key>: preselect that package.
-  // Monthly tiers also tick "Monthly marketing support"; a pilot does not.
+  // Monthly tiers also tick "Monthly marketing support"; the First Campaign ("pilot") does not.
   var pkg = (location.search.match(/[?&]package=([\w-]+)/) || [])[1];
   var sel = document.getElementById('f-package');
   var monthly = {essentials:1, partner:1, growth:1, nonprofit:1, unsure:1};

@@ -41,7 +41,7 @@
         "30-minute consultation"
       ],
       "cta": "Book a free call",
-      "href": "contact?package=essentials#book",
+      "href": "contact?package=essentials",
       "short": "Essentials",
       "pitch": "For a steady presence, so people who look you up find an active business.",
       "highlights": [
@@ -98,7 +98,7 @@
         "Ongoing email support"
       ],
       "cta": "Book a free call",
-      "href": "contact?package=partner#book",
+      "href": "contact?package=partner",
       "short": "Partner",
       "pitch": "For ongoing strategy and creative without a full-time hire.",
       "highlights": [
@@ -153,7 +153,7 @@
         "Priority communication"
       ],
       "cta": "Book a free call",
-      "href": "contact?package=growth#book",
+      "href": "contact?package=growth",
       "short": "Growth Partner",
       "pitch": "For established businesses ready to reach new customers with campaigns and ads.",
       "highlights": [

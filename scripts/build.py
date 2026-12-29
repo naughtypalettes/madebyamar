@@ -82,8 +82,8 @@ def head(theme='bone', extra=''):
             f'{FONT_PRELOAD}<link rel="stylesheet" href="styles.css?v={CSS_V}"><link rel="icon" href="favicon.ico?v={ICON_V}" sizes="48x48"><link rel="icon" href="favicon-192.png?v={ICON_V}" type="image/png" sizes="192x192">'
             f'<link rel="apple-touch-icon" href="apple-touch-icon.png?v={ICON_V}"><script>document.documentElement.classList.add('+"'js'"+f');{THEME_JS};{STRIP}</script>{CF_BEACON}')
 BOOK_CTA='Book a free 30-minute call'
-CONTACT=url('contact.html'); BOOK=CONTACT+'#book'; PACKAGES=url('marketing-packages.html')
-PILOT=CONTACT+'?package=pilot#book'
+CONTACT=url('contact.html'); BOOK=CONTACT; PACKAGES=url('marketing-packages.html')
+PILOT=CONTACT+'?package=pilot'
 # The logo path is drawn once per page and reused, so it takes the theme's colour.
 LOGO_D=re.search(r' d="([^"]+)"', (ROOT/'source/brand/logo.svg').read_text()).group(1)
 SPRITE=f'<svg width="0" height="0" aria-hidden="true" class="sprite"><defs><path id="mba" fill="currentColor" fill-rule="evenodd" d="{LOGO_D}"></path></defs></svg>'

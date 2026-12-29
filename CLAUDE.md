@@ -83,7 +83,7 @@ Conventions:
 - Client quotes: `data/testimonials.json` (verbatim; don't reword). `pull` is a sentence from `quote` shown large; the rest sits behind "Read the full quote". The first shows on home and the Nomad case study, the second on packages.
 - LinkedIn: `LINKEDIN` in `build.py`, linked in the footer.
 - Every page starts with a "Skip to content" link (`.skip`, shown on keyboard focus) to the element with `id="main"`, the first thing after the nav.
-- Header: Work, Packages, "Book a free call" and the colour picker. On phones Work, Packages, About, FAQ and the colours are in the menu button. The footer repeats every link and holds "Shop prints". Case studies use the same header and footer, keep a close button, and end with a contact block (book a call, packages, email).
+- Header: Work, Packages, "Book a free call" and the colour picker, on a filled bar (Amar, 2026-12-29) that uses the footer's colour roles (`--foot`, `--footfg`, `--fbtn`). Only "Book a free call" is a filled button. On phones Work, Packages, About, FAQ and the colours are in the menu button. The footer repeats every link and holds "Shop prints". Case studies use the same header and footer, keep a close button, and end with a contact block (book a call, packages, email).
 - Structured data: home `<head>` has a `ProfessionalService` (MadeByAmar, founder Amar Elkaz, Alberta, price range, socials). Home description is `HOME_DESC`.
 - Share images: `source/images/og-home.png` (1200×630, logo, artwork fan and headline on Bone) is the default `og:image`; case studies use their card. `optimize_images.py` also writes a JPEG of `og-*` and the largest `card-*` width, and `meta()` points `og:image` at the JPEG because LinkedIn doesn't reliably show WebP previews.
 

@@ -100,7 +100,7 @@ MENU=f'''<div class="menu"><button type="button" class="btn round menu__btn" ari
 def nav():
     brand=f'<a href="./" class="top__logo" aria-label="MadeByAmar home">{logo("MadeByAmar home")}</a>'
     return (f'{SPRITE}<a class="skip" href="#main">Skip to content</a><header class="top">{brand}<nav class="top__nav" aria-label="Main">'
-            f'<a href="./#work" class="btn btn--sm wide">Work</a><a href="{PACKAGES}" class="btn btn--sm wide">Packages</a>'
+            f'<a href="./#work" class="top__link wide">Work</a><a href="{PACKAGES}" class="top__link wide">Packages</a>'
             f'<a href="{BOOK}" class="btn btn--sm"><span>Book a <span class="wide">free </span>call</span></a>{MENU}</nav></header>')
 FLINKS=(('./#work','Work'),(PACKAGES,'Packages'),(CAMPAIGN,'First Campaign'),('./#about','About'),(CONTACT+'#faq','FAQ'),('https://madebyamarco.myshopify.com/','Shop prints'),(url('privacy.html'),'Privacy'))
 SOCIAL=(('mailto:hello@madebyamar.co','hello@madebyamar.co'),('https://instagram.com/madebyamar.co','Instagram'),(LINKEDIN,'LinkedIn'),('https://x.com/madebyamar','X'))

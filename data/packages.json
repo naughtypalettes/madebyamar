@@ -43,13 +43,12 @@
       "cta": "Book a free call",
       "href": "contact?package=essentials",
       "short": "Essentials",
-      "pitch": "For a steady presence, so people who look you up find an active business.",
+      "pitch": "A steady, professional presence.",
       "highlights": [
-        "Monthly content calendar",
-        "Six branded social posts",
-        "Instagram and Facebook management",
-        "Copywriting and scheduling",
-        "Monthly performance summary"
+        "6 posts",
+        "Instagram and Facebook",
+        "Content calendar",
+        "Monthly summary"
       ]
     },
     {
@@ -100,13 +99,12 @@
       "cta": "Book a free call",
       "href": "contact?package=partner",
       "short": "Partner",
-      "pitch": "For ongoing strategy and creative without a full-time hire.",
+      "pitch": "Strategy and creative, without a full-time hire.",
       "highlights": [
-        "Monthly marketing strategy",
-        "Eight static or carousel posts",
-        "Two short videos from your footage",
-        "One flexible deliverable",
-        "Analytics and recommendations"
+        "8 posts, 2 short videos",
+        "Monthly strategy",
+        "1 flexible deliverable",
+        "Analytics and advice"
       ]
     },
     {
@@ -155,13 +153,12 @@
       "cta": "Book a free call",
       "href": "contact?package=growth",
       "short": "Growth Partner",
-      "pitch": "For established businesses ready to reach new customers with campaigns and ads.",
+      "pitch": "Campaigns and ads, for established businesses.",
       "highlights": [
-        "Strategy and campaign development",
-        "Twelve static or carousel posts",
-        "Four short videos from your footage",
-        "One paid ad channel, managed",
-        "Detailed performance reporting"
+        "12 posts, 4 short videos",
+        "Up to 3 platforms",
+        "1 paid ad channel",
+        "2 flexible deliverables"
       ]
     }
   ],
@@ -213,109 +210,79 @@
   ],
   "faq": [
     {
-      "q": "Who are these packages designed for?",
-      "a": "Nonprofits, arts organizations and local small businesses across Alberta that need professional marketing every month but aren&#8217;t ready to hire someone full time.",
-      "points": [
-        "<strong>Marketing Essentials:</strong> you need a consistent, professional presence on Instagram and Facebook",
-        "<strong>Marketing Partner:</strong> you want strategy, creative and ongoing support from one person",
-        "<strong>Marketing &amp; Growth Partner:</strong> you&#8217;re established and ready to generate demand with campaigns and paid ads"
-      ]
-    },
-    {
-      "q": "What happens during onboarding?",
-      "a": "Onboarding gives me what I need to do good work from the first month.",
-      "points": [
-        "A discovery session about your business, audience and goals",
-        "A review of your current marketing, social accounts and brand assets",
-        "Access to the accounts and tools I&#8217;ll manage",
-        "Your strategy and the plan for your first month"
-      ]
-    },
-    {
       "q": "Is there a minimum commitment?",
-      "a": "No. Every package runs <strong>month to month</strong> from the start.",
+      "a": "No. Every package runs <strong>month to month</strong>.",
       "points": [
-        "You can cancel any time with 30 days&#8217; notice",
-        "Payment is monthly, in advance"
+        "Cancel any time with 30 days’ notice",
+        "You pay monthly, in advance"
       ]
     },
     {
       "q": "Can I customize my package?",
-      "a": "Yes. The flexible deliverables let you change the focus each month, and you can add services when you need them.",
+      "a": "Yes. Your flexible deliverables can change every month.",
       "points": [
-        "Each deliverable includes one consolidated round of revisions",
-        "Unused deliverables don&#8217;t roll over to the next month",
-        "If your needs don&#8217;t fit a package, <a href=\"contact.html\">tell me</a> and I&#8217;ll suggest a custom scope"
+        "Each one includes one round of revisions",
+        "Unused ones don’t roll over",
+        "You can buy <a href=\"#addons\">add-ons</a> any time"
       ]
     },
     {
-      "q": "What can a flexible deliverable be?",
-      "a": "Marketing Partner includes one a month, and Marketing &amp; Growth Partner includes two. You choose what each one goes to:",
+      "q": "What is a flexible deliverable?",
+      "a": "About two hours of production on whatever you need that month.",
       "points": [
-        "Email newsletters",
-        "Minor website updates",
-        "Promotional graphic design",
+        "A newsletter, blog article or website update",
+        "Graphics, campaign assets or ad creative",
         "Google Business Profile updates",
-        "Short blog articles",
-        "Promotional campaign assets",
-        "Digital advertising creative",
-        "Each one covers about two hours of production. I quote larger projects separately"
+        "I quote larger projects separately"
       ]
     },
     {
-      "q": "Is advertising spend included?",
-      "a": "No. Ad spend is separate and you pay it directly to the platform, such as Meta or Google.",
+      "q": "Is ad spend included?",
+      "a": "No. You pay Meta or Google directly.",
       "points": [
-        "The Marketing &amp; Growth Partner package includes management of one paid advertising channel",
-        "On other packages, you can add paid advertising management from $400/month"
+        "Growth Partner includes managing one ad channel",
+        "On other packages, ad management starts at $400/month"
       ]
     },
     {
       "q": "Do you offer a nonprofit rate?",
-      "a": "Yes. For nonprofits and arts organizations, I build a custom monthly retainer at a nonprofit rate of about <strong>$75 an hour</strong>.",
+      "a": "Yes, about <strong>$75 an hour</strong> as a monthly retainer. For example, 10 hours is about $750.",
       "points": [
-        "Each option has a set number of hours a month and the work that fits in them, such as social posts, emails, campaigns and Meta Ads",
+        "That could cover a quarterly plan, one impact story a month, and the posts and email made from it",
         "Unused hours move to the next month only",
-        "<a href=\"contact.html\">Tell me about your organization</a> and I&#8217;ll send you a proposal"
+        "See how the <a href=\"bottle-drive.html\">Holiday Bottle Drive</a> shows donors where the money goes"
       ]
     },
     {
-      "q": "Who creates the photography and video footage?",
-      "a": "For the monthly packages, you supply the footage and I turn it into finished short-form videos. If you need a professional shoot, I bring in a photo and video collaborator.",
+      "q": "Who supplies photos and video?",
+      "a": "You do. Phone footage is fine, and I’ll tell you what to film.",
       "points": [
-        "Phone footage is fine. I&#8217;ll tell you what to film and how",
-        "Photo and video rates start at $400 and depend on the project. You get a quote before any work starts"
-      ]
-    },
-    {
-      "q": "What if I need additional services?",
-      "a": "You can add extra posts, reels, newsletters, landing pages and more. I quote larger projects separately, before any work starts.",
-      "points": [
-        "See the <a href=\"#addons\">additional services</a> list for starting prices"
+        "Need a professional shoot? I bring in a collaborator, from $400, quoted first"
       ]
     },
     {
       "q": "How is performance measured?",
-      "a": "We agree on goals at the start, and I report on them every month.",
+      "a": "We set goals at the start. I report on them every month.",
       "points": [
-        "Reports use the data your platforms provide, such as reach, engagement, clicks and conversions where tracking is set up",
-        "Each report comes with recommendations for the next month",
-        "I don&#8217;t promise specific numbers. I promise consistent work and honest reporting"
+        "Reach, engagement, clicks, and conversions where tracking is set up",
+        "I don’t promise specific numbers"
       ]
     },
     {
       "q": "Who owns the accounts and the work?",
       "a": "You do.",
       "points": [
-        "Accounts stay in your name. You give me access, and you can remove it whenever you like",
-        "Ad data stays in your own ad account",
+        "Accounts and ad data stay in your name",
         "Finished files are yours once that month is paid",
-        "Licensed fonts and stock images keep their own licenses, and I&#8217;ll flag any you need"
+        "Licensed fonts and stock images keep their own licences"
       ]
     },
     {
-      "q": "Can I cancel my retainer?",
-      "a": "Yes. You can cancel any time with <strong>30 days&#8217; notice</strong>."
+      "q": "What happens during onboarding?",
+      "a": "We talk, I review what you have, and you get a plan for month one.",
+      "points": [
+        "I’ll need access to the accounts I manage"
+      ]
     }
   ]
 }

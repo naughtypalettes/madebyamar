@@ -97,9 +97,8 @@ SWATCHES=''.join(f'<button type="button" class="swatch swatch--{k}" data-set-the
                  for k,n in (('bone','Light colours'),('violet','Violet colours'),('volt','Volt colours'),('void','Dark mode')))
 # One round button opens the colour picker. On phones the same panel also holds the page links.
 MENU=f'''<div class="menu"><button type="button" class="btn round menu__btn" aria-expanded="false" aria-controls="menu-panel" aria-label="Menu and colours"><svg class="menu__pal" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20c1.5 0 2.3-1.1 2.3-2.2 0-1.5-1.2-1.9-1.2-3 0-1 .8-1.7 1.9-1.7H17.5A4.5 4.5 0 0 0 22 10.600C22 5.800 17.500 2 12 2ZM6.500 13a1.600 1.600 0 1 1 0-3.200 1.600 1.600 0 0 1 0 3.200ZM9.500 8.600a1.600 1.600 0 1 1 0-3.200 1.600 1.600 0 0 1 0 3.200ZM14.500 8.600a1.600 1.600 0 1 1 0-3.200 1.600 1.600 0 0 1 0 3.200ZM18 12.500a1.600 1.600 0 1 1 0-3.200 1.600 1.600 0 0 1 0 3.200Z"></path></svg><svg class="menu__bars" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18" stroke="currentColor" stroke-width="3" fill="none"></path></svg></button><div class="menu__panel" id="menu-panel" hidden><ul class="menu__links"><li><a href="./#work">Work</a></li><li><a href="{PACKAGES}">Packages</a></li><li><a href="./#about">About</a></li><li><a href="{CONTACT}#faq">FAQ</a></li></ul><div class="menu__swatches" role="group" aria-label="Colours">{SWATCHES}</div></div></div>'''
-def nav(home=False):
-    brand=(f'<a href="#about" class="btn round" aria-label="About Amar">{pic("about-portrait","","48px","pic",lazy=False,pos="48% 20%")}</a>' if home
-           else f'<a href="./" class="top__logo" aria-label="MadeByAmar home">{logo("MadeByAmar home")}</a>')
+def nav():
+    brand=f'<a href="./" class="top__logo" aria-label="MadeByAmar home">{logo("MadeByAmar home")}</a>'
     return (f'{SPRITE}<a class="skip" href="#main">Skip to content</a><header class="top">{brand}<nav class="top__nav" aria-label="Main">'
             f'<a href="./#work" class="btn btn--sm wide">Work</a><a href="{PACKAGES}" class="btn btn--sm wide">Packages</a>'
             f'<a href="{BOOK}" class="btn btn--sm"><span>Book a <span class="wide">free </span>call</span></a>{MENU}</nav></header>')
@@ -158,7 +157,7 @@ def faq_ld(qs): return {"@context":"https://schema.org","@type":"FAQPage","mainE
 def quote(t, full=True):
     rest=[x for x in (q.replace(t['pull'],'',1).strip() for q in t['quote']) if x] if full else []
     more=f'<details class="quote__more"><summary>Read the full quote</summary>{"".join(f"<p>{x}</p>" for x in rest)}</details>' if rest else ''
-    return (f'<figure class="quote"><blockquote><p class="h2">&#8220;{t["pull"]}&#8221;</p>{more}</blockquote>'
+    return (f'<figure class="quote"><blockquote><p class="quote__pull">&#8220;{t["pull"]}&#8221;</p>{more}</blockquote>'
             f'<figcaption><strong>{t["name"]}</strong><br>{t["role"]}</figcaption></figure>')
 def fan(tiles, cls=''):
     """Overlapping tilted tiles: (image, alt, object-position, tilt, y offset, deal-in x)."""
@@ -246,10 +245,10 @@ HERO=[("art-nomad","Nomad Social Work Project campaign art","0% 40%",-3,14,120,F
 SLIDES=[("art-nomad","0% 40%","The Nomad Social Work Project","A launch campaign in English and French.","nswp.html"),
         ("art-sparks","0% 50%","SPARKS 2027","One campaign for new storytellers and their mentors.","sparks.html"),
         ("art-bottle-drive","6% 50%","Holiday Bottle Drive","A campaign and booking app, designed in one week.","bottle-drive.html")]
-CAR_W='clamp(290px, 33vw, 476px)'
-def slide_pos(i): return ((i+1)%len(SLIDES))-1   # 0 = front, 1 = right, -1 = left, anything else = hidden
-car=''.join(f'<button type="button" class="tile" data-i="{i}" data-pos="{slide_pos(i)}" aria-label="Show {t}">{tile(n,"",pos,CAR_W)}</button>' for i,(n,pos,t,l,f) in enumerate(SLIDES))
-caps=''.join(f'''<div class="cap{" on" if i==0 else ""}" data-i="{i}"><h3 class="h3 h3--lg">{t}</h3><p>{l}</p>{f'<a href="{url(f)}" class="btn" aria-label="Read the {t} case study">Read the case study</a>' if f else ''}</div>''' for i,(n,pos,t,l,f) in enumerate(SLIDES))
+ARROW=lambda d,label: f'<button type="button" class="btn round" data-snap="{d}" aria-label="{label}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="{"M15 4 7 12l8 8" if d<0 else "M9 4l8 8-8 8"}" fill="none" stroke="currentColor" stroke-width="3"></path></svg></button>'
+def case(img,pos,t,l,f):
+    return (f'<li class="snap__item"><a href="{url(f)}" class="piece"><span class="tile snap__pic">{tile(img,"",pos,"min(78vw, 520px)",1.25)}</span>'
+            f'<h3 class="h3">{t}</h3><span class="piece__kind">{l}</span></a></li>')
 # Pieces and posters, a swipe carousel: image, position, name, kind, link.
 PIECES=[("art-repetition","50% 15%","Marketing is about repetition","Poster","experimental.html"),
         ("nswp-09","50% 90%","Nomad feed","Social posts","nswp.html"),
@@ -257,23 +256,22 @@ PIECES=[("art-repetition","50% 15%","Marketing is about repetition","Poster","ex
         ("art-acid","50% 40%","Abstract in acid green","Poster","experimental.html"),
         ("art-nomad-landing","50% 23%","Nomad landing page","Web design","nswp.html")]
 def piece(img,pos,name,kind,link):
-    return f'<li class="snap__item"><a href="{url(link)}" class="piece"><span class="tile snap__pic">{tile(img,"",pos,"min(78vw, 400px)")}</span><span class="piece__name">{name}</span><span class="piece__kind">{kind}</span></a></li>'
+    return f'<li class="snap__item"><a href="{url(link)}" class="piece"><span class="tile snap__pic">{tile(img,"",pos,"min(78vw, 400px)")}</span><h3 class="h3">{name}</h3><span class="piece__kind">{kind}</span></a></li>'
 # What I do: name, tile, line. The stat card is Homegrown's own Instagram data.
-STAT='''<div class="stat"><strong>23,932</strong><b>Instagram views in four weeks</b><span>968 interactions and 55 new follows<br>Homegrown Arts &amp; Media Collective<br>Nov 5 to Dec 2, 2026</span></div>'''
+STAT='''<div class="stat"><strong>23,932</strong><b>Instagram views in four weeks</b></div>'''
 SVC_W='min(380px, 100vw - 40px)'
 SERVICES=[("Brand and identity",tile("sparks-04","SPARKS visual system","0% 0%",SVC_W,1.61),-3,"Logo, colour, type and a guide your team can use."),
           ("Campaigns",tile("art-bottle-drive","Holiday Bottle Drive campaign art","6% 50%",SVC_W,1.61),3,"One brief. Then I make every piece."),
           ("Social, email and web",tile("art-nomad-bilingual","Nomad posts in English and French","50% 40%",SVC_W,1.61),-2,"Posts, newsletters, short videos and web pages."),
-          ("Ads and analytics",STAT,3,"Google, Meta and LinkedIn ads, with a monthly report.")]
-svc=''.join(f'''<li class="svc{" on" if i==0 else ""}"><h3><button type="button" class="svc__btn" aria-expanded="{"true" if i==0 else "false"}" aria-controls="svc-{i}">{n}</button></h3><div class="svc__body" id="svc-{i}"><div class="tile svc__tile" style="--r:{r}deg">{t}</div><p>{l}</p></div></li>''' for i,(n,t,r,l) in enumerate(SERVICES))
-ARROW=lambda d,label: f'<button type="button" class="btn round" data-snap="{d}" aria-label="{label}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="{"M15 4 7 12l8 8" if d<0 else "M9 4l8 8-8 8"}" fill="none" stroke="currentColor" stroke-width="3"></path></svg></button>'
+          ("Ads and analytics",STAT,3,"Google, Meta and LinkedIn ads, with a monthly report. The views are Homegrown’s, Nov 5 to Dec 2, 2026.")]
+svc=''.join(f'<li><div class="tile svc__tile">{t}</div><h3 class="h3">{n}</h3><p>{l}</p></li>' for n,t,r,l in SERVICES)
 def days(items, label=''):
     """Numbered timeline: (number, short name). label is read out before each number."""
     pre=f'<span class="days__d">{label} </span>' if label else ''
     return f'<ol class="days" style="--n:{len(items)}">'+''.join(f'<li><span class="days__n">{pre}{n}</span>{t}</li>' for n,t in items)+'</ol>'
-def offer(name, price, facts, href, cta, r, cls='', id='', tag=''):
+def offer(name, price, facts, href, cta, cls='', id='', tag=''):
     """Price card in the order marketplaces use: name, price, what you get, when, terms, button."""
-    return (f'<div class="card{" "+cls if cls else ""} tilt offer"{f' id="{id}"' if id else ""} style="--r:{r}deg">{f'<p class="offer__tag">{tag}</p>' if tag else ''}<h3 class="h3">{name}</h3><p class="offer__price">{price}</p>'
+    return (f'<div class="card{" "+cls if cls else ""} offer"{f' id="{id}"' if id else ""}>{f'<p class="offer__tag">{tag}</p>' if tag else ''}<h3 class="h3">{name}</h3><p class="offer__price">{re.sub(r"(About |From |/hour)", r"<small>\1</small>", price)}</p>'
             f'<ul class="offer__facts">{"".join(f"<li>{x}</li>" for x in facts)}</ul><a href="{href}" class="btn">{cta}</a></div>')
 def steps(items): return '<ol class="steps">'+''.join(f'<li><h3 class="h3">{h}</h3><p>{b}</p></li>' for h,b in items)+'</ol>'
 # The four worries small teams raise most (audit of 2026-12-24), each with a plain answer.
@@ -282,43 +280,40 @@ WORRIES=(("No time?","I plan it and make it. You approve it."),
          ("Not sure what works?",f'Start with an <a href="{PACKAGES}#audit">audit</a>, from $500.'),
          ("Hate being locked in?",f'Plans run <a href="{PACKAGES}#terms">month to month</a>.'))
 home=f'''{head()}{meta(SITE_NAME, HOME_DESC)}<script type="application/ld+json">{biz_ld}</script></head><body class="page-home"><div class="site">
-{nav(home=True)}
+{nav()}
 <main id="main">
 <section class="hero">
-<p class="hero__where"><strong>Red Deer, Alberta</strong><br><a href="mailto:hello@madebyamar.co">hello@madebyamar.co</a></p>
-<div class="hero__logo">{logo()}</div>
 <h1 class="h1">Brand design and marketing for Alberta nonprofits and small teams</h1>
-<p class="hero__what"><strong>Your marketing, done every month.</strong><br>I make it. You approve it.</p>
+<p class="lead">Your marketing, done every month. I make it. You approve it.</p>
 <div class="btns hero__btns"><a href="{BOOK}" class="btn">{BOOK_CTA}</a><a href="#pricing" class="btn btn--line">See prices, from $750</a></div>
 {fan(HERO)}
 </section>
-<section id="work" class="work" aria-labelledby="work-title">
-<div class="pad"><h2 id="work-title" class="h2">Work that had a job to do</h2><p class="lead">For Homegrown Arts &amp; Media Collective, where I’m the digital marketing coordinator</p></div>
-<div class="car">{car}</div>
-<div class="caps pad" aria-live="polite">{caps}</div>
-<div class="car__nav"><button type="button" class="btn round" data-step="-1" aria-label="Previous project"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3"></path></svg></button><button type="button" class="btn round" data-step="1" aria-label="Next project"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"></path></svg></button></div>
+<section id="work" class="sec bleed" aria-labelledby="work-title">
+<h2 id="work-title" class="h2">Work that had a job to do</h2><p class="lead">For Homegrown Arts &amp; Media Collective, where I’m the digital marketing coordinator</p>
+<ul class="snap snap--wide" tabindex="0" aria-labelledby="work-title">{''.join(case(*x) for x in SLIDES)}</ul>
+<div class="car__nav">{ARROW(-1,"Previous project")}{ARROW(1,"Next project")}</div>
 </section>
-<section class="sec"><div class="in in--mid">{quote(QUOTES[0])}</div></section>
-<section id="services" class="sec"><div class="in in--wide">
-<h2 class="kicker">What I do</h2><ul class="svcs">{svc}</ul>
+<section class="sec"><div class="in">{quote(QUOTES[0])}</div></section>
+<section id="services" class="sec"><div class="in">
+<h2 class="h2">What I do</h2><ul class="svcs">{svc}</ul>
 </div></section>
-<section id="process" class="sec"><div class="in in--wide">
+<section id="process" class="sec"><div class="in">
 <h2 class="h2">How I work</h2>{days((("1","We talk"),("2","You get a brief"),("3","I design"),("4","You get the files")))}
 </div></section>
-<section id="pricing" class="sec"><div class="in in--wide">
+<section id="pricing" class="sec"><div class="in">
 <h2 class="h2">Three ways to start</h2>
-<div class="offers">{offer("First Campaign","$750",("6 designed pieces","10 business days","1 round of changes"),CAMPAIGN,"See what you get",-1.6,tag="Start here")}{offer("Monthly marketing","From $750",("6 to 12 posts a month","A monthly report","Month to month"),PACKAGES,"Compare packages",0,"hi")}{offer("Project work","$750&#8211;$5,000",("Brand, launch or landing page","A date for each step","Fixed price in writing"),CONTACT,"Start a project",1.6)}</div>
+<div class="offers">{offer("First Campaign","$750",("6 designed pieces","10 business days","1 round of changes"),CAMPAIGN,"See what you get",tag="Start here")}{offer("Monthly marketing","From $750",("6 to 12 posts a month","A monthly report","Month to month"),PACKAGES,"Compare packages","hi")}{offer("Project work","$750&#8211;$5,000",("Brand, launch or landing page","A date for each step","Fixed price in writing"),CONTACT,"Start a project")}</div>
 <p class="note">Canadian dollars, before tax.</p>
 </div></section>
-<section class="sec"><div class="in in--wide">
+<section class="sec"><div class="in">
 <h2 class="h2">What usually gets in the way</h2>{steps(WORRIES)}
 </div></section>
 <section class="sec bleed"><h2 class="h2" id="pieces">Pieces and posters</h2>
-<ul class="snap" tabindex="0" aria-labelledby="pieces">{''.join(piece(*x) for x in PIECES)}</ul>
+<ul class="snap snap--small" tabindex="0" aria-labelledby="pieces">{''.join(piece(*x) for x in PIECES)}</ul>
 <div class="car__nav">{ARROW(-1,"Previous piece")}{ARROW(1,"Next piece")}</div></section>
-<section id="about" class="sec about"><div class="in in--text">
-<div class="tile tilt about__pic" style="--r:-4deg">{pic("about-portrait","Black and white profile portrait of Amar in a cap","220px","pic",pos="48% 30%")}</div>
-<h2 class="big">I’m Amar Elkaz, a brand designer and marketing strategist in Red Deer, Alberta.</h2>
+<section id="about" class="sec about"><div class="in">
+<div class="tile tilt about__pic" style="--r:-3deg">{pic("about-portrait","Black and white profile portrait of Amar in a cap","220px","pic",pos="48% 30%")}</div>
+<h2 class="h2">I’m Amar Elkaz, a brand designer and marketing strategist in Red Deer, Alberta.</h2>
 <p class="lead">I’ve worked for Homegrown Arts &amp; Media Collective and Family Services of Central Alberta.</p>
 </div></section>
 </main>
@@ -336,11 +331,11 @@ def opts(first,*o): return f'<option value="">{first}</option>'+''.join(f'<optio
 contact=f'''{head()}{meta('MadeByAmar | Contact', "Book a free 30-minute call with Amar Elkaz, brand designer and marketing strategist in Red Deer, Alberta, or send a message about your project.", CONTACT)}{ld(faq_ld(FAQ))}</head><body class="page-contact"><div class="site">
 {nav()}
 <main id="main">
-<section class="intro"><h1 class="h1 h1--narrow">Book a free <span class="nowrap">30-minute</span> call</h1>
+<section class="intro"><h1 class="h1">Book a free <span class="nowrap">30-minute</span> call</h1>
 <div class="duo">
-<div class="card hi duo__card" id="book"><h2 class="h3 h3--xl">Pick a time</h2><p>Calls run Monday to Friday.</p><p class="book__pkg" id="pkg-banner" hidden></p>
+<div class="card hi duo__card" id="book"><h2 class="h3">Pick a time</h2><p>Calls run Monday to Friday.</p><p class="book__pkg" id="pkg-banner" hidden></p>
 <div class="book__frame" data-booked="{url('booked.html')}" data-calendly="{CALENDLY}?hide_gdpr_banner=1&amp;hide_event_type_details=1"><p class="book__fallback">Loading the booking calendar. If it doesn&#8217;t appear, <a href="{CALENDLY}" target="_blank" rel="noopener">open it on Calendly</a>.</p></div><p>Calendar not showing? <a href="{CALENDLY}" target="_blank" rel="noopener">Open it on Calendly</a></p></div>
-<div class="card duo__card" id="message"><h2 class="h3 h3--xl">Or send a message</h2><p>I usually reply within two business days.</p>
+<div class="card duo__card" id="message"><h2 class="h3">Or send a message</h2><p>I usually reply within two business days.</p>
 <form class="form" id="contact-form" {form_attrs} novalidate>
 <input type="hidden" name="_subject" value="New project inquiry (madebyamar.co)">
 <div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" name="_gotcha" tabindex="-1" autocomplete="off"></div>
@@ -359,20 +354,20 @@ contact=f'''{head()}{meta('MadeByAmar | Contact', "Book a free 30-minute call wi
 <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
 </form></div>
 </div></section>
-<section class="sec"><div class="in in--mid"><h2 class="h2">What happens next</h2>{days((("1","Your goals"),("2","My questions"),("3","A fixed price")))}</div></section>
-<section id="faq" class="sec"><div class="in in--faq"><h2 class="h2">Before you ask</h2><div class="faq">{faq_html(FAQ,open_first=False)}</div></div></section>
+<section class="sec"><div class="in"><h2 class="h2">What happens next</h2>{days((("1","Your goals"),("2","My questions"),("3","A fixed price")))}</div></section>
+<section id="faq" class="sec"><div class="in"><h2 class="h2">Before you ask</h2><div class="faq">{faq_html(FAQ,open_first=False)}</div></div></section>
 </main>
 {foot(cta=False)}
 </div>{TAIL}'''
 (SITE / 'contact.html').write_text(contact)
 
 # ---------------------------------------------------------------- monthly packages (data/packages.json)
-def tier(t, r):
+def tier(t):
     page,rest=re.match(r'([\w-]+)(.*)',t['href']).groups()   # "contact?package=x" -> url('contact.html') + "?package=x"
     href=url(page+'.html')+rest.replace('&','&amp;')
     li=lambda xs: ''.join(f'<li>{esc(x)}</li>' for x in xs)
-    return f'''<article class="card tilt tier{" hi" if t.get("featured") else ""}" style="--r:{r}deg" aria-labelledby="tier-{t["key"]}"><h2 id="tier-{t["key"]}" class="h3">{esc(t["name"])}</h2><p class="tier__price"><strong>${t["price"]:,}</strong>a month</p><p class="tier__for">{esc(t["pitch"])}</p><ul>{li(t["highlights"])}</ul><details class="tier__all"><summary>Everything included{PLUS}</summary><ul>{li(t["includes"])}</ul></details><a href="{href}" class="btn" aria-label="Book a free call about {attr(t["name"])}">{t["cta"]}</a></article>'''
-tiers=''.join(tier(t,r) for t,r in zip(PK['tiers'],(-2,0,2)))
+    return f'''<article class="card tier{" hi" if t.get("featured") else ""}" aria-labelledby="tier-{t["key"]}"><h2 id="tier-{t["key"]}" class="h3">{esc(t["name"])}</h2><p class="tier__price"><strong>${t["price"]:,}</strong>a month</p><p class="tier__for">{esc(t["pitch"])}</p><ul>{li(t["highlights"])}</ul><details class="tier__all"><summary>Everything included{PLUS}</summary><ul>{li(t["includes"])}</ul></details><a href="{href}" class="btn" aria-label="Book a free call about {attr(t["name"])}">{t["cta"]}</a></article>'''
+tiers=''.join(map(tier,PK['tiers']))
 rows=''.join(f'<tr><th scope="row">{k}</th>'+''.join(f'<td>{dict(t["facts"])[k]}</td>' for t in PK['tiers'])+'</tr>' for k,_ in PK['tiers'][0]['facts'])
 addons=''.join(f'<li>{esc(a)} <strong>{b}</strong></li>' for a,b in PK['addons'])
 provider={**BIZ_REF,"founder":PERSON_REF}
@@ -394,20 +389,20 @@ TERMS=(("You own everything","Accounts, ad data and files."),
 # Sample monthly report. The café and every number are invented and labelled so on the page;
 # keep that label, and keep the totals consistent if you change a figure.
 REPORT_STATS=(("4,180","people reached","up from 3,730"),("96","website clicks","up from 79"),("14","messages and calls","up from 9"))
-REPORT=f'''<div class="card report"><p class="report__tag">Sample report. The café and its numbers are invented.</p><h3 class="h3 h3--lg">Corner Café, October</h3><dl class="report__stats">{"".join(f"<div><dt>{l}</dt><dd class='n'>{n}</dd><dd>{c}</dd></div>" for n,l,c in REPORT_STATS)}</dl><details class="report__more"><summary>Read the rest{PLUS}</summary><div class="report__cols"><div><h4>What I did</h4><ul><li>Planned the month and published six posts</li><li>Updated the menu link on Instagram and Facebook</li></ul></div><div><h4>What worked, and what didn’t</h4><ul><li>The weekend hours post brought 31 of the 96 clicks</li><li>Two product photos got likes but no clicks</li></ul></div><div><h4>What comes next</h4><ul><li>Post about hours and the menu every week</li><li>Replace product photos with short clips</li></ul></div></div></details></div>'''
+REPORT=f'''<div class="card report"><p class="report__tag">Sample report. The café and its numbers are invented.</p><h3 class="h3">Corner Café, October</h3><dl class="report__stats">{"".join(f"<div><dt>{l}</dt><dd class='n'>{n}</dd><dd>{c}</dd></div>" for n,l,c in REPORT_STATS)}</dl><details class="report__more"><summary>Read the rest{PLUS}</summary><div class="report__cols"><div><h4>What I did</h4><ul><li>Planned the month and published six posts</li><li>Updated the menu link on Instagram and Facebook</li></ul></div><div><h4>What worked, and what didn’t</h4><ul><li>The weekend hours post brought 31 of the 96 clicks</li><li>Two product photos got likes but no clicks</li></ul></div><div><h4>What comes next</h4><ul><li>Post about hours and the menu every week</li><li>Replace product photos with short clips</li></ul></div></div></details></div>'''
 NP_HREF=url('contact.html')+'?package=nonprofit#message'
 packages=f'''{head()}{meta('MadeByAmar | Marketing packages in Alberta', PK_DESC, PACKAGES)}{ld(pk_service_ld)}{ld(faq_ld(PK['faq']))}{ld(pk_crumbs)}</head><body class="page-packages"><div class="site">
 {nav()}
 <main id="main">
 <section class="intro"><h1 class="h1">One fixed price a month</h1><p class="lead">I plan it, make it and report on it. You approve it.</p>
 <div class="tiers" id="packages">{tiers}</div>
-<p class="note note--wide">Month to month. Cancel with 30 days’ notice. Canadian dollars, before tax. Ad spend is separate.</p></section>
-<section class="sec"><div class="in in--wide"><h2 class="h2">Other ways to start</h2>
-<div class="offers">{offer("First Campaign","$750",("6 designed pieces","10 business days","1 round of changes"),CAMPAIGN,"See what you get",-1.6,id="pilot",tag="Start here")}{offer("Nonprofits and arts","About $75/hour",("Hours you can fund","10 hours is about $750","A monthly retainer"),NP_HREF,"Ask for a proposal",0,"hi","nonprofits")}{offer("Marketing audit","From $500",("Channels, brand and numbers","What to keep, fix and stop","Yours to use without me"),BOOK,"Book a call",1.6,id="audit")}</div></div></section>
-<section class="sec" id="terms"><div class="in in--wide"><h2 class="h2">Easy to start, easy to leave</h2>{steps(TERMS)}</div></section>
-<section class="sec" id="report"><div class="in in--mid"><h2 class="h2">See what your money did</h2><p class="lead">A five-minute report, every month</p>{REPORT}</div></section>
-<section class="sec"><div class="in in--mid">{quote(QUOTES[1])}</div></section>
-<section id="faq" class="sec"><div class="in in--faq"><h2 class="h2">The details</h2><div class="faq">
+<p class="note">Month to month. Cancel with 30 days’ notice. Canadian dollars, before tax. Ad spend is separate.</p></section>
+<section class="sec"><div class="in"><h2 class="h2">Other ways to start</h2>
+<div class="offers">{offer("First Campaign","$750",("6 designed pieces","10 business days","1 round of changes"),CAMPAIGN,"See what you get",id="pilot",tag="Start here")}{offer("Nonprofits and arts","About $75/hour",("Hours you can fund","10 hours is about $750","A monthly retainer"),NP_HREF,"Ask for a proposal","hi","nonprofits")}{offer("Marketing audit","From $500",("Channels, brand and numbers","What to keep, fix and stop","Yours to use without me"),BOOK,"Book a call",id="audit")}</div></div></section>
+<section class="sec" id="terms"><div class="in"><h2 class="h2">Easy to start, easy to leave</h2>{steps(TERMS)}</div></section>
+<section class="sec" id="report"><div class="in"><h2 class="h2">See what your money did</h2><p class="lead">A five-minute report, every month</p>{REPORT}</div></section>
+<section class="sec"><div class="in">{quote(QUOTES[1])}</div></section>
+<section id="faq" class="sec"><div class="in"><h2 class="h2">The details</h2><div class="faq">
 <details class="card faq__item" id="compare"><summary>Compare packages side by side{PLUS}</summary><div class="tablewrap" tabindex="0" role="region" aria-label="Packages side by side"><table><thead><tr><th scope="col">What you get</th>{''.join(f'<th scope="col">{t["short"]}</th>' for t in PK['tiers'])}</tr></thead><tbody>{rows}</tbody></table></div></details>
 <details class="card faq__item" id="addons"><summary>Add-on prices{PLUS}</summary><ul class="addons">{addons}</ul></details>
 {faq_html(PK['faq'],open_first=False)}</div></div></section>
@@ -450,8 +445,8 @@ campaign=f'''{head()}{meta('MadeByAmar | First Campaign, $750', FC_DESC, CAMPAIG
 <ul class="snap" tabindex="0" aria-labelledby="get-title">{''.join(f'<li class="snap__item"><div class="tile snap__pic">{v}</div><h3 class="h3">{t}</h3></li>' for t,v in FC_GET)}</ul>
 <div class="car__nav">{ARROW(-1,"Previous")}{ARROW(1,"Next")}</div></section>
 <section class="sec" id="timeline"><div class="in"><h2 class="h2">10 business days</h2>{days(FC_DAYS,"Day")}</div></section>
-<section class="sec"><div class="in in--mid"><div class="card hi np"><h2 class="h2">Like the brief, or get your deposit back</h2><p class="lead">Your $375 is refundable until you approve it.</p></div>{quote(QUOTES[0],full=False)}</div></section>
-<section class="sec" id="faq"><div class="in in--faq"><h2 class="h2">Before you ask</h2><div class="faq">{faq_html(FC_FAQ,open_first=False)}</div></div></section>
+<section class="sec"><div class="in"><div class="card hi np"><h2 class="h2">Like the brief, or get your deposit back</h2><p class="lead">Your $375 is refundable until you approve it.</p></div>{quote(QUOTES[0],full=False)}</div></section>
+<section class="sec" id="faq"><div class="in"><h2 class="h2">Before you ask</h2><div class="faq">{faq_html(FC_FAQ,open_first=False)}</div></div></section>
 </main>
 {foot().replace(f'href="{BOOK}" class="btn foot__btn"',f'href="{PILOT}" class="btn foot__btn"')}
 </div>{TAIL}'''

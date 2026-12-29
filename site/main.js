@@ -25,42 +25,9 @@
   mark();
 })();
 
-// Project carousel on home: arrows, side tiles and swipes. Positions live in data-pos (styles.css).
-(function(){
-  var car = document.querySelector('.car');
-  if (!car) return;
-  var tiles = [].slice.call(car.querySelectorAll('.tile')), caps = document.querySelectorAll('.cap');
-  var n = tiles.length, at = 0;
-  function show(i){
-    at = (i + n) % n;
-    tiles.forEach(function(t, k){ t.setAttribute('data-pos', (k - at + n + 1) % n - 1); });
-    caps.forEach(function(c, k){ c.classList.toggle('on', k === at); });
-  }
-  var x0 = null, swiped = false;
-  tiles.forEach(function(t, k){
-    t.addEventListener('click', function(){
-      if (swiped){ swiped = false; return; }
-      if (k !== at){ show(k); return; }
-      var a = caps[k].querySelector('a'); if (a) a.click();   // the front tile opens its case study
-    });
-  });
-  document.querySelectorAll('[data-step]').forEach(function(b){
-    b.addEventListener('click', function(){ show(at + Number(b.getAttribute('data-step'))); });
-  });
-  car.addEventListener('touchstart', function(ev){ x0 = ev.touches[0].clientX; swiped = false; }, {passive: true});
-  car.addEventListener('touchend', function(ev){
-    if (x0 === null) return;
-    var dx = ev.changedTouches[0].clientX - x0; x0 = null;
-    if (Math.abs(dx) > 40){ swiped = true; show(at + (dx < 0 ? 1 : -1)); setTimeout(function(){ swiped = false; }, 400); }
-  });
-  show(0);
-})();
-
 // Swipe carousel (.snap): the browser does the swiping, this adds the arrows.
-(function(){
-  var row = document.querySelector('.snap');
-  if (!row) return;
-  var btns = document.querySelectorAll('[data-snap]');
+document.querySelectorAll('.snap').forEach(function(row){
+  var btns = row.parentNode.querySelectorAll('[data-snap]');
   function mark(){
     btns.forEach(function(b){
       b.disabled = Number(b.getAttribute('data-snap')) < 0 ? row.scrollLeft < 4 : row.scrollLeft > row.scrollWidth - row.clientWidth - 4;
@@ -76,20 +43,7 @@
   row.addEventListener('scroll', mark, {passive: true});
   window.addEventListener('resize', mark);
   mark();
-})();
-
-// "What I do": one service open at a time.
-(function(){
-  var items = document.querySelectorAll('.svc');
-  items.forEach(function(it){
-    it.querySelector('.svc__btn').addEventListener('click', function(){
-      items.forEach(function(o){
-        o.classList.toggle('on', o === it);
-        o.querySelector('.svc__btn').setAttribute('aria-expanded', o === it ? 'true' : 'false');
-      });
-    });
-  });
-})();
+});
 
 // The FAQ moved from home to /contact, so old /#faq links go there.
 if (location.hash === '#faq' && document.body.classList.contains('page-home')){

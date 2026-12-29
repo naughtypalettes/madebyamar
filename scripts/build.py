@@ -272,7 +272,7 @@ svc=''.join(f'<li><div class="tile svc__tile">{t}</div><h3 class="h3">{n}</h3><p
 def days(items, label=''):
     """Numbered timeline: (number, short name). label is read out before each number."""
     pre=f'<span class="days__d">{label} </span>' if label else ''
-    return f'<ol class="days" style="--n:{len(items)}">'+''.join(f'<li><span class="days__n">{pre}{n}</span>{t}</li>' for n,t in items)+'</ol>'
+    return f'<ol class="days" style="--n:{len(items)}">'+''.join(f'<li style="--i:{i}"><span class="days__n">{pre}{n}</span><span class="days__t">{t}</span></li>' for i,(n,t) in enumerate(items))+'</ol>'
 def offer(name, price, facts, href, cta, cls='', id='', tag=''):
     """Price card in the order marketplaces use: name, price, what you get, when, terms, button."""
     return (f'<div class="card{" "+cls if cls else ""} offer"{f' id="{id}"' if id else ""}>{f'<p class="offer__tag">{tag}</p>' if tag else ''}<h3 class="h3">{name}</h3><p class="offer__price">{re.sub(r"(About |From |/hour)", r"<small>\1</small>", price)}</p>'

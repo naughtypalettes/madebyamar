@@ -69,7 +69,8 @@ Conventions:
 
 ## Motion
 
-- All motion is in `styles.css` and off under `prefers-reduced-motion`: the hero fan deals out on load, tiles straighten on hover, pages cross-fade with `@view-transition`.
+- All motion is in `styles.css` and off under `prefers-reduced-motion`: the hero rises and its fan deals out on load, tiles straighten on hover, pages cross-fade with `@view-transition`.
+- On scroll (Amar, 2026-12-29: use animation through the page): `main.js` makes headings, cards and pictures rise in (`.rv`), counts up big numbers, and plays the `days()` timelines (`.wait` then `.run`: the line flows to each step and its circle fills; about 2 to 4 seconds, never looping, replays when it scrolls back into view). Only things below the screen are hidden first, and fast scrolling skips the effect, so the page is never blank; without JS everything is visible.
 - `html.js` is set by the inline head script. Without JS the carousels still swipe and the arrows and menu are hidden. Keep it that way.
 
 ## Contact form

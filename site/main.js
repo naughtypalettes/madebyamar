@@ -175,3 +175,76 @@ if (location.hash === '#faq' && document.body.classList.contains('page-home')){
     io.observe(box);
   } else load();
 })();
+
+// Motion on scroll (styles.css, "Motion"). Only things below the screen are hidden first, so nothing flashes.
+(function(){
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var fold = innerHeight;
+  function below(el){ return el.getBoundingClientRect().top > fold; }
+
+  // Scrolling fast (over 0.6 px per ms) skips the effect, so the page is never blank while someone skims.
+  var y = scrollY, t = performance.now(), fast = false;
+  addEventListener('scroll', function(){
+    var now = performance.now();
+    if (now - t < 16) return;
+    fast = Math.abs(scrollY - y) / (now - t) > .6 && now - t < 200;
+    y = scrollY; t = now;
+  }, {passive: true});
+
+  // Cards and pictures rise in, one after the other within a group. Headings and text never wait.
+  var show = new IntersectionObserver(function(list){
+    list.forEach(function(e){
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      show.unobserve(el);
+      if (fast) el.classList.remove('rv');
+      else { el.classList.add('rv--in'); setTimeout(function(){ el.classList.remove('rv', 'rv--in'); }, 1500); }
+    });
+  }, {rootMargin: '0px 0px 4% 0px'});
+  document.querySelectorAll('.svc__tile, .snap__pic, .feat .tile, .about__pic, .offer, .tier, .report, .np, .upnext .fan').forEach(function(el){
+    var box = el.getBoundingClientRect();
+    if (box.top <= fold || box.left > innerWidth) return;   // on screen already, or off to the side in a carousel
+    var item = el.closest('li, .feat') || el;
+    el.style.setProperty('--rv', Math.min(Array.prototype.indexOf.call(item.parentNode.children, item), 3) * .08 + 's');
+    el.classList.add('rv');
+    show.observe(el);
+  });
+
+  // Timelines play once, when they are fully in view.
+  var flow = new IntersectionObserver(function(list){
+    list.forEach(function(e){
+      if (e.intersectionRatio < .9) return;
+      flow.unobserve(e.target);
+      e.target.classList.remove('wait'); e.target.classList.add('run');
+    });
+  }, {threshold: .9});
+  document.querySelectorAll('.days').forEach(function(el){ el.classList.add('wait'); flow.observe(el); });
+
+  // The About line lights up word by word as it scrolls up the screen (styles.css, .say).
+  document.querySelectorAll('.say').forEach(function(el){
+    var words = el.textContent.split(' ');
+    el.textContent = '';
+    words.forEach(function(w, i){
+      var s = document.createElement('span');
+      s.textContent = w; s.style.setProperty('--w', i / words.length);
+      el.append(i ? ' ' : '', s);
+    });
+  });
+
+  // Big numbers count up once.
+  var count = new IntersectionObserver(function(list){
+    list.forEach(function(e){
+      if (!e.isIntersecting) return;
+      count.unobserve(e.target);
+      var el = e.target, text = el.textContent, end = Number(text.replace(/,/g, '')), t0 = performance.now();
+      (function step(now){
+        var k = Math.min(1, Math.max(0, now - t0) / 1200);
+        el.textContent = k < 1 ? Math.round(end * (1 - Math.pow(1 - k, 3))).toLocaleString('en-CA') : text;
+        if (k < 1) requestAnimationFrame(step);
+      })(t0);
+    });
+  }, {threshold: .6});
+  document.querySelectorAll('.stat strong, .report__stats .n').forEach(function(el){
+    if (/^[\d,]+$/.test(el.textContent) && below(el)) count.observe(el);
+  });
+})();

@@ -102,13 +102,17 @@ def nav():
     return (f'{SPRITE}<a class="skip" href="#main">Skip to content</a><header class="top">{brand}<nav class="top__nav" aria-label="Main">'
             f'<a href="./#work" class="top__link wide">Work</a><a href="{PACKAGES}" class="top__link wide">Packages</a>'
             f'<a href="{BOOK}" class="btn btn--sm"><span>Book a <span class="wide">free </span>call</span></a>{MENU}</nav></header>')
-FLINKS=(('./#work','Work'),(PACKAGES,'Packages'),(CAMPAIGN,'First Campaign'),('./#about','About'),(CONTACT+'#faq','FAQ'),('https://madebyamarco.myshopify.com/','Shop prints'),(url('privacy.html'),'Privacy'))
-SOCIAL=(('mailto:hello@madebyamar.co','hello@madebyamar.co'),('https://instagram.com/madebyamar.co','Instagram'),(LINKEDIN,'LinkedIn'),('https://x.com/madebyamar','X'))
-def linkrow(ls): return '<ul class="foot__links">'+''.join(f'<li><a href="{h}"{" rel=noopener" if h.startswith("http") else ""}>{t}</a></li>' for h,t in ls)+'</ul>'
+# Footer: links in four named groups. The email, Instagram, LinkedIn and X addresses live here.
+FOOT=(('Explore',(('./#work','Work'),('./#about','About'),('https://madebyamarco.myshopify.com/','Shop prints'))),
+      ('Services',((PACKAGES,'Packages'),(CAMPAIGN,'First Campaign'),(CONTACT+'#faq','FAQ'))),
+      ('Contact',(('mailto:hello@madebyamar.co','hello@madebyamar.co'),(BOOK,'Book a free call'))),
+      ('Follow',(('https://instagram.com/madebyamar.co','Instagram'),(LINKEDIN,'LinkedIn'),('https://x.com/madebyamar','X'))))
+def linkgroup(name, ls): return f'<div><p class="foot__name">{name}</p><ul>'+''.join(f'<li><a href="{h}"{" rel=noopener" if h.startswith("http") else ""}>{t}</a></li>' for h,t in ls)+'</ul></div>'
 def foot(cta=True):
-    ask=(f'<h2 class="h2">Tell me what you<br>are working on.</h2><a href="{BOOK}" class="btn foot__btn">{BOOK_CTA}</a>' if cta else '')
-    return (f'<footer class="foot">{ask}<div class="foot__logo">{logo("MadeByAmar logo")}</div>{linkrow(SOCIAL)}{linkrow(FLINKS)}'
-            f'<p class="foot__small">Red Deer, Alberta. &copy; {YEAR} Amar Elkaz</p></footer>')
+    ask=(f'<div class="foot__ask"><h2 class="h2">Tell me what you are working on.</h2><a href="{BOOK}" class="btn foot__btn">{BOOK_CTA}</a></div>' if cta else '')
+    return (f'<footer class="foot">{ask}<div class="foot__main"><div class="foot__logo">{logo("MadeByAmar logo")}</div>'
+            f'<nav class="foot__links" aria-label="Footer">{"".join(linkgroup(*g) for g in FOOT)}</nav></div>'
+            f'<p class="foot__small"><span>&copy; {YEAR} Amar Elkaz. Red Deer, Alberta</span><a href="{url("privacy.html")}">Privacy</a></p></footer>')
 TAIL=f'<script src="main.js?v={JS_V}" defer></script></body></html>\n'
 # <title>, description and social (Open Graph / Twitter) tags for one page.
 # Home is the full site name; every other page is "Page | Amar Elkaz".
@@ -190,7 +194,7 @@ for p in P:
         s=p['summary']
         facts=fact('Made for',p['client'])+fact('My role',s['role'].rstrip('.'))+fact('Year',p['year'])
         feats=''.join(f'''<div class="feat"><div class="feat__img">{tile(f["img"],attr(f["alt"]),f["pos"],"min(540px, 100vw - 40px)")}</div><h2 class="h3">{esc(f["title"])}</h2><p>{esc(f["text"])}</p></div>''' for f in p['features'])
-        middle=(f'<div class="cover">{tile(p["art"],attr(p["art_alt"]),p["art_pos"],"min(1100px, 100vw - 40px)",1.6,lazy=False,prio=True)}</div>'
+        middle=(f'<div class="cover" style="view-transition-name:work-{p["file"][:-5]}">{tile(p["art"],attr(p["art_alt"]),p["art_pos"],"min(1100px, 100vw - 40px)",1.6,lazy=False,prio=True)}</div>'
                 f'<dl class="brief"><div><dt>The brief</dt><dd>{esc(s["problem"])}</dd></div><div><dt>What I delivered</dt><dd>{esc(s["deliverables"])}</dd></div><div><dt>Where it stands</dt><dd>{esc(s["status"])}</dd></div></dl>'
                 f'<div class="feats">{feats}</div>'
                 f'<details class="boards"><summary class="btn">See every board ({len(boards)})</summary><div class="boards__list">{"".join(boards)}</div></details>')
@@ -247,7 +251,7 @@ SLIDES=[("art-nomad","0% 40%","The Nomad Social Work Project","A launch campaign
         ("art-bottle-drive","6% 50%","Holiday Bottle Drive","A campaign and booking app, designed in one week.","bottle-drive.html")]
 ARROW=lambda d,label: f'<button type="button" class="btn round" data-snap="{d}" aria-label="{label}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="{"M15 4 7 12l8 8" if d<0 else "M9 4l8 8-8 8"}" fill="none" stroke="currentColor" stroke-width="3"></path></svg></button>'
 def case(img,pos,t,l,f):
-    return (f'<li class="snap__item"><a href="{url(f)}" class="piece"><span class="tile snap__pic">{tile(img,"",pos,"min(78vw, 520px)",1.25)}</span>'
+    return (f'<li class="snap__item"><a href="{url(f)}" class="piece"><span class="tile snap__pic" style="view-transition-name:work-{f[:-5]}">{tile(img,"",pos,"min(78vw, 520px)",1.25)}</span>'
             f'<h3 class="h3">{t}</h3><span class="piece__kind">{l}</span></a></li>')
 # Pieces and posters, a swipe carousel: image, position, name, kind, link.
 PIECES=[("art-repetition","50% 15%","Marketing is about repetition","Poster","experimental.html"),
@@ -268,7 +272,7 @@ svc=''.join(f'<li><div class="tile svc__tile">{t}</div><h3 class="h3">{n}</h3><p
 def days(items, label=''):
     """Numbered timeline: (number, short name). label is read out before each number."""
     pre=f'<span class="days__d">{label} </span>' if label else ''
-    return f'<ol class="days" style="--n:{len(items)}">'+''.join(f'<li><span class="days__n">{pre}{n}</span>{t}</li>' for n,t in items)+'</ol>'
+    return f'<ol class="days" style="--n:{len(items)}">'+''.join(f'<li style="--i:{i}"><span class="days__n">{pre}{n}</span><span class="days__t">{t}</span></li>' for i,(n,t) in enumerate(items))+'</ol>'
 def offer(name, price, facts, href, cta, cls='', id='', tag=''):
     """Price card in the order marketplaces use: name, price, what you get, when, terms, button."""
     return (f'<div class="card{" "+cls if cls else ""} offer"{f' id="{id}"' if id else ""}>{f'<p class="offer__tag">{tag}</p>' if tag else ''}<h3 class="h3">{name}</h3><p class="offer__price">{re.sub(r"(About |From |/hour)", r"<small>\1</small>", price)}</p>'
@@ -313,7 +317,7 @@ home=f'''{head()}{meta(SITE_NAME, HOME_DESC)}<script type="application/ld+json">
 <div class="car__nav">{ARROW(-1,"Previous piece")}{ARROW(1,"Next piece")}</div></section>
 <section id="about" class="sec about"><div class="in">
 <div class="tile tilt about__pic" style="--r:-3deg">{pic("about-portrait","Black and white profile portrait of Amar in a cap","220px","pic",pos="48% 30%")}</div>
-<h2 class="h2">I’m Amar Elkaz, a brand designer and marketing strategist in Red Deer, Alberta.</h2>
+<h2 class="h2 say">I’m Amar Elkaz, a brand designer and marketing strategist in Red Deer, Alberta.</h2>
 <p class="lead">I’ve worked for Homegrown Arts &amp; Media Collective and Family Services of Central Alberta.</p>
 </div></section>
 </main>

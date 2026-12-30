@@ -74,7 +74,7 @@ summary::-webkit-details-marker{display:none}
   --t2:clamp(34px,4cqw,52px);    /* section heading */
   --t3:clamp(23px,2cqw,27px);    /* card and item heading, client quote */
   --num:clamp(40px,3.6cqw,46px);   /* prices and report numbers */
-  --lead:clamp(20px,1.7cqw,22px);--body:19px;--small:17px;
+  --lead:clamp(20px,1.7cqw,22px);--body:19px;--small:17px;--tiny:16px; /* tiny: footer only */
   /* Every page has one left edge: 1120px of content, or the gutter on small screens. */
   --edge:max(clamp(20px,4.5cqw,64px),calc(50cqw - 560px))
 }
@@ -251,11 +251,14 @@ details[open]>summary>.plus{transform:rotate(45deg)}
 .fc__cal i{aspect-ratio:1;border-radius:26%;background:color-mix(in srgb,currentColor 12%,transparent)}
 .fc__cal .on{background:var(--cb)}
 .days{--c:clamp(48px,5.6cqw,68px);position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin-top:clamp(28px,3cqw,44px);font-weight:700;line-height:1.25}
-.days::before{content:"";position:absolute;left:0;right:calc(100%/var(--n) - var(--c));top:calc(var(--c)/2 - 2px);height:4px;background:var(--ink)}
+/* The line runs from the first circle's centre to the last one's. */
+.days{--run:calc(100% - 100%/var(--n))}
+.days::before{content:"";position:absolute;left:calc(var(--c)/2);width:var(--run);top:calc(var(--c)/2 - 2px);height:4px;background:var(--ink)}
 .days__n{position:relative;display:flex;align-items:center;justify-content:center;width:var(--c);height:var(--c);margin-bottom:14px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;font-size:var(--t3)}
 .days li{padding-right:8px}
 .days li:last-child .days__n{background:var(--hibtn);color:var(--hibtnfg)}
 html[data-theme=volt] .days li:last-child .days__n{background:var(--card);color:var(--cardfg)}
+.days__t{display:block}
 .days__d{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* ---------- Contact ---------- */
@@ -324,16 +327,23 @@ html[data-theme=volt] .days li:last-child .days__n{background:var(--card);color:
 .ask__links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 
 /* ---------- Footer ---------- */
-.foot{margin-top:clamp(64px,6.2cqw,89px);background:var(--foot);color:var(--footfg);padding:clamp(64px,6.2cqw,89px) var(--edge) clamp(44px,4.5cqw,64px)}
-.site .foot__btn{margin:32px 0 clamp(56px,6cqw,88px);background:var(--fbtn);color:var(--fbtnfg)}
-.foot__logo{margin-bottom:clamp(44px,5cqw,72px)}
-.foot__links{display:flex;flex-wrap:wrap;gap:4px 32px}
-.foot__links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px}
-.foot__small{margin-top:8px;font-size:var(--small)}
+.foot{margin-top:clamp(64px,6.2cqw,89px);background:var(--foot);color:var(--footfg);padding:clamp(36px,3.6cqw,52px) var(--edge) 20px;font-size:var(--tiny);line-height:1.4}
+.foot__ask{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding-bottom:clamp(32px,3.2cqw,44px);margin-bottom:clamp(32px,3.2cqw,44px);border-bottom:1px solid color-mix(in srgb,currentColor 28%,transparent)}
+.site .foot__btn{background:var(--fbtn);color:var(--fbtnfg)}
+.foot__main{display:flex;justify-content:space-between;gap:32px clamp(40px,8cqw,120px)}
+.foot__logo{flex:none;width:clamp(120px,14cqw,168px)}
+.foot__links{flex:1;max-width:760px;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:28px 24px}
+.foot__name{margin-bottom:4px;font-weight:700}
+.foot a{display:inline-flex;align-items:center;min-height:34px;text-decoration:none}
+.foot a:not(.btn):hover{text-decoration:underline}
+.foot__small{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;margin-top:clamp(28px,2.8cqw,40px);padding-top:12px;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}
 
 /* ---------- Narrow ---------- */
 @container site (max-width:860px){
   .wide{display:none!important}
+  .foot__logo{display:none} /* the header bar already shows it */
+  .foot__links{grid-template-columns:auto auto;justify-content:start;gap:20px clamp(8px,calc(60cqw - 184px),96px)}
+  .foot a:not(.btn){min-height:36px}
   .menu__pal{display:none}.menu__bars{display:block}
   .menu__panel{right:0;width:min(320px,calc(100cqw - 32px));padding:20px;border-radius:28px;background:var(--card);color:var(--cardfg);box-shadow:0 26px 44px -10px var(--shade),0 0 0 1px var(--ring)}
   .menu__links{display:block;margin-bottom:16px}
@@ -359,10 +369,54 @@ html[data-theme=volt] .days li:last-child .days__n{background:var(--card);color:
 @container site (max-width:560px){.posters{grid-template-columns:1fr}}
 
 /* ---------- Motion: only when the visitor hasn't asked for less ---------- */
+/* ---------- Motion ----------
+   main.js adds .rv to cards and pictures below the screen and .rv--in when they scroll into view; .days gets
+   .wait before its turn and .run while it plays. Without JS, or with reduced motion, all is just shown. */
 @media (prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
-  html{scroll-behavior:smooth}
+  /* A project picture on home grows into the cover of its case study (matching names in build.py). */
+  .top{view-transition-name:top}
+  ::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+  ::view-transition-old(*),::view-transition-new(*){height:100%;object-fit:cover}
+  .hero :is(.h1,.lead,.btns),.intro>:is(.h1,.lead){animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards}
+  .hero .lead,.intro>.lead{animation-delay:.1s}
+  .hero .btns{animation-delay:.2s}
   .hero .fan .tile{animation:deal .7s cubic-bezier(.2,1.2,.4,1) backwards;animation-delay:var(--d)}
+  /* Tied to the scroll position where the browser can do it: the fan drifts at two speeds, and the About line lights up. */
+  @supports (animation-timeline:scroll()){
+    .hero .fan .tile{animation:deal .7s cubic-bezier(.2,1.2,.4,1) var(--d) backwards,drift linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 700px;--drift:22px}
+    .hero .fan .tile:nth-child(even){--drift:-28px}
+    .say{view-timeline:--say}
+    .say span{animation:lit linear both;animation-timeline:--say;animation-range:cover calc(12% + var(--w)*30%) cover calc(20% + var(--w)*30%)}
+  }
+  .rv:not(.rv--in){opacity:0}
+  .rv--in{animation:rise .5s cubic-bezier(.2,.8,.2,1) var(--rv,0s) both}
+  .rv--in>.pic{animation:zoom 1s cubic-bezier(.2,.8,.2,1) var(--rv,0s) both}
+  .offer,.tier{transition:translate .3s}
+  .offer:hover,.tier:hover{translate:0 -8px}
+  .svc__tile .pic{transition:scale .6s}
+  .svcs li:hover .pic{scale:1.06}
+  /* Timeline: the line flows from step to step, and each circle fills as the line reaches it. */
+  .days{--pace:.85s}
+  .days.wait,.days.run{background:linear-gradient(var(--track),var(--track)) no-repeat calc(var(--c)/2) calc(var(--c)/2 - 2px)/var(--run) 4px;--track:color-mix(in srgb,var(--ink) 25%,transparent)}
+  .days.wait::before{width:0}
+  .days.wait .days__n{background:var(--bg)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 3px var(--track)}
+  .days.wait .days__t{opacity:.35}
+  .days.run::before{animation:flow calc(var(--pace)*(var(--n) - 1)) linear backwards}
+  .days.run::after{content:"";position:absolute;left:calc(var(--c)/2 + var(--run) - 9px);top:calc(var(--c)/2 - 9px);width:18px;height:18px;border-radius:50%;background:var(--ink);opacity:0;animation:travel calc(var(--pace)*(var(--n) - 1)) linear}
+  .days.run .days__n{z-index:1;animation:fill .55s calc(var(--pace)*var(--i)) ease-out backwards}
+  .days.run .days__n::after{content:"";position:absolute;inset:0;border-radius:50%;opacity:0;box-shadow:0 0 0 3px var(--ink);animation:ripple .9s calc(var(--pace)*var(--i)) ease-out}
+  .days.run .days__t{animation:label .5s calc(var(--pace)*var(--i)) ease-out backwards}
 }
+@keyframes rise{from{opacity:0;translate:0 28px}}
 @keyframes deal{from{transform:translateX(var(--x)) rotate(0)}}
+@keyframes zoom{from{scale:1.18}}
+@keyframes drift{to{translate:0 var(--drift)}}
+@keyframes lit{from{opacity:.22}}
+@keyframes flow{from{width:0}}
+@keyframes travel{from{left:calc(var(--c)/2 - 9px);opacity:1}to{opacity:1}}
+@keyframes fill{0%{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 3px var(--track);scale:1}45%{scale:1.2}100%{scale:1}}
+@keyframes ripple{from{opacity:.8;scale:1}to{opacity:0;scale:1.7}}
+@keyframes label{from{opacity:.35;translate:0 6px}}
+@media print{.rv,.say span{opacity:1!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

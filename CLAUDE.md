@@ -57,9 +57,9 @@ Rebuilt 2026-12-22 from Amar's website mockup (https://claude.ai/artifact/3uPQnW
 
 - **Colours live in one block**, `:root` at the top of `styles.css`: Violet `#5700ff`, Volt `#c2ff10`, Void `#060708`, Bone `#f2ece0`, white, and the softer dark-mode values (`--night*`). Change them there and every page, theme and swatch follows. Nothing else in the CSS should hardcode a brand colour (the white Calendly frame and shadows are the exceptions).
 - **Themes**: `html[data-theme]` is `bone` (default), `violet` (default on case studies), `volt` or `void` (dark). Each only maps roles (`--bg`, `--ink`, `--txt`, `--btn`, `--card`, `--hi`, `--foot`, `--sheet`...) to colours. The visitor's pick is saved in `localStorage['mba-theme']` and applied before first paint by an inline script. Volt is never text on a light ground.
-- **Type**: Outfit. One scale, set as variables on `.site` in `styles.css` (Amar, 2026-12-29): `--t1` page title (once per page), `--t2` section heading, `--t3` card and item heading and client quotes, `--num` prices and report numbers, then `--lead`, `--body` (19px) and `--small` (17px). Don't add other sizes. h1/h2 800, h3 700, buttons 600, body 400; nothing below 16px. Headings are sentence case with tight tracking.
+- **Type**: Outfit. One scale, set as variables on `.site` in `styles.css` (Amar, 2026-12-29): `--t1` page title (once per page), `--t2` section heading, `--t3` card and item heading and client quotes, `--num` prices and report numbers, then `--lead`, `--body` (19px) and `--small` (17px). `--tiny` (16px) is for the footer only. Don't add other sizes. h1/h2 800, h3 700, buttons 600, body 400; nothing below 16px. Headings are sentence case with tight tracking.
 - **Layout**: airy, and everything is left aligned on one edge, `--edge` (Amar, 2026-12-29: text was "all over the page"). Don't centre text. Cards with text sit straight; only pictures tilt. Price cards share rows with subgrid so names, prices and buttons line up. Cards have 28px corners and a soft shadow; art tiles have 20px corners and a slight tilt; buttons are full pills.
-- Sizes use container units (`cqw`) of `.site`; the phone breakpoint is a container query at 860px. No horizontal scroll at 390px, tap targets at least 44px.
+- Sizes use container units (`cqw`) of `.site`; the phone breakpoint is a container query at 860px. No horizontal scroll at 390px, tap targets at least 44px (footer links are 36px, to keep the footer short).
 - The logo is an inline SVG sprite read from `source/brand/logo.svg`, coloured with `currentColor`. Use the full stacked logo, not a shortened mark.
 
 Conventions:
@@ -69,7 +69,8 @@ Conventions:
 
 ## Motion
 
-- All motion is in `styles.css` and off under `prefers-reduced-motion`: the hero fan deals out on load, tiles straighten on hover, pages cross-fade with `@view-transition`.
+- All motion is in `styles.css` and off under `prefers-reduced-motion`: the hero rises and its fan deals out on load, tiles straighten on hover, pages cross-fade with `@view-transition`.
+- On scroll (Amar, 2026-12-29: use animation through the page): `main.js` makes cards and pictures rise in (`.rv`), counts up big numbers, and plays the `days()` timelines (`.wait` then `.run`: the line flows to each step and its circle fills; about 2 to 4 seconds, played once, never looping). Headings and body text never wait for an effect, nothing takes over the scroll, and effects stay near half a second (Nielsen Norman Group and Stripe's advice). Tied to scroll where the browser supports it: the hero fan drifts at two speeds and the About line (`.say`) lights up word by word, like Apple's product pages. A project picture on home grows into its case-study cover (matching `view-transition-name`s, `work-<file>`). Only things below the screen are hidden first, and fast scrolling skips the effect, so the page is never blank; without JS everything is visible.
 - `html.js` is set by the inline head script. Without JS the carousels still swipe and the arrows and menu are hidden. Keep it that way.
 
 ## Contact form
@@ -83,7 +84,7 @@ Conventions:
 - Client quotes: `data/testimonials.json` (verbatim; don't reword). `pull` is a sentence from `quote` shown large; the rest sits behind "Read the full quote". The first shows on home and the Nomad case study, the second on packages.
 - LinkedIn: `LINKEDIN` in `build.py`, linked in the footer.
 - Every page starts with a "Skip to content" link (`.skip`, shown on keyboard focus) to the element with `id="main"`, the first thing after the nav.
-- Header: Work, Packages, "Book a free call" and the colour picker, on a filled bar (Amar, 2026-12-29) that uses the footer's colour roles (`--foot`, `--footfg`, `--fbtn`). Only "Book a free call" is a filled button. On phones Work, Packages, About, FAQ and the colours are in the menu button. The footer repeats every link and holds "Shop prints". Case studies use the same header and footer, keep a close button, and end with a contact block (book a call, packages, email).
+- Header: Work, Packages, "Book a free call" and the colour picker, on a filled bar (Amar, 2026-12-29) that uses the footer's colour roles (`--foot`, `--footfg`, `--fbtn`). Only "Book a free call" is a filled button. On phones Work, Packages, About, FAQ and the colours are in the menu button. The footer (Amar, 2026-12-29: condensed) has a call row, a small logo (hidden on phones), four link groups (`FOOT`: Explore, Services, Contact, Follow; "Shop prints" is only here) and one line with the copyright, location and Privacy. Case studies use the same header and footer, keep a close button, and end with a contact block (book a call, packages, email).
 - Structured data: home `<head>` has a `ProfessionalService` (MadeByAmar, founder Amar Elkaz, Alberta, price range, socials). Home description is `HOME_DESC`.
 - Share images: `source/images/og-home.png` (1200×630, logo, artwork fan and headline on Bone) is the default `og:image`; case studies use their card. `optimize_images.py` also writes a JPEG of `og-*` and the largest `card-*` width, and `meta()` points `og:image` at the JPEG because LinkedIn doesn't reliably show WebP previews.
 
